@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="data:image/png;base64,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" />
+  <title>CampusFix — Phase 1 Main-Flow Wireframe Prototype (CENG 497)</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --paper: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #cbd5e1;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --ok: #15803d;
+      --ok-bg: #f0fdf4;
+      --warn: #b45309;
+      --warn-bg: #fffbeb;
+      --err: #b91c1c;
+      --err-bg: #fef2f2;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", -apple-system, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 16px;
+      line-height: 1.45;
+    }
+    .wf-banner {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 10px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 3px solid var(--accent);
+    }
+    .wf-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 1rem;
+      line-height: 1.2;
+    }
+    .wf-brand img { height: 30px; width: auto; display: block; object-fit: contain; flex-shrink: 0; }
+    .wf-badge {
+      background: #1e293b;
+      border: 1px solid #475569;
+      color: #bfdbfe;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .nav-bar {
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+      padding: 10px 22px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      border: 1.5px solid var(--line);
+      background: #f8fafc;
+      color: var(--ink);
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+    .tab-btn:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible, button:focus-visible {
+      outline: 3px solid #2563eb;
+      outline-offset: 2px;
+    }
+    main {
+      max-width: 980px;
+      margin: 20px auto;
+      padding: 0 18px 28px;
+    }
+    .screen { display: none; }
+    .screen.active { display: block; }
+    .wf-card {
+      background: var(--paper);
+      border: 2px dashed #94a3b8;
+      border-radius: 10px;
+      padding: 20px 22px;
+      margin-bottom: 16px;
+    }
+    .wf-card.solid { border-style: solid; border-color: var(--line); }
+    h1 { font-size: 1.35rem; margin: 0 0 6px; }
+    h2 { font-size: 1.05rem; margin: 14px 0 8px; color: #1e3a8a; }
+    .sub { color: var(--muted); font-size: 0.9rem; margin: 0 0 14px; }
+    .field { margin-bottom: 13px; }
+    label { display: block; font-weight: 600; font-size: 0.92rem; margin-bottom: 4px; }
+    input[type="text"], select, textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1.5px solid #94a3b8;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+    textarea { min-height: 78px; resize: vertical; }
+    .hint { font-size: 0.82rem; color: var(--muted); margin-top: 3px; }
+    .upload-box {
+      border: 2px dashed #94a3b8;
+      background: #f8fafc;
+      border-radius: 8px;
+      padding: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      padding: 9px 16px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+    }
+    .btn-primary { background: var(--accent); color: #ffffff; }
+    .btn-outline { background: #ffffff; color: var(--ink); border-color: #94a3b8; }
+    .alert {
+      display: none;
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+    .alert.ok { display: block; background: var(--ok-bg); color: var(--ok); border: 1px solid #86efac; }
+    .alert.err { display: block; background: var(--err-bg); color: var(--err); border: 1px solid #fca5a5; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; }
+    th { background: #f1f5f9; }
+    .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
+    .dot-open { background: #2563eb; }
+    .dot-assigned { background: #ca8a04; }
+    .dot-progress { background: #ea580c; }
+    .dot-closed { background: #16a34a; }
+    .pill {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      border: 1px solid;
+    }
+    .p-open { background: #eff6ff; color: #1d4ed8; border-color: #93c5fd; }
+    .p-assigned { background: #fefce8; color: #854d0e; border-color: #fde047; }
+    .p-prog { background: #fff7ed; color: #9a3412; border-color: #fdba74; }
+    .p-closed { background: #f0fdf4; color: #166534; border-color: #86efac; }
+    .chip-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+    .chip {
+      background: #eff6ff;
+      color: #1e40af;
+      border: 1px solid #bfdbfe;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .note-box {
+      background: #eff6ff;
+      border-left: 4px solid var(--accent);
+      padding: 10px 14px;
+      border-radius: 0 6px 6px 0;
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="wf-banner">
+    <div class="wf-brand">
+      <img src="data:image/png;base64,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" width="48" height="30" alt="CampusFix logo" />
+      <span>CampusFix — Phase 1 Main-Flow Wireframe Prototype</span>
+    </div>
+    <span class="wf-badge">v1.0.0-phase1 • Low/Mid-Fidelity Evaluation Prototype</span>
+  </header>
+
+  <nav class="nav-bar" aria-label="Phase 1 wireframe screens">
+    <button type="button" class="tab-btn active" data-view="report" onclick="showView('report')">1. Report an Issue (v1 Draft)</button>
+    <button type="button" class="tab-btn" data-view="myreports" onclick="showView('myreports')">2. My Reports (v1 Draft)</button>
+    <button type="button" class="tab-btn" data-view="flow" onclick="showView('flow')">3. Triage &amp; Technician Flow</button>
+    <button type="button" class="tab-btn" data-view="revised" onclick="showView('revised')">4. Post-Evaluation Revision (v1.1)</button>
+  </nav>
+
+  <main>
+    <!-- SCREEN 1: INITIAL PHASE 1 REPORT WIREFRAME -->
+    <section id="view-report" class="screen active">
+      <div class="wf-card">
+        <h1>Report a Campus Facility Issue (Phase 1 Wireframe)</h1>
+        <p class="sub">Prototype objective: Validate main reporting flow clarity, required fields (F1), optional photo upload (F2), and confirmation feedback.</p>
+        <div id="p1-alert" class="alert" role="alert" aria-live="polite"></div>
+
+        <form id="p1-form" novalidate>
+          <div class="field">
+            <label for="p1-cat">Issue Category</label>
+            <select id="p1-cat">
+              <option value="HVAC">HVAC / Air Conditioner</option>
+              <option value="AV_EQUIPMENT">AV / Projector</option>
+              <option value="PLUMBING">Plumbing / Leaking Tap</option>
+              <option value="ELECTRICAL">Electrical / Lighting</option>
+              <option value="SAFETY_HAZARD">Safety Hazard</option>
+              <option value="OTHER">Other Facility Issue</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="p1-loc">Location *</label>
+            <input id="p1-loc" type="text" placeholder="Enter location..." value="Engineering Building - Room B204" />
+            <div class="hint">Evaluators in Phase 1 noted this generic prompt led to vague entries like "2nd floor".</div>
+          </div>
+          <div class="field">
+            <label for="p1-desc">Problem Description *</label>
+            <textarea id="p1-desc" placeholder="Describe the broken facility item...">Air conditioner leaks water near the front wall outlet and fails to cool classroom B204.</textarea>
+          </div>
+          <div class="field">
+            <label for="p1-photo">Attach Photo</label>
+            <div class="upload-box">
+              <span>Select an image file from device storage (JPEG/PNG/WebP, max 5 MB)</span>
+              <input id="p1-photo" type="file" accept="image/*" aria-label="Attach optional facility photo" />
+            </div>
+            <div class="hint">In v1 draft, optionality was not highlighted clearly and phone gallery browsing felt slow on-site.</div>
+          </div>
+          <button type="submit" class="btn btn-primary">Submit Issue Report</button>
+          <button type="button" class="btn btn-outline" onclick="showView('myreports')">Go to My Reports →</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: MY REPORTS WIREFRAME -->
+    <section id="view-myreports" class="screen">
+      <div class="wf-card">
+        <h1>My Submitted Reports (Phase 1 Wireframe)</h1>
+        <p class="sub">Verifies F3 (reporters track their own submitted reports and current lifecycle state). Synthetic role: <strong>Student Reporter A</strong>.</p>
+        <table>
+          <thead>
+            <tr><th scope="col">Issue ID</th><th scope="col">Location</th><th scope="col">Summary</th><th scope="col">Status (v1 Color Dot)</th></tr>
+          </thead>
+          <tbody id="p1-my-body">
+            <tr><td><code>CFX-101</code></td><td>Engineering Building - Room B204</td><td>AC leaking water near front outlet</td><td><span class="dot dot-progress"></span>In Progress</td></tr>
+            <tr><td><code>CFX-102</code></td><td>Engineering Building - Lab L102</td><td>Projector HDMI connector bent</td><td><span class="dot dot-assigned"></span>Assigned</td></tr>
+            <tr><td><code>CFX-103</code></td><td>Main Library - 2nd Floor Restroom</td><td>Cold water tap drips continuously</td><td><span class="dot dot-closed"></span>Closed</td></tr>
+          </tbody>
+        </table>
+        <div class="note-box" style="margin-top:14px;">
+          <strong>Evaluation Note (Technician Role):</strong> Color-only dots above were hard to distinguish on bright hallway screens—replaced with geometric symbol + text pill badges in Revision v1.1 and Phase 2.
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: TRIAGE & TECHNICIAN FLOW -->
+    <section id="view-flow" class="screen">
+      <div class="wf-card">
+        <h1>Facilities Office Assignment &amp; Technician Update Wireframe (F4 &amp; F5)</h1>
+        <p class="sub">Demonstrates downstream handoff from submitted issue (OPEN) to assigned technician (ASSIGNED → IN_PROGRESS → CLOSED).</p>
+        <div class="grid-2">
+          <div class="wf-card solid" style="margin:0;">
+            <h2 style="margin-top:0;">Facilities Office Queue (F4)</h2>
+            <p class="sub">Select active technician for unassigned reports:</p>
+            <div style="border:1px solid var(--line); padding:10px; border-radius:6px; margin-bottom:8px;">
+              <strong>CFX-104 — Chemistry Lab C101</strong><br/>
+              <span style="font-size:0.86rem; color:var(--muted);">Sparking wall outlet near sink (Safety Hazard)</span>
+              <div style="margin-top:8px; display:flex; gap:8px;">
+                <select aria-label="Select technician for CFX-104" style="flex:1;">
+                  <option>TECH-108 (Electrical — Active)</option>
+                  <option>TECH-104 (HVAC — Active)</option>
+                </select>
+                <button type="button" class="btn btn-primary" onclick="alert('Wireframe demo: CFX-104 transitioned OPEN -> ASSIGNED.')">Assign</button>
+              </div>
+            </div>
+          </div>
+          <div class="wf-card solid" style="margin:0;">
+            <h2 style="margin-top:0;">Technician Work Queue (F5)</h2>
+            <p class="sub">Assigned technician updates status sequentially:</p>
+            <div style="border:1px solid var(--line); padding:10px; border-radius:6px;">
+              <strong>CFX-101 — Engineering B204</strong><br/>
+              <span style="font-size:0.86rem; color:var(--muted);">Status: IN_PROGRESS • Assigned: TECH-104</span>
+              <div style="margin-top:8px;">
+                <input type="text" placeholder="Enter closure resolution note..." aria-label="Resolution note" />
+              </div>
+              <div style="margin-top:8px;">
+                <button type="button" class="btn btn-primary" onclick="alert('Wireframe demo: CFX-101 transitioned IN_PROGRESS -> CLOSED.')">Mark Closed</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 4: POST-EVALUATION REVISED WIREFRAME -->
+    <section id="view-revised" class="screen">
+      <div class="wf-card solid">
+        <h1>Post-Evaluation Revised Wireframe (Phase 1 v1.1 → Handoff to Phase 2)</h1>
+        <p class="sub">Direct changes applied after evaluating the v1 draft with 3 external participants (1 Student, 1 Academic Staff, 1 Maintenance Technician — role only, no names).</p>
+        <div class="grid-2">
+          <div>
+            <h2>1. Clearer Location + Quick-Fill Chips (Academic Staff Feedback)</h2>
+            <input type="text" value="Engineering Building - Room B204" aria-label="Revised building and room input" />
+            <div class="chip-row">
+              <span class="chip">Engineering Bldg</span>
+              <span class="chip">Science Hall</span>
+              <span class="chip">Main Library</span>
+              <span class="chip">Chemistry Lab</span>
+            </div>
+
+            <h2>2. Explicit Optional Photo + Privacy Notice (Student &amp; Staff Feedback)</h2>
+            <div class="upload-box" style="border-color:#2563eb; background:#eff6ff;">
+              <div><strong>Optional • Max 5 MB (JPEG, PNG, WebP)</strong><br/><span style="font-size:0.82rem; color:var(--muted);">Planned for Phase 2: direct camera capture + EXIF strip + desktop fallback</span></div>
+              <span class="pill p-open">Optional</span>
+            </div>
+          </div>
+          <div>
+            <h2>3. Symbol + Text Status Pills (Technician Feedback)</h2>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin:8px 0 14px;">
+              <span class="pill p-open">● OPEN</span>
+              <span class="pill p-assigned">◆ ASSIGNED</span>
+              <span class="pill p-prog">▶ IN PROGRESS</span>
+              <span class="pill p-closed">✓ CLOSED</span>
+            </div>
+
+            <h2>4. Mandatory Closure Note Before Closing (Technician Feedback)</h2>
+            <div class="note-box">
+              <strong>Handoff to Phase 2:</strong> Technicians must record a concise repair note (&ge; 5 chars) when closing an issue, preventing silent closure of hazards and feeding Department Admin repair reports (F5, F6).
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function showView(name) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.view === name));
+      const el = document.getElementById('view-' + name);
+      if (el) el.classList.add('active');
+    }
+
+    document.getElementById('p1-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const loc = document.getElementById('p1-loc').value.trim();
+      const desc = document.getElementById('p1-desc').value.trim();
+      const alertBox = document.getElementById('p1-alert');
+      if (!loc || desc.length < 10) {
+        alertBox.className = 'alert err';
+        alertBox.textContent = 'Validation error (N4): Please provide both a building/room location and a description (min 10 chars).';
+        return;
+      }
+      const id = 'CFX-' + Math.floor(200 + Math.random() * 799);
+      const tr = document.createElement('tr');
+      tr.innerHTML = '<td><code>' + id + '</code></td><td>' + loc.replace(/</g, '&lt;') + '</td><td>' + desc.slice(0, 60).replace(/</g, '&lt;') + '</td><td><span class="dot dot-open"></span>Open</td>';
+      document.getElementById('p1-my-body').prepend(tr);
+      alertBox.className = 'alert ok';
+      alertBox.textContent = 'Issue submitted! Tracking ID: ' + id + ' (Status: OPEN). Switch to "2. My Reports" to inspect.';
+    });
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('view')) showView(params.get('view'));
+  </script>
+</body>
+</html>

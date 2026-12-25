@@ -1,0 +1,20 @@
+C4Container
+  title CampusFix - Container Diagram (C4 Level 2 - Layered Architecture)
+  Person(users, "CampusFix Users", "Student/Staff, Facilities Office, Technician, Department Admin")
+
+  System_Boundary(cf, "CampusFix") {
+    Container(web, "Web Application", "HTML5 / CSS3 / JS", "Presentation Layer: Accessible forms, role dashboards, status tracking")
+    Container(api, "CampusFix API & Core Application", "Python 3.11", "Business Logic (IssueService, IssueValidator) & Data Access (Repositories)")
+    ContainerDb(db, "Relational Database", "SQLite / PostgreSQL", "Database Layer: Users, Issues, Technicians, StatusHistory")
+    Container(photos, "Photo Media Store", "S3-Compatible Object Store", "Encrypted storage for optional EXIF-stripped photos")
+  }
+
+  System_Ext(sso, "University SSO", "OIDC / JWT")
+  System_Ext(smtp, "Campus SMTP Gateway", "SMTP/TLS")
+
+  Rel(users, web, "Uses browser UI", "HTTPS")
+  Rel(web, api, "Calls REST endpoints", "HTTPS/JSON")
+  Rel(api, db, "Reads and writes records transactionally", "SQL/DB-API")
+  Rel(api, photos, "Uploads and retrieves photos", "HTTPS")
+  Rel(api, sso, "Validates tokens and roles", "OIDC")
+  Rel(api, smtp, "Sends notifications", "SMTP/TLS")

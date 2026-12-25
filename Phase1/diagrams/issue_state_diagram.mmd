@@ -1,0 +1,12 @@
+stateDiagram-v2
+  [*] --> OPEN : Submit valid issue (F1)
+  OPEN --> ASSIGNED : Assign active Technician [Facilities Office only] (F4)
+  ASSIGNED --> IN_PROGRESS : Start repair [Assigned Technician only] (F5)
+  IN_PROGRESS --> CLOSED : Mark resolved with note [Assigned Technician only] (F5)
+  CLOSED --> [*]
+
+  note right of CLOSED
+    Disallowed transitions (N1 / Safety Rule):
+    - Skipping directly from OPEN or ASSIGNED to CLOSED
+    - Updates by unauthorized users or inactive technicians
+  end note

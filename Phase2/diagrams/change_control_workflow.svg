@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 250" width="900" height="250" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="wf-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="rb-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/>
+    </marker>
+  </defs>
+
+  <rect width="900" height="250" fill="#ffffff" rx="8"/>
+  <text x="20" y="25" font-size="14" font-weight="700" fill="#0f172a">Change Control, Git Branching &amp; Release Rollback Workflow (4-Person Team)</text>
+
+  <!-- Change Control Steps -->
+  <rect x="20" y="44" width="145" height="62" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="92" y="65" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e40af">1. Change Request</text>
+  <text x="92" y="81" text-anchor="middle" font-size="8.5" fill="#334155">GitHub Issue logged</text>
+  <text x="92" y="94" text-anchor="middle" font-size="8.5" fill="#334155">(bug / adaptive / feat)</text>
+
+  <path d="M165 75 L193 75" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#wf-arrow)"/>
+
+  <rect x="195" y="44" width="148" height="62" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="269" y="65" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166534">2. Impact Analysis</text>
+  <text x="269" y="81" text-anchor="middle" font-size="8.5" fill="#334155">Affected CIs, risk,</text>
+  <text x="269" y="94" text-anchor="middle" font-size="8.5" fill="#334155">effort &amp; tests checked</text>
+
+  <path d="M343 75 L371 75" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#wf-arrow)"/>
+
+  <rect x="373" y="44" width="148" height="62" rx="6" fill="#fefce8" stroke="#ca8a04" stroke-width="1.5"/>
+  <text x="447" y="65" text-anchor="middle" font-size="10.5" font-weight="700" fill="#854d0e">3. CCB Approval</text>
+  <text x="447" y="81" text-anchor="middle" font-size="8.5" fill="#334155">Team review (min 2</text>
+  <text x="447" y="94" text-anchor="middle" font-size="8.5" fill="#334155">members approve)</text>
+
+  <path d="M521 75 L549 75" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#wf-arrow)"/>
+
+  <rect x="551" y="44" width="152" height="62" rx="6" fill="#faf5ff" stroke="#9333ea" stroke-width="1.5"/>
+  <text x="627" y="65" text-anchor="middle" font-size="10.5" font-weight="700" fill="#6b21a8">4. Branch, PR &amp; CI</text>
+  <text x="627" y="81" text-anchor="middle" font-size="8.5" fill="#334155">feat/* → develop</text>
+  <text x="627" y="94" text-anchor="middle" font-size="8.5" fill="#334155">pytest + peer review</text>
+
+  <path d="M703 75 L731 75" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#wf-arrow)"/>
+
+  <rect x="733" y="44" width="147" height="62" rx="6" fill="#ecfeff" stroke="#0891b2" stroke-width="1.5"/>
+  <text x="806" y="65" text-anchor="middle" font-size="10.5" font-weight="700" fill="#155e75">5. Tagged Release</text>
+  <text x="806" y="81" text-anchor="middle" font-size="8.5" fill="#334155">Merge to main + tag</text>
+  <text x="806" y="94" text-anchor="middle" font-size="8.5" fill="#334155">v2.3.0 (SemVer)</text>
+
+  <!-- Git Branches Visualization -->
+  <rect x="20" y="128" width="860" height="106" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="34" y="146" font-size="9.5" font-weight="700" fill="#334155">Git Branch Topology &amp; Rollback Path</text>
+
+  <!-- main branch -->
+  <text x="36" y="172" font-size="9.5" font-weight="700" fill="#0f766e">main</text>
+  <line x1="95" y1="168" x2="845" y2="168" stroke="#0f766e" stroke-width="2.5"/>
+  <circle cx="135" cy="168" r="6" fill="#0f766e"/>
+  <text x="135" y="157" text-anchor="middle" font-size="8" fill="#0f766e">v1.0.0</text>
+  <circle cx="670" cy="168" r="6" fill="#0f766e"/>
+  <text x="670" y="157" text-anchor="middle" font-size="8" fill="#0f766e">v2.3.0</text>
+  <circle cx="810" cy="168" r="6" fill="#b91c1c"/>
+  <text x="810" y="157" text-anchor="middle" font-size="8" font-weight="700" fill="#b91c1c">v2.3.1 (rollback/hotfix)</text>
+
+  <!-- develop branch -->
+  <text x="36" y="198" font-size="9.5" font-weight="700" fill="#2563eb">develop</text>
+  <line x1="160" y1="194" x2="645" y2="194" stroke="#2563eb" stroke-width="2"/>
+  <path d="M135 168 L160 194" stroke="#2563eb" stroke-width="1.8" fill="none"/>
+  <path d="M645 194 L670 168" stroke="#2563eb" stroke-width="1.8" fill="none"/>
+  <circle cx="290" cy="194" r="5" fill="#2563eb"/>
+  <circle cx="470" cy="194" r="5" fill="#2563eb"/>
+  <circle cx="615" cy="194" r="5" fill="#2563eb"/>
+
+  <!-- feature branch -->
+  <text x="36" y="222" font-size="9.5" font-weight="700" fill="#9333ea">feat/*</text>
+  <path d="M290 194 L320 218 L440 218 L470 194" stroke="#9333ea" stroke-width="1.8" fill="none"/>
+  <circle cx="380" cy="218" r="4.5" fill="#9333ea"/>
+  <text x="380" y="211" text-anchor="middle" font-size="8" fill="#6b21a8">feat/tdd-lifecycle (PR + pytest)</text>
+
+  <!-- Rollback arrow -->
+  <path d="M804 176 C775 212, 705 212, 676 176" fill="none" stroke="#b91c1c" stroke-width="1.5" stroke-dasharray="4,2" marker-end="url(#rb-arrow)"/>
+  <text x="740" y="221" text-anchor="middle" font-size="8.2" font-weight="700" fill="#b91c1c">Rollback: git revert / redeploy last green tag</text>
+</svg>

@@ -1,0 +1,12 @@
+stateDiagram-v2
+  [*] --> OPEN : create_issue() [validated, unique ID]
+  OPEN --> ASSIGNED : assign_issue() [Facilities Office only, active Technician]
+  ASSIGNED --> IN_PROGRESS : update_status() [Assigned Technician only]
+  IN_PROGRESS --> CLOSED : update_status() [Assigned Technician + resolution note >= 5 chars]
+  CLOSED --> [*]
+
+  note right of CLOSED
+    BLOCKED (InvalidStateTransitionError):
+    - OPEN -> CLOSED or ASSIGNED -> CLOSED (skipping states)
+    - CLOSED -> IN_PROGRESS / ASSIGNED / OPEN (reopening terminal state)
+  end note

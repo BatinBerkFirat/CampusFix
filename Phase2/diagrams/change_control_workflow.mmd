@@ -1,0 +1,6 @@
+flowchart LR
+  S1["1. Change Request<br/>(GitHub Issue + CI IDs)"] --> S2["2. Impact Analysis<br/>(Affected CIs, risk, RBAC, tests)"]
+  S2 --> S3["3. CCB Approval<br/>(Team review, min 2 approvals)"]
+  S3 --> S4["4. Branch, PR & CI<br/>(feat/* -> develop, pytest + peer review)"]
+  S4 --> S5["5. Tagged Release<br/>(Merge to main + v2.3.0 SemVer tag)"]
+  S5 -. "Rollback Triggered (smoke fail / RBAC / N2 > 2s)<br/>git revert + redeploy last green tag (v2.3.1)" .-> S1

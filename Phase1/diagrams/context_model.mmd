@@ -1,0 +1,20 @@
+flowchart TB
+  STU["Student / Staff<br/>(Submits issues & tracks own reports)"]
+  FAC["Facilities Office Staff<br/>(Reviews & assigns active technicians)"]
+  TECH["Maintenance Technician<br/>(Updates assigned repair status)"]
+  ADM["Department Administrator<br/>(Views open issues & repair times)"]
+
+  SYS["CampusFix System<br/>(Web Application & Facility Issue Core)"]
+
+  SSO["University Identity Provider (SSO/OIDC)"]
+  SMTP["Campus Email / SMTP Gateway"]
+  OBJ["Campus Object Photo Storage"]
+
+  STU -->|"Issue report, optional photo, status query (HTTPS)"| SYS
+  FAC -->|"Triage & technician assignment (HTTPS)"| SYS
+  TECH -->|"Status updates & closure notes (HTTPS)"| SYS
+  ADM -->|"Department KPIs & repair reports (HTTPS)"| SYS
+
+  SYS -->|"Verify identity & role claims (OIDC)"| SSO
+  SYS -->|"Dispatch assignment & status alerts (SMTP/TLS)"| SMTP
+  SYS -->|"Store/read sanitized photos (HTTPS)"| OBJ

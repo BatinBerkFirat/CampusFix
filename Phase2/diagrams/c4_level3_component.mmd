@@ -1,0 +1,32 @@
+flowchart TD
+  subgraph L1["Layer 1 — Presentation / API Boundary"]
+    Auth["AuthMiddleware<br/>(OIDC token verification & current-user extraction)"]
+    Ctrl["IssueController<br/>(REST endpoints, DTO parsing, HTTP status mapping)"]
+    Auth -.-> Ctrl
+  end
+
+  subgraph L2["Layer 2 — Business Logic Layer"]
+    Svc["IssueService<br/>(create_issue, assign_issue, update_status, get_my_issues, get_department_statistics)"]
+    Val["IssueValidator<br/>(Location, description, photo MIME/size, EXIF-stripped check, resolution notes)"]
+    Notif["&lt;&lt;interface&gt;&gt; NotificationService [Change Likely]<br/>(notify — Impl: SMTPNotifier / InMemoryNotificationService)"]
+    Svc --> Val
+    Svc -.-> Notif
+  end
+
+  subgraph L3["Layer 3 — Data Access Layer (Repository Pattern)"]
+    IRepo["&lt;&lt;interface&gt;&gt; IssueRepository [Change Likely]<br/>(save, get_by_id, list_by_reporter, list_all)"]
+    URepo["&lt;&lt;interface&gt;&gt; UserRepository<br/>(save, get_by_id)"]
+    SQLRepo["SQLiteIssueRepository<br/>(Transactional SQLite / swapable to PostgreSQL)"]
+    SQLRepo -.-> IRepo
+  end
+
+  subgraph L4["Layer 4 — Database & External Infrastructure"]
+    DB[("Relational DB<br/>(Users, Issues, History)")]
+    Ext["External SSO, SMTP & Photo Storage"]
+  end
+
+  Ctrl --> Svc
+  Svc --> IRepo
+  Svc --> URepo
+  SQLRepo --> DB
+  Notif -.-> Ext

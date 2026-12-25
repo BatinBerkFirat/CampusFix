@@ -1,0 +1,96 @@
+classDiagram
+  class IssueController {
+    -service: IssueService
+    +post_issue(req)
+    +patch_assign(req)
+    +patch_status(req)
+  }
+
+  class IssueService {
+    -_issue_repo: IssueRepository
+    -_user_repo: UserRepository
+    -_notifier: NotificationService
+    +create_issue(reporter_id, loc, desc, cat, photo) Issue
+    +assign_issue(issue_id, actor_id, tech_id) Issue
+    +update_status(issue_id, actor_id, status, note) Issue
+    +get_my_issues(actor_id) List~Issue~
+    +get_department_statistics(actor_id, dept) DepartmentStatistics
+  }
+
+  class IssueValidator {
+    +validate_location(loc) str
+    +validate_description(desc) str
+    +validate_photo(photo) PhotoAttachment
+    +validate_resolution_note(note) str
+  }
+
+  class IssueRepository {
+    <<interface>>
+    +save(issue) Issue
+    +get_by_id(issue_id) Issue
+    +list_by_reporter(reporter_id) List~Issue~
+    +list_all(department) List~Issue~
+    +count() int
+  }
+
+  class UserRepository {
+    <<interface>>
+    +save(user) User
+    +get_by_id(user_id) User
+  }
+
+  class NotificationService {
+    <<interface>>
+    +notify(recipient_id, subject, body, issue_id) void
+  }
+
+  class InMemoryIssueRepository
+  class SQLiteIssueRepository
+  class InMemoryNotificationService
+
+  class User {
+    +user_id: str
+    +full_name: str
+    +email: str
+    +department: str
+    +role: UserRole
+    +is_active: bool
+    +can_report_issue() bool
+    +can_assign_issue() bool
+    +can_update_assigned_issue() bool
+    +can_view_statistics() bool
+  }
+  class StudentStaff
+  class FacilitiesStaff
+  class Technician {
+    +specialty: str
+  }
+  class Administrator
+
+  class Issue {
+    +issue_id: str
+    +location: str
+    +description: str
+    +category: IssueCategory
+    +priority: IssuePriority
+    +status: IssueStatus
+    +resolution_note: str
+  }
+  class PhotoAttachment
+  class StatusHistoryEntry
+
+  IssueController --> IssueService
+  IssueService --> IssueValidator
+  IssueService --> IssueRepository
+  IssueService --> UserRepository
+  IssueService ..> NotificationService
+  IssueRepository <|.. InMemoryIssueRepository
+  IssueRepository <|.. SQLiteIssueRepository
+  NotificationService <|.. InMemoryNotificationService
+  User <|-- StudentStaff
+  User <|-- FacilitiesStaff
+  User <|-- Technician
+  User <|-- Administrator
+  User "1" --> "0..*" Issue : reports/assigned
+  Issue "1" --> "0..1" PhotoAttachment
+  Issue "1" --> "1..*" StatusHistoryEntry

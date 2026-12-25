@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 460" width="920" height="460" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="uc-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="920" height="460" fill="#ffffff" rx="8"/>
+  <text x="24" y="28" font-size="15" font-weight="700" fill="#0f172a">UML Use Case Diagram — CampusFix (All 4 Roles &amp; Core Functional Scope)</text>
+  <text x="24" y="45" font-size="11" fill="#64748b">Mapped directly to Functional Requirements F1–F6 and Non-Functional RBAC Requirement N1</text>
+
+  <!-- System Boundary -->
+  <rect x="200" y="58" width="520" height="384" rx="10" fill="#f8fafc" stroke="#2563eb" stroke-width="2"/>
+  <text x="460" y="79" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e40af">CampusFix System Boundary</text>
+
+  <!-- Left Actors -->
+  <!-- Student / Staff -->
+  <circle cx="88" cy="138" r="13" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+  <line x1="88" y1="151" x2="88" y2="184" stroke="#1d4ed8" stroke-width="2"/>
+  <line x1="68" y1="164" x2="108" y2="164" stroke="#1d4ed8" stroke-width="2"/>
+  <line x1="88" y1="184" x2="72" y2="206" stroke="#1d4ed8" stroke-width="2"/>
+  <line x1="88" y1="184" x2="104" y2="206" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="88" y="224" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Student / Staff</text>
+
+  <!-- Facilities Office -->
+  <circle cx="88" cy="300" r="13" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+  <line x1="88" y1="313" x2="88" y2="346" stroke="#1d4ed8" stroke-width="2"/>
+  <line x1="68" y1="326" x2="108" y2="326" stroke="#1d4ed8" stroke-width="2"/>
+  <line x1="88" y1="346" x2="72" y2="368" stroke="#1d4ed8" stroke-width="2"/>
+  <line x1="88" y1="346" x2="104" y2="368" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="88" y="386" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Facilities Office</text>
+
+  <!-- Right Actors -->
+  <!-- Technician -->
+  <circle cx="832" cy="150" r="13" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
+  <line x1="832" y1="163" x2="832" y2="196" stroke="#15803d" stroke-width="2"/>
+  <line x1="812" y1="176" x2="852" y2="176" stroke="#15803d" stroke-width="2"/>
+  <line x1="832" y1="196" x2="816" y2="218" stroke="#15803d" stroke-width="2"/>
+  <line x1="832" y1="196" x2="848" y2="218" stroke="#15803d" stroke-width="2"/>
+  <text x="832" y="236" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Technician</text>
+
+  <!-- Department Admin -->
+  <circle cx="832" cy="316" r="13" fill="#fefce8" stroke="#b45309" stroke-width="2"/>
+  <line x1="832" y1="329" x2="832" y2="362" stroke="#b45309" stroke-width="2"/>
+  <line x1="812" y1="342" x2="852" y2="342" stroke="#b45309" stroke-width="2"/>
+  <line x1="832" y1="362" x2="816" y2="384" stroke="#b45309" stroke-width="2"/>
+  <line x1="832" y1="362" x2="848" y2="384" stroke="#b45309" stroke-width="2"/>
+  <text x="832" y="402" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Department Admin</text>
+
+  <!-- Use Case Ovals -->
+  <ellipse cx="348" cy="126" rx="112" ry="24" fill="#ffffff" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="348" y="123" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">UC-1: Submit Facility Issue</text>
+  <text x="348" y="137" text-anchor="middle" font-size="8.5" fill="#475569">(F1, N2, N4)</text>
+
+  <ellipse cx="585" cy="126" rx="108" ry="24" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5" stroke-dasharray="4,2"/>
+  <text x="585" y="123" text-anchor="middle" font-size="10" font-weight="700" fill="#1e40af">UC-2: Attach Optional Photo</text>
+  <text x="585" y="137" text-anchor="middle" font-size="8.5" fill="#475569">(F2 — Optional)</text>
+
+  <ellipse cx="348" cy="198" rx="112" ry="24" fill="#ffffff" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="348" y="195" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">UC-3: Track Own Reports</text>
+  <text x="348" y="209" text-anchor="middle" font-size="8.5" fill="#475569">(F3, N1)</text>
+
+  <ellipse cx="585" cy="212" rx="110" ry="24" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.6"/>
+  <text x="585" y="209" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166534">UC-5: Update Repair Status</text>
+  <text x="585" y="223" text-anchor="middle" font-size="8.5" fill="#475569">(F5, N1 — Assigned Only)</text>
+
+  <ellipse cx="348" cy="302" rx="114" ry="24" fill="#ffffff" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="348" y="299" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">UC-4: Review &amp; Assign Tech</text>
+  <text x="348" y="313" text-anchor="middle" font-size="8.5" fill="#475569">(F4, N1)</text>
+
+  <ellipse cx="585" cy="322" rx="112" ry="24" fill="#fefce8" stroke="#ca8a04" stroke-width="1.6"/>
+  <text x="585" y="319" text-anchor="middle" font-size="10.5" font-weight="700" fill="#854d0e">UC-6: View Dept. Reports</text>
+  <text x="585" y="333" text-anchor="middle" font-size="8.5" fill="#475569">(F6, N1 — Open &amp; Times)</text>
+
+  <ellipse cx="460" cy="400" rx="128" ry="24" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
+  <text x="460" y="397" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">UC-0: Authenticate &amp; Verify Role</text>
+  <text x="460" y="411" text-anchor="middle" font-size="8.5" fill="#475569">(N1 — University SSO / RBAC)</text>
+
+  <!-- Actor-to-UseCase Associations -->
+  <line x1="112" y1="158" x2="236" y2="126" stroke="#334155" stroke-width="1.5"/>
+  <line x1="112" y1="176" x2="236" y2="198" stroke="#334155" stroke-width="1.5"/>
+  <line x1="112" y1="322" x2="234" y2="302" stroke="#334155" stroke-width="1.5"/>
+  <line x1="808" y1="184" x2="695" y2="212" stroke="#334155" stroke-width="1.5"/>
+  <line x1="808" y1="342" x2="697" y2="322" stroke="#334155" stroke-width="1.5"/>
+
+  <!-- Extend & Include Relationships -->
+  <path d="M477 126 L462 126" fill="none" stroke="#475569" stroke-width="1.3" stroke-dasharray="4,2" marker-end="url(#uc-arr)"/>
+  <text x="468" y="114" text-anchor="middle" font-size="8.5" font-style="italic" fill="#1e40af">&lt;&lt;extend&gt;&gt;</text>
+
+  <path d="M360 326 L422 376" fill="none" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4,2" marker-end="url(#uc-arr)"/>
+  <path d="M565 346 L502 376" fill="none" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4,2" marker-end="url(#uc-arr)"/>
+  <text x="460" y="366" text-anchor="middle" font-size="8.5" font-style="italic" fill="#475569">&lt;&lt;include&gt;&gt; (all protected use cases)</text>
+</svg>

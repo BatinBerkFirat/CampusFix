@@ -1,0 +1,28 @@
+flowchart LR
+  STU(["Student / Staff"])
+  FAC(["Facilities Office"])
+  TECH(["Technician"])
+  ADM(["Department Admin"])
+
+  subgraph SYS["CampusFix System Boundary"]
+    UC1(("UC-1: Submit Facility Issue (F1)"))
+    UC2(("UC-2: Attach Optional Photo (F2)"))
+    UC3(("UC-3: Track Own Reports (F3)"))
+    UC4(("UC-4: Review & Assign Tech (F4)"))
+    UC5(("UC-5: Update Repair Status (F5)"))
+    UC6(("UC-6: View Dept. Reports (F6)"))
+    UC0(("UC-0: Authenticate & Verify Role (N1)"))
+
+    UC2 -. "<<extend>>" .-> UC1
+    UC1 -. "<<include>>" .-> UC0
+    UC3 -. "<<include>>" .-> UC0
+    UC4 -. "<<include>>" .-> UC0
+    UC5 -. "<<include>>" .-> UC0
+    UC6 -. "<<include>>" .-> UC0
+  end
+
+  STU --- UC1
+  STU --- UC3
+  FAC --- UC4
+  TECH --- UC5
+  ADM --- UC6

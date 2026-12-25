@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 220" width="900" height="220" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="st-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+    </marker>
+    <marker id="red-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <rect width="900" height="220" fill="#ffffff" rx="8"/>
+  <text x="20" y="26" font-size="14" font-weight="700" fill="#0f172a">Issue Lifecycle State Machine — Enforced by TDD (IssueService.ALLOWED_TECHNICIAN_TRANSITIONS)</text>
+
+  <!-- Start node -->
+  <circle cx="42" cy="105" r="10" fill="#0f172a"/>
+  <path d="M52 105 L108 105" fill="none" stroke="#1e293b" stroke-width="1.8" marker-end="url(#st-arrow)"/>
+  <text x="80" y="95" text-anchor="middle" font-size="8.5" fill="#334155">create_issue()</text>
+
+  <!-- OPEN -->
+  <rect x="110" y="76" width="136" height="58" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="178" y="101" text-anchor="middle" font-size="12" font-weight="700" fill="#1e40af">OPEN</text>
+  <text x="178" y="118" text-anchor="middle" font-size="8.5" fill="#475569">Validated; unique ID</text>
+
+  <!-- Arrow OPEN -> ASSIGNED -->
+  <path d="M246 105 L330 105" fill="none" stroke="#1e293b" stroke-width="1.8" marker-end="url(#st-arrow)"/>
+  <text x="288" y="92" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0f172a">assign_issue()</text>
+  <text x="288" y="120" text-anchor="middle" font-size="8" fill="#475569">[Facilities Office only]</text>
+
+  <!-- ASSIGNED -->
+  <rect x="332" y="76" width="144" height="58" rx="10" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>
+  <text x="404" y="101" text-anchor="middle" font-size="12" font-weight="700" fill="#854d0e">ASSIGNED</text>
+  <text x="404" y="118" text-anchor="middle" font-size="8.5" fill="#475569">Active Technician set</text>
+
+  <!-- Arrow ASSIGNED -> IN_PROGRESS -->
+  <path d="M476 105 L560 105" fill="none" stroke="#1e293b" stroke-width="1.8" marker-end="url(#st-arrow)"/>
+  <text x="518" y="92" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0f172a">update_status()</text>
+  <text x="518" y="120" text-anchor="middle" font-size="8" fill="#475569">[Assigned Tech only]</text>
+
+  <!-- IN_PROGRESS -->
+  <rect x="562" y="76" width="144" height="58" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+  <text x="634" y="101" text-anchor="middle" font-size="12" font-weight="700" fill="#9a3412">IN_PROGRESS</text>
+  <text x="634" y="118" text-anchor="middle" font-size="8.5" fill="#475569">Repair underway</text>
+
+  <!-- Arrow IN_PROGRESS -> CLOSED -->
+  <path d="M706 105 L780 105" fill="none" stroke="#1e293b" stroke-width="1.8" marker-end="url(#st-arrow)"/>
+  <text x="743" y="88" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0f172a">update_status()</text>
+  <text x="743" y="120" text-anchor="middle" font-size="8" fill="#475569">[+ resolution note]</text>
+
+  <!-- CLOSED -->
+  <rect x="782" y="76" width="96" height="58" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <text x="830" y="101" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">CLOSED</text>
+  <text x="830" y="118" text-anchor="middle" font-size="8.5" fill="#475569">Terminal state</text>
+
+  <!-- Blocked transitions (red dashed) -->
+  <path d="M178 134 C178 188, 830 188, 830 138" fill="none" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="5,3" marker-end="url(#red-arrow)"/>
+  <rect x="330" y="166" width="356" height="18" fill="#ffffff" rx="3"/>
+  <text x="508" y="179" text-anchor="middle" font-size="9" font-weight="700" fill="#dc2626">BLOCKED: Skipping states (OPEN/ASSIGNED → CLOSED) or reopening CLOSED raises InvalidStateTransitionError</text>
+</svg>

@@ -1,0 +1,453 @@
+=== CYCLE 1: RED (Initial Failing Tests) ===
+============================= test session starts =============================
+platform win32 -- Python 3.11.7, pytest-7.4.0, pluggy-1.0.0 -- <python-env>/python.exe
+cachedir: .pytest_cache
+rootdir: <project-root>/tdd
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.2.0
+collecting ... collected 6 items
+
+tests/test_tdd_issue_lifecycle.py::test_create_issue_with_valid_data_generates_unique_id_and_open_status FAILED [ 16%]
+tests/test_tdd_issue_lifecycle.py::test_create_issue_with_valid_optional_photo FAILED [ 33%]
+tests/test_tdd_issue_lifecycle.py::test_create_issue_rejects_empty_location_without_partial_save FAILED [ 50%]
+tests/test_tdd_issue_lifecycle.py::test_create_issue_rejects_short_or_empty_description_without_partial_save FAILED [ 66%]
+tests/test_tdd_issue_lifecycle.py::test_create_issue_rejects_invalid_photo_type_or_oversized_file FAILED [ 83%]
+tests/test_tdd_issue_lifecycle.py::test_safety_hazard_category_automatically_sets_critical_priority FAILED [100%]
+
+================================== FAILURES ===================================
+____ test_create_issue_with_valid_data_generates_unique_id_and_open_status ____
+tests\test_tdd_issue_lifecycle.py:20: in test_create_issue_with_valid_data_generates_unique_id_and_open_status
+    issue_1 = issue_service.create_issue(
+src\campusfix\services\issue_service.py:31: in create_issue
+    raise NotImplementedError("Cycle 1: create_issue not implemented yet")
+E   NotImplementedError: Cycle 1: create_issue not implemented yet
+_________________ test_create_issue_with_valid_optional_photo _________________
+tests\test_tdd_issue_lifecycle.py:48: in test_create_issue_with_valid_optional_photo
+    issue = issue_service.create_issue(
+src\campusfix\services\issue_service.py:31: in create_issue
+    raise NotImplementedError("Cycle 1: create_issue not implemented yet")
+E   NotImplementedError: Cycle 1: create_issue not implemented yet
+________ test_create_issue_rejects_empty_location_without_partial_save ________
+tests\test_tdd_issue_lifecycle.py:66: in test_create_issue_rejects_empty_location_without_partial_save
+    issue_service.create_issue(
+src\campusfix\services\issue_service.py:31: in create_issue
+    raise NotImplementedError("Cycle 1: create_issue not implemented yet")
+E   NotImplementedError: Cycle 1: create_issue not implemented yet
+__ test_create_issue_rejects_short_or_empty_description_without_partial_save __
+tests\test_tdd_issue_lifecycle.py:80: in test_create_issue_rejects_short_or_empty_description_without_partial_save
+    issue_service.create_issue(
+src\campusfix\services\issue_service.py:31: in create_issue
+    raise NotImplementedError("Cycle 1: create_issue not implemented yet")
+E   NotImplementedError: Cycle 1: create_issue not implemented yet
+_______ test_create_issue_rejects_invalid_photo_type_or_oversized_file ________
+tests\test_tdd_issue_lifecycle.py:101: in test_create_issue_rejects_invalid_photo_type_or_oversized_file
+    issue_service.create_issue(
+src\campusfix\services\issue_service.py:31: in create_issue
+    raise NotImplementedError("Cycle 1: create_issue not implemented yet")
+E   NotImplementedError: Cycle 1: create_issue not implemented yet
+______ test_safety_hazard_category_automatically_sets_critical_priority _______
+tests\test_tdd_issue_lifecycle.py:114: in test_safety_hazard_category_automatically_sets_critical_priority
+    issue = issue_service.create_issue(
+src\campusfix\services\issue_service.py:31: in create_issue
+    raise NotImplementedError("Cycle 1: create_issue not implemented yet")
+E   NotImplementedError: Cycle 1: create_issue not implemented yet
+=========================== short test summary info ===========================
+FAILED tests/test_tdd_issue_lifecycle.py::test_create_issue_with_valid_data_generates_unique_id_and_open_status
+FAILED tests/test_tdd_issue_lifecycle.py::test_create_issue_with_valid_optional_photo
+FAILED tests/test_tdd_issue_lifecycle.py::test_create_issue_rejects_empty_location_without_partial_save
+FAILED tests/test_tdd_issue_lifecycle.py::test_create_issue_rejects_short_or_empty_description_without_partial_save
+FAILED tests/test_tdd_issue_lifecycle.py::test_create_issue_rejects_invalid_photo_type_or_oversized_file
+FAILED tests/test_tdd_issue_lifecycle.py::test_safety_hazard_category_automatically_sets_critical_priority
+============================== 6 failed in 0.15s ==============================
+
+
+=== CYCLE 1: GREEN (Minimal Implementation) ===
+============================= test session starts =============================
+platform win32 -- Python 3.11.7, pytest-7.4.0, pluggy-1.0.0 -- <python-env>/python.exe
+cachedir: .pytest_cache
+rootdir: <project-root>/tdd
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.2.0
+collecting ... collected 6 items
+
+tests/test_tdd_issue_lifecycle.py::test_create_issue_with_valid_data_generates_unique_id_and_open_status PASSED [ 16%]
+tests/test_tdd_issue_lifecycle.py::test_create_issue_with_valid_optional_photo PASSED [ 33%]
+tests/test_tdd_issue_lifecycle.py::test_create_issue_rejects_empty_location_without_partial_save PASSED [ 50%]
+tests/test_tdd_issue_lifecycle.py::test_create_issue_rejects_short_or_empty_description_without_partial_save PASSED [ 66%]
+tests/test_tdd_issue_lifecycle.py::test_create_issue_rejects_invalid_photo_type_or_oversized_file PASSED [ 83%]
+tests/test_tdd_issue_lifecycle.py::test_safety_hazard_category_automatically_sets_critical_priority PASSED [100%]
+
+============================== 6 passed in 0.02s ==============================
+
+
+=== CYCLE 1: REFACTOR (Extracted IssueValidator for SRP) ===
+============================= test session starts =============================
+platform win32 -- Python 3.11.7, pytest-7.4.0, pluggy-1.0.0 -- <python-env>/python.exe
+cachedir: .pytest_cache
+rootdir: <project-root>/tdd
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.2.0
+collecting ... collected 6 items
+
+tests/test_tdd_issue_lifecycle.py::test_create_issue_with_valid_data_generates_unique_id_and_open_status PASSED [ 16%]
+tests/test_tdd_issue_lifecycle.py::test_create_issue_with_valid_optional_photo PASSED [ 33%]
+tests/test_tdd_issue_lifecycle.py::test_create_issue_rejects_empty_location_without_partial_save PASSED [ 50%]
+tests/test_tdd_issue_lifecycle.py::test_create_issue_rejects_short_or_empty_description_without_partial_save PASSED [ 66%]
+tests/test_tdd_issue_lifecycle.py::test_create_issue_rejects_invalid_photo_type_or_oversized_file PASSED [ 83%]
+tests/test_tdd_issue_lifecycle.py::test_safety_hazard_category_automatically_sets_critical_priority PASSED [100%]
+
+============================== 6 passed in 0.03s ==============================
+
+
+=== CYCLE 2: RED (Assignment Tests Added) ===
+============================= test session starts =============================
+platform win32 -- Python 3.11.7, pytest-7.4.0, pluggy-1.0.0 -- <python-env>/python.exe
+cachedir: .pytest_cache
+rootdir: <project-root>/tdd
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.2.0
+collecting ... collected 10 items
+
+tests/test_tdd_issue_lifecycle.py::test_create_issue_with_valid_data_generates_unique_id_and_open_status PASSED [ 10%]
+tests/test_tdd_issue_lifecycle.py::test_create_issue_with_valid_optional_photo PASSED [ 20%]
+tests/test_tdd_issue_lifecycle.py::test_create_issue_rejects_empty_location_without_partial_save PASSED [ 30%]
+tests/test_tdd_issue_lifecycle.py::test_create_issue_rejects_short_or_empty_description_without_partial_save PASSED [ 40%]
+tests/test_tdd_issue_lifecycle.py::test_create_issue_rejects_invalid_photo_type_or_oversized_file PASSED [ 50%]
+tests/test_tdd_issue_lifecycle.py::test_safety_hazard_category_automatically_sets_critical_priority PASSED [ 60%]
+tests/test_tdd_issue_lifecycle.py::test_facilities_staff_can_assign_open_issue_to_active_technician FAILED [ 70%]
+tests/test_tdd_issue_lifecycle.py::test_student_cannot_assign_issue FAILED [ 80%]
+tests/test_tdd_issue_lifecycle.py::test_assignment_rejects_non_technician_or_inactive_technician FAILED [ 90%]
+tests/test_tdd_issue_lifecycle.py::test_assign_nonexistent_issue_raises_not_found FAILED [100%]
+
+================================== FAILURES ===================================
+______ test_facilities_staff_can_assign_open_issue_to_active_technician _______
+tests\test_tdd_issue_lifecycle.py:145: in test_facilities_staff_can_assign_open_issue_to_active_technician
+    assigned = issue_service.assign_issue(
+src\campusfix\services\issue_service.py:74: in assign_issue
+    raise NotImplementedError("Cycle 2: assign_issue not implemented yet")
+E   NotImplementedError: Cycle 2: assign_issue not implemented yet
+______________________ test_student_cannot_assign_issue _______________________
+tests\test_tdd_issue_lifecycle.py:166: in test_student_cannot_assign_issue
+    issue_service.assign_issue(
+src\campusfix\services\issue_service.py:74: in assign_issue
+    raise NotImplementedError("Cycle 2: assign_issue not implemented yet")
+E   NotImplementedError: Cycle 2: assign_issue not implemented yet
+________ test_assignment_rejects_non_technician_or_inactive_technician ________
+tests\test_tdd_issue_lifecycle.py:184: in test_assignment_rejects_non_technician_or_inactive_technician
+    issue_service.assign_issue(
+src\campusfix\services\issue_service.py:74: in assign_issue
+    raise NotImplementedError("Cycle 2: assign_issue not implemented yet")
+E   NotImplementedError: Cycle 2: assign_issue not implemented yet
+_______________ test_assign_nonexistent_issue_raises_not_found ________________
+tests\test_tdd_issue_lifecycle.py:200: in test_assign_nonexistent_issue_raises_not_found
+    issue_service.assign_issue(
+src\campusfix\services\issue_service.py:74: in assign_issue
+    raise NotImplementedError("Cycle 2: assign_issue not implemented yet")
+E   NotImplementedError: Cycle 2: assign_issue not implemented yet
+=========================== short test summary info ===========================
+FAILED tests/test_tdd_issue_lifecycle.py::test_facilities_staff_can_assign_open_issue_to_active_technician
+FAILED tests/test_tdd_issue_lifecycle.py::test_student_cannot_assign_issue - ...
+FAILED tests/test_tdd_issue_lifecycle.py::test_assignment_rejects_non_technician_or_inactive_technician
+FAILED tests/test_tdd_issue_lifecycle.py::test_assign_nonexistent_issue_raises_not_found
+========================= 4 failed, 6 passed in 0.16s =========================
+
+
+=== CYCLE 2: GREEN (Assignment Implementation) ===
+============================= test session starts =============================
+platform win32 -- Python 3.11.7, pytest-7.4.0, pluggy-1.0.0 -- <python-env>/python.exe
+cachedir: .pytest_cache
+rootdir: <project-root>/tdd
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.2.0
+collecting ... collected 10 items
+
+tests/test_tdd_issue_lifecycle.py::test_create_issue_with_valid_data_generates_unique_id_and_open_status PASSED [ 10%]
+tests/test_tdd_issue_lifecycle.py::test_create_issue_with_valid_optional_photo PASSED [ 20%]
+tests/test_tdd_issue_lifecycle.py::test_create_issue_rejects_empty_location_without_partial_save PASSED [ 30%]
+tests/test_tdd_issue_lifecycle.py::test_create_issue_rejects_short_or_empty_description_without_partial_save PASSED [ 40%]
+tests/test_tdd_issue_lifecycle.py::test_create_issue_rejects_invalid_photo_type_or_oversized_file PASSED [ 50%]
+tests/test_tdd_issue_lifecycle.py::test_safety_hazard_category_automatically_sets_critical_priority PASSED [ 60%]
+tests/test_tdd_issue_lifecycle.py::test_facilities_staff_can_assign_open_issue_to_active_technician PASSED [ 70%]
+tests/test_tdd_issue_lifecycle.py::test_student_cannot_assign_issue PASSED [ 80%]
+tests/test_tdd_issue_lifecycle.py::test_assignment_rejects_non_technician_or_inactive_technician PASSED [ 90%]
+tests/test_tdd_issue_lifecycle.py::test_assign_nonexistent_issue_raises_not_found PASSED [100%]
+
+============================= 10 passed in 0.04s ==============================
+
+
+=== CYCLE 2: REFACTOR (Extracted Lookup, Audit History & Notification Helpers) ===
+============================= test session starts =============================
+platform win32 -- Python 3.11.7, pytest-7.4.0, pluggy-1.0.0 -- <python-env>/python.exe
+cachedir: .pytest_cache
+rootdir: <project-root>/tdd
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.2.0
+collecting ... collected 10 items
+
+tests/test_tdd_issue_lifecycle.py::test_create_issue_with_valid_data_generates_unique_id_and_open_status PASSED [ 10%]
+tests/test_tdd_issue_lifecycle.py::test_create_issue_with_valid_optional_photo PASSED [ 20%]
+tests/test_tdd_issue_lifecycle.py::test_create_issue_rejects_empty_location_without_partial_save PASSED [ 30%]
+tests/test_tdd_issue_lifecycle.py::test_create_issue_rejects_short_or_empty_description_without_partial_save PASSED [ 40%]
+tests/test_tdd_issue_lifecycle.py::test_create_issue_rejects_invalid_photo_type_or_oversized_file PASSED [ 50%]
+tests/test_tdd_issue_lifecycle.py::test_safety_hazard_category_automatically_sets_critical_priority PASSED [ 60%]
+tests/test_tdd_issue_lifecycle.py::test_facilities_staff_can_assign_open_issue_to_active_technician PASSED [ 70%]
+tests/test_tdd_issue_lifecycle.py::test_student_cannot_assign_issue PASSED [ 80%]
+tests/test_tdd_issue_lifecycle.py::test_assignment_rejects_non_technician_or_inactive_technician PASSED [ 90%]
+tests/test_tdd_issue_lifecycle.py::test_assign_nonexistent_issue_raises_not_found PASSED [100%]
+
+============================= 10 passed in 0.02s ==============================
+
+
+=== CYCLE 3: RED (Lifecycle Transition & Ownership Tests Added) ===
+============================= test session starts =============================
+platform win32 -- Python 3.11.7, pytest-7.4.0, pluggy-1.0.0 -- <python-env>/python.exe
+cachedir: .pytest_cache
+rootdir: <project-root>/tdd
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.2.0
+collecting ... collected 15 items
+
+tests/test_tdd_issue_lifecycle.py::test_create_issue_with_valid_data_generates_unique_id_and_open_status PASSED [  6%]
+tests/test_tdd_issue_lifecycle.py::test_create_issue_with_valid_optional_photo PASSED [ 13%]
+tests/test_tdd_issue_lifecycle.py::test_create_issue_rejects_empty_location_without_partial_save PASSED [ 20%]
+tests/test_tdd_issue_lifecycle.py::test_create_issue_rejects_short_or_empty_description_without_partial_save PASSED [ 26%]
+tests/test_tdd_issue_lifecycle.py::test_create_issue_rejects_invalid_photo_type_or_oversized_file PASSED [ 33%]
+tests/test_tdd_issue_lifecycle.py::test_safety_hazard_category_automatically_sets_critical_priority PASSED [ 40%]
+tests/test_tdd_issue_lifecycle.py::test_facilities_staff_can_assign_open_issue_to_active_technician PASSED [ 46%]
+tests/test_tdd_issue_lifecycle.py::test_student_cannot_assign_issue PASSED [ 53%]
+tests/test_tdd_issue_lifecycle.py::test_assignment_rejects_non_technician_or_inactive_technician PASSED [ 60%]
+tests/test_tdd_issue_lifecycle.py::test_assign_nonexistent_issue_raises_not_found PASSED [ 66%]
+tests/test_tdd_issue_lifecycle.py::test_assigned_technician_follows_valid_lifecycle_to_closed FAILED [ 73%]
+tests/test_tdd_issue_lifecycle.py::test_cannot_skip_directly_from_assigned_or_open_to_closed FAILED [ 80%]
+tests/test_tdd_issue_lifecycle.py::test_unassigned_technician_or_student_cannot_update_status FAILED [ 86%]
+tests/test_tdd_issue_lifecycle.py::test_closing_issue_requires_non_empty_resolution_note FAILED [ 93%]
+tests/test_tdd_issue_lifecycle.py::test_closed_issue_cannot_transition_back_to_in_progress FAILED [100%]
+
+================================== FAILURES ===================================
+_________ test_assigned_technician_follows_valid_lifecycle_to_closed __________
+tests\test_tdd_issue_lifecycle.py:225: in test_assigned_technician_follows_valid_lifecycle_to_closed
+    in_progress = issue_service.update_status(
+src\campusfix\services\issue_service.py:110: in update_status
+    raise NotImplementedError("Cycle 3: update_status not implemented yet")
+E   NotImplementedError: Cycle 3: update_status not implemented yet
+__________ test_cannot_skip_directly_from_assigned_or_open_to_closed __________
+tests\test_tdd_issue_lifecycle.py:257: in test_cannot_skip_directly_from_assigned_or_open_to_closed
+    issue_service.update_status(
+src\campusfix\services\issue_service.py:110: in update_status
+    raise NotImplementedError("Cycle 3: update_status not implemented yet")
+E   NotImplementedError: Cycle 3: update_status not implemented yet
+_________ test_unassigned_technician_or_student_cannot_update_status __________
+tests\test_tdd_issue_lifecycle.py:277: in test_unassigned_technician_or_student_cannot_update_status
+    issue_service.update_status(
+src\campusfix\services\issue_service.py:110: in update_status
+    raise NotImplementedError("Cycle 3: update_status not implemented yet")
+E   NotImplementedError: Cycle 3: update_status not implemented yet
+____________ test_closing_issue_requires_non_empty_resolution_note ____________
+tests\test_tdd_issue_lifecycle.py:301: in test_closing_issue_requires_non_empty_resolution_note
+    issue_service.update_status(issue.issue_id, "USR-TECH-01", IssueStatus.IN_PROGRESS)
+src\campusfix\services\issue_service.py:110: in update_status
+    raise NotImplementedError("Cycle 3: update_status not implemented yet")
+E   NotImplementedError: Cycle 3: update_status not implemented yet
+___________ test_closed_issue_cannot_transition_back_to_in_progress ___________
+tests\test_tdd_issue_lifecycle.py:322: in test_closed_issue_cannot_transition_back_to_in_progress
+    issue_service.update_status(issue.issue_id, "USR-TECH-02", IssueStatus.IN_PROGRESS)
+src\campusfix\services\issue_service.py:110: in update_status
+    raise NotImplementedError("Cycle 3: update_status not implemented yet")
+E   NotImplementedError: Cycle 3: update_status not implemented yet
+=========================== short test summary info ===========================
+FAILED tests/test_tdd_issue_lifecycle.py::test_assigned_technician_follows_valid_lifecycle_to_closed
+FAILED tests/test_tdd_issue_lifecycle.py::test_cannot_skip_directly_from_assigned_or_open_to_closed
+FAILED tests/test_tdd_issue_lifecycle.py::test_unassigned_technician_or_student_cannot_update_status
+FAILED tests/test_tdd_issue_lifecycle.py::test_closing_issue_requires_non_empty_resolution_note
+FAILED tests/test_tdd_issue_lifecycle.py::test_closed_issue_cannot_transition_back_to_in_progress
+======================== 5 failed, 10 passed in 0.20s =========================
+
+
+=== CYCLE 3: GREEN (Minimal Status Transition Implementation) ===
+============================= test session starts =============================
+platform win32 -- Python 3.11.7, pytest-7.4.0, pluggy-1.0.0 -- <python-env>/python.exe
+cachedir: .pytest_cache
+rootdir: <project-root>/tdd
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.2.0
+collecting ... collected 15 items
+
+tests/test_tdd_issue_lifecycle.py::test_create_issue_with_valid_data_generates_unique_id_and_open_status PASSED [  6%]
+tests/test_tdd_issue_lifecycle.py::test_create_issue_with_valid_optional_photo PASSED [ 13%]
+tests/test_tdd_issue_lifecycle.py::test_create_issue_rejects_empty_location_without_partial_save PASSED [ 20%]
+tests/test_tdd_issue_lifecycle.py::test_create_issue_rejects_short_or_empty_description_without_partial_save PASSED [ 26%]
+tests/test_tdd_issue_lifecycle.py::test_create_issue_rejects_invalid_photo_type_or_oversized_file PASSED [ 33%]
+tests/test_tdd_issue_lifecycle.py::test_safety_hazard_category_automatically_sets_critical_priority PASSED [ 40%]
+tests/test_tdd_issue_lifecycle.py::test_facilities_staff_can_assign_open_issue_to_active_technician PASSED [ 46%]
+tests/test_tdd_issue_lifecycle.py::test_student_cannot_assign_issue PASSED [ 53%]
+tests/test_tdd_issue_lifecycle.py::test_assignment_rejects_non_technician_or_inactive_technician PASSED [ 60%]
+tests/test_tdd_issue_lifecycle.py::test_assign_nonexistent_issue_raises_not_found PASSED [ 66%]
+tests/test_tdd_issue_lifecycle.py::test_assigned_technician_follows_valid_lifecycle_to_closed PASSED [ 73%]
+tests/test_tdd_issue_lifecycle.py::test_cannot_skip_directly_from_assigned_or_open_to_closed PASSED [ 80%]
+tests/test_tdd_issue_lifecycle.py::test_unassigned_technician_or_student_cannot_update_status PASSED [ 86%]
+tests/test_tdd_issue_lifecycle.py::test_closing_issue_requires_non_empty_resolution_note PASSED [ 93%]
+tests/test_tdd_issue_lifecycle.py::test_closed_issue_cannot_transition_back_to_in_progress PASSED [100%]
+
+============================= 15 passed in 0.04s ==============================
+
+
+=== CYCLE 3: REFACTOR (Declarative State Transition Table for OCP) ===
+============================= test session starts =============================
+platform win32 -- Python 3.11.7, pytest-7.4.0, pluggy-1.0.0 -- <python-env>/python.exe
+cachedir: .pytest_cache
+rootdir: <project-root>/tdd
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.2.0
+collecting ... collected 15 items
+
+tests/test_tdd_issue_lifecycle.py::test_create_issue_with_valid_data_generates_unique_id_and_open_status PASSED [  6%]
+tests/test_tdd_issue_lifecycle.py::test_create_issue_with_valid_optional_photo PASSED [ 13%]
+tests/test_tdd_issue_lifecycle.py::test_create_issue_rejects_empty_location_without_partial_save PASSED [ 20%]
+tests/test_tdd_issue_lifecycle.py::test_create_issue_rejects_short_or_empty_description_without_partial_save PASSED [ 26%]
+tests/test_tdd_issue_lifecycle.py::test_create_issue_rejects_invalid_photo_type_or_oversized_file PASSED [ 33%]
+tests/test_tdd_issue_lifecycle.py::test_safety_hazard_category_automatically_sets_critical_priority PASSED [ 40%]
+tests/test_tdd_issue_lifecycle.py::test_facilities_staff_can_assign_open_issue_to_active_technician PASSED [ 46%]
+tests/test_tdd_issue_lifecycle.py::test_student_cannot_assign_issue PASSED [ 53%]
+tests/test_tdd_issue_lifecycle.py::test_assignment_rejects_non_technician_or_inactive_technician PASSED [ 60%]
+tests/test_tdd_issue_lifecycle.py::test_assign_nonexistent_issue_raises_not_found PASSED [ 66%]
+tests/test_tdd_issue_lifecycle.py::test_assigned_technician_follows_valid_lifecycle_to_closed PASSED [ 73%]
+tests/test_tdd_issue_lifecycle.py::test_cannot_skip_directly_from_assigned_or_open_to_closed PASSED [ 80%]
+tests/test_tdd_issue_lifecycle.py::test_unassigned_technician_or_student_cannot_update_status PASSED [ 86%]
+tests/test_tdd_issue_lifecycle.py::test_closing_issue_requires_non_empty_resolution_note PASSED [ 93%]
+tests/test_tdd_issue_lifecycle.py::test_closed_issue_cannot_transition_back_to_in_progress PASSED [100%]
+
+============================= 15 passed in 0.05s ==============================
+
+
+=== CYCLE 4: RED (Access Control & Admin Statistics Tests Added) ===
+============================= test session starts =============================
+platform win32 -- Python 3.11.7, pytest-7.4.0, pluggy-1.0.0 -- <python-env>/python.exe
+cachedir: .pytest_cache
+rootdir: <project-root>/tdd
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.2.0
+collecting ... collected 18 items
+
+tests/test_tdd_issue_lifecycle.py::test_create_issue_with_valid_data_generates_unique_id_and_open_status PASSED [  5%]
+tests/test_tdd_issue_lifecycle.py::test_create_issue_with_valid_optional_photo PASSED [ 11%]
+tests/test_tdd_issue_lifecycle.py::test_create_issue_rejects_empty_location_without_partial_save PASSED [ 16%]
+tests/test_tdd_issue_lifecycle.py::test_create_issue_rejects_short_or_empty_description_without_partial_save PASSED [ 22%]
+tests/test_tdd_issue_lifecycle.py::test_create_issue_rejects_invalid_photo_type_or_oversized_file PASSED [ 27%]
+tests/test_tdd_issue_lifecycle.py::test_safety_hazard_category_automatically_sets_critical_priority PASSED [ 33%]
+tests/test_tdd_issue_lifecycle.py::test_facilities_staff_can_assign_open_issue_to_active_technician PASSED [ 38%]
+tests/test_tdd_issue_lifecycle.py::test_student_cannot_assign_issue PASSED [ 44%]
+tests/test_tdd_issue_lifecycle.py::test_assignment_rejects_non_technician_or_inactive_technician PASSED [ 50%]
+tests/test_tdd_issue_lifecycle.py::test_assign_nonexistent_issue_raises_not_found PASSED [ 55%]
+tests/test_tdd_issue_lifecycle.py::test_assigned_technician_follows_valid_lifecycle_to_closed PASSED [ 61%]
+tests/test_tdd_issue_lifecycle.py::test_cannot_skip_directly_from_assigned_or_open_to_closed PASSED [ 66%]
+tests/test_tdd_issue_lifecycle.py::test_unassigned_technician_or_student_cannot_update_status PASSED [ 72%]
+tests/test_tdd_issue_lifecycle.py::test_closing_issue_requires_non_empty_resolution_note PASSED [ 77%]
+tests/test_tdd_issue_lifecycle.py::test_closed_issue_cannot_transition_back_to_in_progress PASSED [ 83%]
+tests/test_tdd_issue_lifecycle.py::test_reporter_can_view_only_their_own_reports_and_cannot_access_others FAILED [ 88%]
+tests/test_tdd_issue_lifecycle.py::test_administrator_can_view_department_statistics FAILED [ 94%]
+tests/test_tdd_issue_lifecycle.py::test_non_administrator_cannot_view_department_statistics FAILED [100%]
+
+================================== FAILURES ===================================
+___ test_reporter_can_view_only_their_own_reports_and_cannot_access_others ____
+tests\test_tdd_issue_lifecycle.py:359: in test_reporter_can_view_only_their_own_reports_and_cannot_access_others
+    my_issues = issue_service.get_my_issues("USR-STU-01")
+src\campusfix\services\issue_service.py:162: in get_my_issues
+    raise NotImplementedError("Cycle 4: get_my_issues not implemented yet")
+E   NotImplementedError: Cycle 4: get_my_issues not implemented yet
+______________ test_administrator_can_view_department_statistics ______________
+tests\test_tdd_issue_lifecycle.py:393: in test_administrator_can_view_department_statistics
+    stats = issue_service.get_department_statistics(
+src\campusfix\services\issue_service.py:170: in get_department_statistics
+    raise NotImplementedError("Cycle 4: get_department_statistics not implemented yet")
+E   NotImplementedError: Cycle 4: get_department_statistics not implemented yet
+__________ test_non_administrator_cannot_view_department_statistics ___________
+tests\test_tdd_issue_lifecycle.py:410: in test_non_administrator_cannot_view_department_statistics
+    issue_service.get_department_statistics(actor_id="USR-STU-01")
+src\campusfix\services\issue_service.py:170: in get_department_statistics
+    raise NotImplementedError("Cycle 4: get_department_statistics not implemented yet")
+E   NotImplementedError: Cycle 4: get_department_statistics not implemented yet
+=========================== short test summary info ===========================
+FAILED tests/test_tdd_issue_lifecycle.py::test_reporter_can_view_only_their_own_reports_and_cannot_access_others
+FAILED tests/test_tdd_issue_lifecycle.py::test_administrator_can_view_department_statistics
+FAILED tests/test_tdd_issue_lifecycle.py::test_non_administrator_cannot_view_department_statistics
+======================== 3 failed, 15 passed in 0.22s =========================
+
+
+=== CYCLE 4: GREEN (Access Control & Admin Statistics Implementation) ===
+============================= test session starts =============================
+platform win32 -- Python 3.11.7, pytest-7.4.0, pluggy-1.0.0 -- <python-env>/python.exe
+cachedir: .pytest_cache
+rootdir: <project-root>/tdd
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.2.0
+collecting ... collected 18 items
+
+tests/test_tdd_issue_lifecycle.py::test_create_issue_with_valid_data_generates_unique_id_and_open_status PASSED [  5%]
+tests/test_tdd_issue_lifecycle.py::test_create_issue_with_valid_optional_photo PASSED [ 11%]
+tests/test_tdd_issue_lifecycle.py::test_create_issue_rejects_empty_location_without_partial_save PASSED [ 16%]
+tests/test_tdd_issue_lifecycle.py::test_create_issue_rejects_short_or_empty_description_without_partial_save PASSED [ 22%]
+tests/test_tdd_issue_lifecycle.py::test_create_issue_rejects_invalid_photo_type_or_oversized_file PASSED [ 27%]
+tests/test_tdd_issue_lifecycle.py::test_safety_hazard_category_automatically_sets_critical_priority PASSED [ 33%]
+tests/test_tdd_issue_lifecycle.py::test_facilities_staff_can_assign_open_issue_to_active_technician PASSED [ 38%]
+tests/test_tdd_issue_lifecycle.py::test_student_cannot_assign_issue PASSED [ 44%]
+tests/test_tdd_issue_lifecycle.py::test_assignment_rejects_non_technician_or_inactive_technician PASSED [ 50%]
+tests/test_tdd_issue_lifecycle.py::test_assign_nonexistent_issue_raises_not_found PASSED [ 55%]
+tests/test_tdd_issue_lifecycle.py::test_assigned_technician_follows_valid_lifecycle_to_closed PASSED [ 61%]
+tests/test_tdd_issue_lifecycle.py::test_cannot_skip_directly_from_assigned_or_open_to_closed PASSED [ 66%]
+tests/test_tdd_issue_lifecycle.py::test_unassigned_technician_or_student_cannot_update_status PASSED [ 72%]
+tests/test_tdd_issue_lifecycle.py::test_closing_issue_requires_non_empty_resolution_note PASSED [ 77%]
+tests/test_tdd_issue_lifecycle.py::test_closed_issue_cannot_transition_back_to_in_progress PASSED [ 83%]
+tests/test_tdd_issue_lifecycle.py::test_reporter_can_view_only_their_own_reports_and_cannot_access_others PASSED [ 88%]
+tests/test_tdd_issue_lifecycle.py::test_administrator_can_view_department_statistics PASSED [ 94%]
+tests/test_tdd_issue_lifecycle.py::test_non_administrator_cannot_view_department_statistics PASSED [100%]
+
+============================= 18 passed in 0.06s ==============================
+
+
+=== CYCLE 4: REFACTOR + REPOSITORY INTEGRATION (FINAL RUN) ===
+============================= test session starts =============================
+platform win32 -- Python 3.11.7, pytest-7.4.0, pluggy-1.0.0 -- <python-env>/python.exe
+cachedir: .pytest_cache
+rootdir: <project-root>/tdd
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.2.0
+collecting ... collected 22 items
+
+tests/test_repository_integration.py::test_full_issue_lifecycle_behaves_identically_across_repository_backends[in_memory] PASSED [  4%]
+tests/test_repository_integration.py::test_full_issue_lifecycle_behaves_identically_across_repository_backends[sqlite] PASSED [  9%]
+tests/test_repository_integration.py::test_sqlite_repository_persists_data_across_reconnections_and_avoids_partial_saves PASSED [ 13%]
+tests/test_repository_integration.py::test_issue_submission_completes_within_two_seconds_under_sqlite_test_conditions PASSED [ 18%]
+tests/test_tdd_issue_lifecycle.py::test_create_issue_with_valid_data_generates_unique_id_and_open_status PASSED [ 22%]
+tests/test_tdd_issue_lifecycle.py::test_create_issue_with_valid_optional_photo PASSED [ 27%]
+tests/test_tdd_issue_lifecycle.py::test_create_issue_rejects_empty_location_without_partial_save PASSED [ 31%]
+tests/test_tdd_issue_lifecycle.py::test_create_issue_rejects_short_or_empty_description_without_partial_save PASSED [ 36%]
+tests/test_tdd_issue_lifecycle.py::test_create_issue_rejects_invalid_photo_type_or_oversized_file PASSED [ 40%]
+tests/test_tdd_issue_lifecycle.py::test_safety_hazard_category_automatically_sets_critical_priority PASSED [ 45%]
+tests/test_tdd_issue_lifecycle.py::test_facilities_staff_can_assign_open_issue_to_active_technician PASSED [ 50%]
+tests/test_tdd_issue_lifecycle.py::test_student_cannot_assign_issue PASSED [ 54%]
+tests/test_tdd_issue_lifecycle.py::test_assignment_rejects_non_technician_or_inactive_technician PASSED [ 59%]
+tests/test_tdd_issue_lifecycle.py::test_assign_nonexistent_issue_raises_not_found PASSED [ 63%]
+tests/test_tdd_issue_lifecycle.py::test_assigned_technician_follows_valid_lifecycle_to_closed PASSED [ 68%]
+tests/test_tdd_issue_lifecycle.py::test_cannot_skip_directly_from_assigned_or_open_to_closed PASSED [ 72%]
+tests/test_tdd_issue_lifecycle.py::test_unassigned_technician_or_student_cannot_update_status PASSED [ 77%]
+tests/test_tdd_issue_lifecycle.py::test_closing_issue_requires_non_empty_resolution_note PASSED [ 81%]
+tests/test_tdd_issue_lifecycle.py::test_closed_issue_cannot_transition_back_to_in_progress PASSED [ 86%]
+tests/test_tdd_issue_lifecycle.py::test_reporter_can_view_only_their_own_reports_and_cannot_access_others PASSED [ 90%]
+tests/test_tdd_issue_lifecycle.py::test_administrator_can_view_department_statistics PASSED [ 95%]
+tests/test_tdd_issue_lifecycle.py::test_non_administrator_cannot_view_department_statistics PASSED [100%]
+
+============================= 22 passed in 0.23s ==============================
+
+

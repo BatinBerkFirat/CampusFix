@@ -1,0 +1,51 @@
+classDiagram
+  class User {
+    +user_id: String
+    +email: String
+    +department: String
+    +role: UserRole
+    +is_active: Boolean
+  }
+  class StudentStaff
+  class FacilitiesStaff
+  class Technician {
+    +specialty: String
+  }
+  class Administrator
+
+  class Issue {
+    +issue_id: String
+    +location: String
+    +description: String
+    +category: IssueCategory
+    +priority: IssuePriority
+    +status: IssueStatus
+    +created_at: DateTime
+    +closed_at: DateTime
+    +resolution_note: String
+  }
+  class PhotoAttachment {
+    +filename: String
+    +content_type: String
+    +size_bytes: int
+    +exif_stripped: Boolean
+  }
+  class StatusHistoryEntry {
+    +from_status: IssueStatus
+    +to_status: IssueStatus
+    +changed_by_id: String
+    +timestamp: DateTime
+    +note: String
+  }
+  class Department {
+    +department_name: String
+  }
+
+  User <|-- StudentStaff
+  User <|-- FacilitiesStaff
+  User <|-- Technician
+  User <|-- Administrator
+  User "1" --> "0..*" Issue : reports / assigned
+  Issue "1" --> "0..1" PhotoAttachment : optional photo (F2)
+  Issue "1" --> "1..*" StatusHistoryEntry : audit trail
+  Department "1" ..> "0..*" Issue : aggregates stats (F6)

@@ -1,0 +1,235 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 660" width="960" height="660" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="uml-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9" fill="none" stroke="#334155" stroke-width="1.5"/>
+    </marker>
+    <marker id="uml-inherit" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto">
+      <path d="M 1 1 L 10 6 L 1 11 Z" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="660" fill="#ffffff" rx="8"/>
+  <text x="20" y="26" font-size="15" font-weight="700" fill="#0f172a">UML Design Class Diagram — CampusFix Main Flow (Mapped to Containers &amp; Layers)</text>
+  <text x="20" y="42" font-size="10.5" fill="#64748b">Every class belongs to one container and one architectural layer; likely change boundaries are marked &lt;&lt;interface&gt;&gt;</text>
+
+  <!-- Band 1: Presentation -->
+  <rect x="16" y="54" width="230" height="106" rx="6" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="26" y="69" font-size="9" font-weight="700" fill="#1d4ed8">CONTAINER: API  |  PRESENTATION</text>
+  <rect x="26" y="76" width="210" height="76" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.3"/>
+  <rect x="26" y="76" width="210" height="22" fill="#dbeafe" stroke="#1d4ed8"/>
+  <text x="131" y="91" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">IssueController</text>
+  <text x="33" y="112" font-size="9" fill="#334155">- service: IssueService</text>
+  <line x1="26" y1="118" x2="236" y2="118" stroke="#cbd5e1"/>
+  <text x="33" y="131" font-size="9" fill="#0f172a">+ post_issue(req): HTTP 201</text>
+  <text x="33" y="144" font-size="9" fill="#0f172a">+ patch_assign / patch_status()</text>
+
+  <!-- Band 2: Business Logic -->
+  <rect x="264" y="54" width="680" height="170" rx="6" fill="#f0fdf4" stroke="#86efac"/>
+  <text x="274" y="69" font-size="9" font-weight="700" fill="#166534">CONTAINER: CORE APPLICATION  |  BUSINESS LOGIC LAYER</text>
+
+  <!-- IssueService -->
+  <rect x="276" y="76" width="268" height="138" fill="#ffffff" stroke="#15803d" stroke-width="1.4"/>
+  <rect x="276" y="76" width="268" height="22" fill="#dcfce7" stroke="#15803d"/>
+  <text x="410" y="91" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">IssueService</text>
+  <text x="283" y="110" font-size="8.8" fill="#334155">- _issue_repo: IssueRepository</text>
+  <text x="283" y="122" font-size="8.8" fill="#334155">- _user_repo: UserRepository</text>
+  <text x="283" y="134" font-size="8.8" fill="#334155">- _notifier: NotificationService</text>
+  <line x1="276" y1="140" x2="544" y2="140" stroke="#cbd5e1"/>
+  <text x="283" y="153" font-size="8.8" fill="#0f172a">+ create_issue(reporter_id, loc, desc, cat, photo): Issue</text>
+  <text x="283" y="165" font-size="8.8" fill="#0f172a">+ assign_issue(issue_id, actor_id, tech_id): Issue</text>
+  <text x="283" y="177" font-size="8.8" fill="#0f172a">+ update_status(issue_id, actor_id, status, note): Issue</text>
+  <text x="283" y="189" font-size="8.8" fill="#0f172a">+ get_my_issues(actor_id): List&lt;Issue&gt;</text>
+  <text x="283" y="201" font-size="8.8" fill="#0f172a">+ get_department_statistics(actor_id, dept): Stats</text>
+
+  <!-- IssueValidator -->
+  <rect x="564" y="76" width="166" height="138" fill="#ffffff" stroke="#15803d" stroke-width="1.3"/>
+  <rect x="564" y="76" width="166" height="22" fill="#dcfce7" stroke="#15803d"/>
+  <text x="647" y="91" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">IssueValidator</text>
+  <text x="570" y="112" font-size="8.5" fill="#334155">+ ALLOWED_PHOTO_TYPES</text>
+  <text x="570" y="125" font-size="8.5" fill="#334155">+ MAX_PHOTO_BYTES = 5MB</text>
+  <line x1="564" y1="133" x2="730" y2="133" stroke="#cbd5e1"/>
+  <text x="570" y="147" font-size="8.5" fill="#0f172a">+ validate_location(loc)</text>
+  <text x="570" y="160" font-size="8.5" fill="#0f172a">+ validate_description(d)</text>
+  <text x="570" y="173" font-size="8.5" fill="#0f172a">+ validate_photo(photo)</text>
+  <text x="570" y="186" font-size="8.5" fill="#0f172a">+ validate_resolution_note()</text>
+
+  <!-- NotificationService Interface -->
+  <rect x="748" y="76" width="184" height="66" fill="#ffffff" stroke="#b45309" stroke-width="1.5" stroke-dasharray="4,2"/>
+  <rect x="748" y="76" width="184" height="30" fill="#fef3c7" stroke="#b45309"/>
+  <text x="840" y="88" text-anchor="middle" font-size="8.2" font-weight="700" fill="#b45309">&lt;&lt;interface&gt;&gt; [Change Likely]</text>
+  <text x="840" y="101" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">NotificationService</text>
+  <text x="754" y="122" font-size="8.5" fill="#0f172a">+ notify(recipient_id, subj, body,</text>
+  <text x="754" y="134" font-size="8.5" fill="#0f172a">         issue_id): void</text>
+
+  <!-- InMemoryNotificationService -->
+  <rect x="748" y="164" width="184" height="50" fill="#ffffff" stroke="#15803d" stroke-width="1.2"/>
+  <rect x="748" y="164" width="184" height="20" fill="#dcfce7" stroke="#15803d"/>
+  <text x="840" y="178" text-anchor="middle" font-size="9.2" font-weight="700" fill="#0f172a">InMemoryNotificationService</text>
+  <text x="754" y="196" font-size="8.5" fill="#334155">+ sent_messages: List</text>
+  <text x="754" y="208" font-size="8.5" fill="#0f172a">+ notify(...): void</text>
+
+  <!-- Band 3: Data Access Layer -->
+  <rect x="16" y="242" width="446" height="196" rx="6" fill="#fefce8" stroke="#fde047"/>
+  <text x="26" y="257" font-size="9" font-weight="700" fill="#854d0e">CONTAINER: CORE APPLICATION  |  DATA ACCESS LAYER (Repository Pattern)</text>
+
+  <!-- IssueRepository Interface -->
+  <rect x="26" y="266" width="212" height="96" fill="#ffffff" stroke="#b45309" stroke-width="1.6" stroke-dasharray="4,2"/>
+  <rect x="26" y="266" width="212" height="30" fill="#fef3c7" stroke="#b45309"/>
+  <text x="132" y="278" text-anchor="middle" font-size="8.2" font-weight="700" fill="#b45309">&lt;&lt;interface&gt;&gt; [Change Likely]</text>
+  <text x="132" y="291" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">IssueRepository</text>
+  <text x="32" y="310" font-size="8.5" fill="#0f172a">+ save(issue: Issue): Issue</text>
+  <text x="32" y="322" font-size="8.5" fill="#0f172a">+ get_by_id(id): Optional&lt;Issue&gt;</text>
+  <text x="32" y="334" font-size="8.5" fill="#0f172a">+ list_by_reporter(id): List&lt;Issue&gt;</text>
+  <text x="32" y="346" font-size="8.5" fill="#0f172a">+ list_all(dept): List&lt;Issue&gt;</text>
+  <text x="32" y="358" font-size="8.5" fill="#0f172a">+ count(): int</text>
+
+  <!-- UserRepository Interface -->
+  <rect x="256" y="266" width="194" height="72" fill="#ffffff" stroke="#b45309" stroke-width="1.5" stroke-dasharray="4,2"/>
+  <rect x="256" y="266" width="194" height="28" fill="#fef3c7" stroke="#b45309"/>
+  <text x="353" y="277" text-anchor="middle" font-size="8.2" font-weight="700" fill="#b45309">&lt;&lt;interface&gt;&gt;</text>
+  <text x="353" y="289" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">UserRepository</text>
+  <text x="262" y="308" font-size="8.5" fill="#0f172a">+ save(user: User): User</text>
+  <text x="262" y="321" font-size="8.5" fill="#0f172a">+ get_by_id(id): Optional&lt;User&gt;</text>
+
+  <!-- Concrete Repositories -->
+  <rect x="26" y="384" width="134" height="44" fill="#ffffff" stroke="#b45309" stroke-width="1.2"/>
+  <rect x="26" y="384" width="134" height="19" fill="#ffedd5" stroke="#b45309"/>
+  <text x="93" y="397" text-anchor="middle" font-size="8.8" font-weight="700" fill="#0f172a">InMemoryIssueRepo</text>
+  <text x="32" y="416" font-size="8.2" fill="#334155">- _store: Dict[str, Issue]</text>
+
+  <rect x="170" y="384" width="134" height="44" fill="#ffffff" stroke="#b45309" stroke-width="1.2"/>
+  <rect x="170" y="384" width="134" height="19" fill="#ffedd5" stroke="#b45309"/>
+  <text x="237" y="397" text-anchor="middle" font-size="8.8" font-weight="700" fill="#0f172a">SQLiteIssueRepository</text>
+  <text x="176" y="416" font-size="8.2" fill="#334155">- _conn: sqlite3.Conn</text>
+
+  <rect x="316" y="384" width="134" height="44" fill="#ffffff" stroke="#b45309" stroke-width="1.2"/>
+  <rect x="316" y="384" width="134" height="19" fill="#ffedd5" stroke="#b45309"/>
+  <text x="383" y="397" text-anchor="middle" font-size="8.8" font-weight="700" fill="#0f172a">InMemoryUserRepo</text>
+  <text x="322" y="416" font-size="8.2" fill="#334155">- _users: Dict[str, User]</text>
+
+  <!-- Band 4: Domain Models -->
+  <rect x="478" y="242" width="466" height="404" rx="6" fill="#f8fafc" stroke="#94a3b8"/>
+  <text x="488" y="257" font-size="9" font-weight="700" fill="#334155">CONTAINER: CORE APPLICATION  |  DOMAIN MODEL (Shared Entities)</text>
+
+  <!-- Issue Entity -->
+  <rect x="492" y="266" width="218" height="162" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>
+  <rect x="492" y="266" width="218" height="22" fill="#e2e8f0" stroke="#334155"/>
+  <text x="601" y="281" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">Issue</text>
+  <text x="498" y="301" font-size="8.5" fill="#334155">+ issue_id: str</text>
+  <text x="498" y="313" font-size="8.5" fill="#334155">+ reporter_id: str</text>
+  <text x="498" y="325" font-size="8.5" fill="#334155">+ department: str</text>
+  <text x="498" y="337" font-size="8.5" fill="#334155">+ location: str</text>
+  <text x="498" y="349" font-size="8.5" fill="#334155">+ description: str</text>
+  <text x="498" y="361" font-size="8.5" fill="#334155">+ category: IssueCategory</text>
+  <text x="498" y="373" font-size="8.5" fill="#334155">+ priority: IssuePriority</text>
+  <text x="498" y="385" font-size="8.5" fill="#334155">+ status: IssueStatus</text>
+  <text x="498" y="397" font-size="8.5" fill="#334155">+ assigned_technician_id: str?</text>
+  <text x="498" y="409" font-size="8.5" fill="#334155">+ resolution_note: str?</text>
+  <text x="498" y="421" font-size="8.5" fill="#334155">+ created_at / closed_at: datetime</text>
+
+  <!-- PhotoAttachment & StatusHistoryEntry -->
+  <rect x="742" y="266" width="188" height="74" fill="#ffffff" stroke="#334155" stroke-width="1.2"/>
+  <rect x="742" y="266" width="188" height="20" fill="#e2e8f0" stroke="#334155"/>
+  <text x="836" y="280" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">PhotoAttachment</text>
+  <text x="748" y="298" font-size="8.3" fill="#334155">+ filename: str</text>
+  <text x="748" y="310" font-size="8.3" fill="#334155">+ content_type: str</text>
+  <text x="748" y="322" font-size="8.3" fill="#334155">+ size_bytes: int</text>
+  <text x="748" y="334" font-size="8.3" fill="#334155">+ exif_stripped: bool</text>
+
+  <rect x="742" y="354" width="188" height="74" fill="#ffffff" stroke="#334155" stroke-width="1.2"/>
+  <rect x="742" y="354" width="188" height="20" fill="#e2e8f0" stroke="#334155"/>
+  <text x="836" y="368" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">StatusHistoryEntry</text>
+  <text x="748" y="386" font-size="8.3" fill="#334155">+ from_status: IssueStatus?</text>
+  <text x="748" y="398" font-size="8.3" fill="#334155">+ to_status: IssueStatus</text>
+  <text x="748" y="410" font-size="8.3" fill="#334155">+ changed_by_id: str</text>
+  <text x="748" y="422" font-size="8.3" fill="#334155">+ timestamp: datetime; note: str</text>
+
+  <!-- User Parent Class -->
+  <rect x="565" y="454" width="275" height="106" fill="#ffffff" stroke="#0f4c81" stroke-width="1.5"/>
+  <rect x="565" y="454" width="275" height="22" fill="#dbeafe" stroke="#0f4c81"/>
+  <text x="702" y="469" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">User</text>
+  <text x="572" y="489" font-size="8.5" fill="#334155">+ user_id: str; full_name: str; email: str</text>
+  <text x="572" y="501" font-size="8.5" fill="#334155">+ department: str; role: UserRole; is_active: bool</text>
+  <line x1="565" y1="507" x2="840" y2="507" stroke="#cbd5e1"/>
+  <text x="572" y="520" font-size="8.5" fill="#0f172a">+ can_report_issue(): bool</text>
+  <text x="572" y="532" font-size="8.5" fill="#0f172a">+ can_assign_issue(): bool</text>
+  <text x="572" y="544" font-size="8.5" fill="#0f172a">+ can_update_assigned_issue() / can_view_statistics()</text>
+
+  <!-- User Subclasses -->
+  <rect x="490" y="592" width="102" height="42" fill="#ffffff" stroke="#0f4c81" stroke-width="1.2"/>
+  <rect x="490" y="592" width="102" height="19" fill="#eff6ff" stroke="#0f4c81"/>
+  <text x="541" y="605" text-anchor="middle" font-size="8.8" font-weight="700" fill="#0f172a">StudentStaff</text>
+  <text x="496" y="625" font-size="8" fill="#334155">role=STUDENT</text>
+
+  <rect x="602" y="592" width="106" height="42" fill="#ffffff" stroke="#0f4c81" stroke-width="1.2"/>
+  <rect x="602" y="592" width="106" height="19" fill="#eff6ff" stroke="#0f4c81"/>
+  <text x="655" y="605" text-anchor="middle" font-size="8.8" font-weight="700" fill="#0f172a">FacilitiesStaff</text>
+  <text x="608" y="625" font-size="8" fill="#334155">role=FACILITIES</text>
+
+  <rect x="718" y="592" width="104" height="42" fill="#ffffff" stroke="#0f4c81" stroke-width="1.2"/>
+  <rect x="718" y="592" width="104" height="19" fill="#eff6ff" stroke="#0f4c81"/>
+  <text x="770" y="605" text-anchor="middle" font-size="8.8" font-weight="700" fill="#0f172a">Technician</text>
+  <text x="724" y="625" font-size="8" fill="#334155">+ specialty: str</text>
+
+  <rect x="832" y="592" width="102" height="42" fill="#ffffff" stroke="#0f4c81" stroke-width="1.2"/>
+  <rect x="832" y="592" width="102" height="19" fill="#eff6ff" stroke="#0f4c81"/>
+  <text x="883" y="605" text-anchor="middle" font-size="8.8" font-weight="700" fill="#0f172a">Administrator</text>
+  <text x="838" y="625" font-size="8" fill="#334155">role=ADMIN</text>
+
+  <!-- Database Layer Note Box -->
+  <rect x="16" y="454" width="446" height="192" rx="6" fill="#f0fdfa" stroke="#5eead4"/>
+  <text x="26" y="470" font-size="9" font-weight="700" fill="#115e59">CONTAINER: RELATIONAL DB  |  DATABASE LAYER &amp; DESIGN NOTES</text>
+  <rect x="28" y="482" width="200" height="72" rx="4" fill="#ffffff" stroke="#0f766e"/>
+  <text x="128" y="500" text-anchor="middle" font-size="10" font-weight="700" fill="#0f766e">Table: issues</text>
+  <text x="36" y="516" font-size="8.4" fill="#334155">PK: issue_id | FK: reporter_id,</text>
+  <text x="36" y="529" font-size="8.4" fill="#334155">assigned_technician_id | status,</text>
+  <text x="36" y="542" font-size="8.4" fill="#334155">priority, photo_json, history_json</text>
+
+  <rect x="242" y="482" width="208" height="72" rx="4" fill="#ffffff" stroke="#0f766e"/>
+  <text x="346" y="500" text-anchor="middle" font-size="10" font-weight="700" fill="#0f766e">Table: users</text>
+  <text x="250" y="516" font-size="8.4" fill="#334155">PK: user_id | full_name, email,</text>
+  <text x="250" y="529" font-size="8.4" fill="#334155">department, role, specialty,</text>
+  <text x="250" y="542" font-size="8.4" fill="#334155">is_active (RBAC enforcement)</text>
+
+  <text x="28" y="576" font-size="8.8" font-weight="700" fill="#0f172a">Architecture-to-Class Consistency &amp; Change Points:</text>
+  <text x="28" y="591" font-size="8.4" fill="#334155">• Likely Change #1: IssueRepository isolates InMemory / SQLite / PostgreSQL.</text>
+  <text x="28" y="605" font-size="8.4" fill="#334155">• Likely Change #2: NotificationService isolates Email / SMS / Push adapters.</text>
+  <text x="28" y="619" font-size="8.4" fill="#334155">• Dashed hollow-triangle = Interface Realization; Solid hollow-triangle = Inheritance.</text>
+  <text x="28" y="633" font-size="8.4" fill="#334155">• IssueController never imports Repositories directly (strict Layered Architecture).</text>
+
+  <!-- UML Connectors -->
+  <!-- IssueController -> IssueService -->
+  <path d="M236 114 L274 114" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#uml-arrow)"/>
+  <!-- IssueService -> IssueValidator -->
+  <path d="M544 128 L562 128" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#uml-arrow)"/>
+  <!-- IssueService -> NotificationService -->
+  <path d="M544 102 L746 102" fill="none" stroke="#334155" stroke-width="1.2" stroke-dasharray="4,2" marker-end="url(#uml-arrow)"/>
+  <!-- InMemoryNotificationService implements NotificationService -->
+  <path d="M840 164 L840 144" fill="none" stroke="#1e293b" stroke-width="1.3" stroke-dasharray="4,2" marker-end="url(#uml-inherit)"/>
+  <!-- IssueService -> IssueRepository & UserRepository -->
+  <path d="M320 214 L320 232 L132 232 L132 264" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#uml-arrow)"/>
+  <path d="M353 214 L353 264" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#uml-arrow)"/>
+  <!-- Concrete Repos implement Interfaces -->
+  <path d="M93 384 L93 364" fill="none" stroke="#1e293b" stroke-width="1.3" stroke-dasharray="4,2" marker-end="url(#uml-inherit)"/>
+  <path d="M237 384 L237 372 L180 372 L180 364" fill="none" stroke="#1e293b" stroke-width="1.3" stroke-dasharray="4,2" marker-end="url(#uml-inherit)"/>
+  <path d="M383 384 L383 340" fill="none" stroke="#1e293b" stroke-width="1.3" stroke-dasharray="4,2" marker-end="url(#uml-inherit)"/>
+  <!-- SQLiteIssueRepository -> DB -->
+  <path d="M237 428 L237 452 L128 452 L128 480" fill="none" stroke="#0f766e" stroke-width="1.3" marker-end="url(#uml-arrow)"/>
+  <!-- Issue -> PhotoAttachment (1 to 0..1) -->
+  <path d="M710 302 L740 302" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#uml-arrow)"/>
+  <text x="714" y="297" font-size="8" fill="#334155">1</text>
+  <text x="722" y="314" font-size="8" fill="#334155">0..1</text>
+  <!-- Issue -> StatusHistoryEntry (1 to 1..*) -->
+  <path d="M710 390 L740 390" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#uml-arrow)"/>
+  <text x="714" y="385" font-size="8" fill="#334155">1</text>
+  <text x="722" y="402" font-size="8" fill="#334155">1..*</text>
+  <!-- User -> Issue association (1 to 0..*) -->
+  <path d="M601 454 L601 430" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#uml-arrow)"/>
+  <text x="607" y="449" font-size="8" fill="#334155">1</text>
+  <text x="607" y="438" font-size="8" fill="#334155">0..*</text>
+  <!-- Inheritance from User subclasses -->
+  <path d="M541 592 L541 576 L702 576 L702 562" fill="none" stroke="#1e293b" stroke-width="1.3" marker-end="url(#uml-inherit)"/>
+  <path d="M655 592 L655 576" fill="none" stroke="#1e293b" stroke-width="1.3"/>
+  <path d="M770 592 L770 576 L702 576" fill="none" stroke="#1e293b" stroke-width="1.3"/>
+  <path d="M883 592 L883 576 L702 576" fill="none" stroke="#1e293b" stroke-width="1.3"/>
+</svg>

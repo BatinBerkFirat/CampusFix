@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 500" width="920" height="500" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.10"/>
+    </filter>
+  </defs>
+
+  <rect width="920" height="500" fill="#ffffff" rx="8"/>
+  <text x="24" y="30" font-size="15" font-weight="700" fill="#0f172a">C4 Level 1: System Context Diagram — CampusFix</text>
+  <text x="24" y="47" font-size="11" fill="#64748b">Actors, core system boundary, and external university systems</text>
+
+  <!-- Persons Row -->
+  <!-- Student / Staff -->
+  <g filter="url(#shadow)">
+    <rect x="30" y="72" width="188" height="104" rx="10" fill="#0f4c81" stroke="#083358" stroke-width="1.5"/>
+    <circle cx="124" cy="95" r="11" fill="#dbeafe"/>
+    <path d="M107 117 c0-9 34-9 34 0" fill="#dbeafe"/>
+    <text x="124" y="135" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">Student / Staff</text>
+    <text x="124" y="149" text-anchor="middle" font-size="9.5" fill="#bfdbfe">[Person]</text>
+    <text x="124" y="164" text-anchor="middle" font-size="9.5" fill="#e0f2fe">Reports facility issues &amp; tracks status</text>
+  </g>
+
+  <!-- Facilities Office -->
+  <g filter="url(#shadow)">
+    <rect x="252" y="72" width="188" height="104" rx="10" fill="#0f4c81" stroke="#083358" stroke-width="1.5"/>
+    <circle cx="346" cy="95" r="11" fill="#dbeafe"/>
+    <path d="M329 117 c0-9 34-9 34 0" fill="#dbeafe"/>
+    <text x="346" y="135" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">Facilities Office Staff</text>
+    <text x="346" y="149" text-anchor="middle" font-size="9.5" fill="#bfdbfe">[Person]</text>
+    <text x="346" y="164" text-anchor="middle" font-size="9.5" fill="#e0f2fe">Triages reports &amp; assigns technicians</text>
+  </g>
+
+  <!-- Technician -->
+  <g filter="url(#shadow)">
+    <rect x="476" y="72" width="188" height="104" rx="10" fill="#0f4c81" stroke="#083358" stroke-width="1.5"/>
+    <circle cx="570" cy="95" r="11" fill="#dbeafe"/>
+    <path d="M553 117 c0-9 34-9 34 0" fill="#dbeafe"/>
+    <text x="570" y="135" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">Technician</text>
+    <text x="570" y="149" text-anchor="middle" font-size="9.5" fill="#bfdbfe">[Person]</text>
+    <text x="570" y="164" text-anchor="middle" font-size="9.5" fill="#e0f2fe">Repairs &amp; updates assigned issues</text>
+  </g>
+
+  <!-- Department Administrator -->
+  <g filter="url(#shadow)">
+    <rect x="700" y="72" width="190" height="104" rx="10" fill="#0f4c81" stroke="#083358" stroke-width="1.5"/>
+    <circle cx="795" cy="95" r="11" fill="#dbeafe"/>
+    <path d="M778 117 c0-9 34-9 34 0" fill="#dbeafe"/>
+    <text x="795" y="135" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">Department Admin</text>
+    <text x="795" y="149" text-anchor="middle" font-size="9.5" fill="#bfdbfe">[Person]</text>
+    <text x="795" y="164" text-anchor="middle" font-size="9.5" fill="#e0f2fe">Monitors open issues &amp; repair times</text>
+  </g>
+
+  <!-- Core System: CampusFix -->
+  <g filter="url(#shadow)">
+    <rect x="300" y="232" width="320" height="110" rx="10" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="2"/>
+    <text x="460" y="262" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">CampusFix</text>
+    <text x="460" y="279" text-anchor="middle" font-size="10.5" fill="#bfdbfe">[Software System]</text>
+    <text x="460" y="300" text-anchor="middle" font-size="10.5" fill="#eff6ff">Campus Facility Issue Reporting &amp; Tracking System.</text>
+    <text x="460" y="316" text-anchor="middle" font-size="10" fill="#dbeafe">Manages submission, RBAC assignment, lifecycle status,</text>
+    <text x="460" y="330" text-anchor="middle" font-size="10" fill="#dbeafe">optional photos, and department maintenance analytics.</text>
+  </g>
+
+  <!-- External Systems -->
+  <!-- University SSO -->
+  <g filter="url(#shadow)">
+    <rect x="72" y="392" width="230" height="74" rx="8" fill="#64748b" stroke="#475569" stroke-width="1.5"/>
+    <text x="187" y="416" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">University Identity Provider</text>
+    <text x="187" y="431" text-anchor="middle" font-size="9.5" fill="#e2e8f0">[External System — OIDC / SSO]</text>
+    <text x="187" y="449" text-anchor="middle" font-size="9.5" fill="#f1f5f9">Authenticates campus accounts &amp; role claims</text>
+  </g>
+
+  <!-- Email Gateway -->
+  <g filter="url(#shadow)">
+    <rect x="345" y="392" width="230" height="74" rx="8" fill="#64748b" stroke="#475569" stroke-width="1.5"/>
+    <text x="460" y="416" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">Campus Email / SMTP Gateway</text>
+    <text x="460" y="431" text-anchor="middle" font-size="9.5" fill="#e2e8f0">[External System — SMTP / TLS]</text>
+    <text x="460" y="449" text-anchor="middle" font-size="9.5" fill="#f1f5f9">Delivers assignment &amp; status update alerts</text>
+  </g>
+
+  <!-- Object Storage -->
+  <g filter="url(#shadow)">
+    <rect x="618" y="392" width="230" height="74" rx="8" fill="#64748b" stroke="#475569" stroke-width="1.5"/>
+    <text x="733" y="416" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">Campus Object Storage</text>
+    <text x="733" y="431" text-anchor="middle" font-size="9.5" fill="#e2e8f0">[External System — S3-Compatible]</text>
+    <text x="733" y="449" text-anchor="middle" font-size="9.5" fill="#f1f5f9">Stores encrypted, EXIF-stripped issue photos</text>
+  </g>
+
+  <!-- Arrows from Persons to CampusFix -->
+  <path d="M124 176 L124 265 L298 265" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="132" y="246" width="150" height="17" fill="#ffffff" rx="3"/>
+  <text x="207" y="258" text-anchor="middle" font-size="9.5" fill="#334155">Submits &amp; tracks issues [HTTPS]</text>
+
+  <path d="M346 176 L390 230" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="282" y="191" width="142" height="17" fill="#ffffff" rx="3"/>
+  <text x="353" y="203" text-anchor="middle" font-size="9.5" fill="#334155">Reviews &amp; assigns [HTTPS]</text>
+
+  <path d="M570 176 L530 230" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="498" y="191" width="150" height="17" fill="#ffffff" rx="3"/>
+  <text x="573" y="203" text-anchor="middle" font-size="9.5" fill="#334155">Updates repair status [HTTPS]</text>
+
+  <path d="M795 176 L795 265 L622 265" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="636" y="246" width="150" height="17" fill="#ffffff" rx="3"/>
+  <text x="711" y="258" text-anchor="middle" font-size="9.5" fill="#334155">Views dept. reports [HTTPS]</text>
+
+  <!-- Arrows from CampusFix to External Systems -->
+  <path d="M370 342 L225 390" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="206" y="354" width="140" height="16" fill="#ffffff" rx="3"/>
+  <text x="276" y="365" text-anchor="middle" font-size="9" fill="#334155">Authenticates users [OIDC]</text>
+
+  <path d="M460 342 L460 390" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="386" y="356" width="148" height="16" fill="#ffffff" rx="3"/>
+  <text x="460" y="367" text-anchor="middle" font-size="9" fill="#334155">Sends notifications [SMTP]</text>
+
+  <path d="M550 342 L695 390" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="575" y="354" width="145" height="16" fill="#ffffff" rx="3"/>
+  <text x="647" y="365" text-anchor="middle" font-size="9" fill="#334155">Reads/writes photos [HTTPS]</text>
+
+  <!-- Legend -->
+  <rect x="24" y="476" width="14" height="12" rx="2" fill="#0f4c81"/>
+  <text x="44" y="486" font-size="9.5" fill="#475569">Person (Role)</text>
+  <rect x="135" y="476" width="14" height="12" rx="2" fill="#1d4ed8"/>
+  <text x="155" y="486" font-size="9.5" fill="#475569">CampusFix System (In Scope)</text>
+  <rect x="315" y="476" width="14" height="12" rx="2" fill="#64748b"/>
+  <text x="335" y="486" font-size="9.5" fill="#475569">External University System</text>
+</svg>

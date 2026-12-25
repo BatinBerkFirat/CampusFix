@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 380" width="920" height="380" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="inh" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="9" markerHeight="9" orient="auto">
+      <path d="M 1 1 L 11 6 L 1 11 z" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
+    </marker>
+    <marker id="assoc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="920" height="380" fill="#ffffff" rx="8"/>
+  <text x="24" y="26" font-size="14.5" font-weight="700" fill="#0f172a">Domain Class Diagram (Analysis Level) — CampusFix Core Entities</text>
+  <text x="24" y="42" font-size="10.5" fill="#64748b">Key problem-domain concepts, attributes, inheritance, and multiplicities matching Requirements F1–F6</text>
+
+  <!-- User superclass -->
+  <rect x="115" y="60" width="230" height="92" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6"/>
+  <rect x="115" y="60" width="230" height="24" rx="5" fill="#1d4ed8"/>
+  <text x="230" y="76" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">User</text>
+  <text x="125" y="99" font-size="9" fill="#0f172a">+ user_id : String</text>
+  <text x="125" y="113" font-size="9" fill="#0f172a">+ email : String / department : String</text>
+  <text x="125" y="127" font-size="9" fill="#0f172a">+ role : UserRole</text>
+  <text x="125" y="141" font-size="9" fill="#0f172a">+ is_active : Boolean</text>
+
+  <!-- 4 Role Subclasses -->
+  <rect x="24" y="212" width="96" height="44" rx="5" fill="#ffffff" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="72" y="232" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e40af">StudentStaff</text>
+  <text x="72" y="246" text-anchor="middle" font-size="8" fill="#475569">Reports issues</text>
+
+  <rect x="132" y="212" width="100" height="44" rx="5" fill="#ffffff" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="182" y="232" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e40af">FacilitiesStaff</text>
+  <text x="182" y="246" text-anchor="middle" font-size="8" fill="#475569">Assigns techs</text>
+
+  <rect x="244" y="212" width="98" height="44" rx="5" fill="#ffffff" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="293" y="230" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e40af">Technician</text>
+  <text x="293" y="245" text-anchor="middle" font-size="8" fill="#475569">+ specialty : str</text>
+
+  <rect x="354" y="212" width="104" height="44" rx="5" fill="#ffffff" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="406" y="232" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e40af">Administrator</text>
+  <text x="406" y="246" text-anchor="middle" font-size="8" fill="#475569">Dept. stats</text>
+
+  <!-- Inheritance lines -->
+  <path d="M72 212 L72 184 L406 184 L406 212" fill="none" stroke="#1e293b" stroke-width="1.3"/>
+  <line x1="182" y1="212" x2="182" y2="184" stroke="#1e293b" stroke-width="1.3"/>
+  <line x1="293" y1="212" x2="293" y2="184" stroke="#1e293b" stroke-width="1.3"/>
+  <path d="M230 184 L230 154" fill="none" stroke="#1e293b" stroke-width="1.4" marker-end="url(#inh)"/>
+
+  <!-- Issue entity -->
+  <rect x="488" y="60" width="206" height="148" rx="6" fill="#f0fdf4" stroke="#15803d" stroke-width="1.6"/>
+  <rect x="488" y="60" width="206" height="24" rx="5" fill="#15803d"/>
+  <text x="591" y="76" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">Issue</text>
+  <text x="498" y="99" font-size="9" fill="#0f172a">+ issue_id : String (CFX-*)</text>
+  <text x="498" y="113" font-size="9" fill="#0f172a">+ location : String</text>
+  <text x="498" y="127" font-size="9" fill="#0f172a">+ description : String</text>
+  <text x="498" y="141" font-size="9" fill="#0f172a">+ category : IssueCategory</text>
+  <text x="498" y="155" font-size="9" fill="#0f172a">+ priority : NORMAL | CRITICAL</text>
+  <text x="498" y="169" font-size="9" fill="#0f172a">+ status : IssueStatus</text>
+  <text x="498" y="183" font-size="9" fill="#0f172a">+ created_at / closed_at</text>
+  <text x="498" y="197" font-size="9" fill="#0f172a">+ resolution_note : String?</text>
+
+  <!-- PhotoAttachment -->
+  <rect x="730" y="60" width="166" height="84" rx="6" fill="#fefce8" stroke="#b45309" stroke-width="1.5"/>
+  <rect x="730" y="60" width="166" height="22" rx="5" fill="#b45309"/>
+  <text x="813" y="75" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">PhotoAttachment</text>
+  <text x="740" y="97" font-size="8.8" fill="#0f172a">+ filename : String</text>
+  <text x="740" y="111" font-size="8.8" fill="#0f172a">+ content_type : String</text>
+  <text x="740" y="125" font-size="8.8" fill="#0f172a">+ size_bytes : int (&le; 5 MB)</text>
+  <text x="740" y="139" font-size="8.8" fill="#0f172a">+ exif_stripped : Boolean</text>
+
+  <!-- StatusHistoryEntry -->
+  <rect x="518" y="254" width="194" height="96" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+  <rect x="518" y="254" width="194" height="22" rx="5" fill="#475569"/>
+  <text x="615" y="269" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">StatusHistoryEntry</text>
+  <text x="528" y="291" font-size="8.8" fill="#0f172a">+ from_status : IssueStatus?</text>
+  <text x="528" y="305" font-size="8.8" fill="#0f172a">+ to_status : IssueStatus</text>
+  <text x="528" y="319" font-size="8.8" fill="#0f172a">+ changed_by_id : String</text>
+  <text x="528" y="333" font-size="8.8" fill="#0f172a">+ timestamp : DateTime</text>
+  <text x="528" y="346" font-size="8.8" fill="#0f172a">+ note : String</text>
+
+  <!-- Department -->
+  <rect x="132" y="290" width="214" height="62" rx="6" fill="#f8fafc" stroke="#64748b" stroke-width="1.4"/>
+  <rect x="132" y="290" width="214" height="22" rx="5" fill="#64748b"/>
+  <text x="239" y="305" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">Department (Reporting Scope)</text>
+  <text x="142" y="327" font-size="8.8" fill="#0f172a">+ department_name : String</text>
+  <text x="142" y="341" font-size="8.8" fill="#0f172a">+ open_count / avg_repair_hours</text>
+
+  <!-- Associations -->
+  <path d="M345 106 L486 106" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#assoc)"/>
+  <text x="355" y="99" font-size="8.5" fill="#334155">1</text>
+  <text x="414" y="99" text-anchor="middle" font-size="8.5" fill="#334155">reports / assigned</text>
+  <text x="468" y="99" font-size="8.5" fill="#334155">0..*</text>
+
+  <path d="M694 102 L728 102" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#assoc)"/>
+  <text x="700" y="95" font-size="8.5" fill="#334155">1</text>
+  <text x="713" y="116" font-size="8.5" fill="#334155">0..1</text>
+
+  <path d="M604 208 L604 252" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#assoc)"/>
+  <text x="612" y="224" font-size="8.5" fill="#334155">1</text>
+  <text x="612" y="246" font-size="8.5" fill="#334155">1..*</text>
+
+  <path d="M346 318 L488 184" fill="none" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4,2"/>
+  <text x="434" y="274" font-size="8.5" fill="#475569">aggregates (F6)</text>
+</svg>
