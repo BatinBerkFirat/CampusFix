@@ -1,8 +1,8 @@
-"""Domain models and value objects for CampusFix."""
+"""Domain models and value objects for ThkSolver."""
 from .enums import IssueCategory, IssuePriority, IssueStatus, UserRole
 from .exceptions import (
     AuthorizationError,
-    CampusFixError,
+    ThkSolverError,
     EntityNotFoundError,
     InvalidAssigneeError,
     InvalidStateTransitionError,
@@ -16,7 +16,7 @@ __all__ = [
     "IssuePriority",
     "IssueStatus",
     "UserRole",
-    "CampusFixError",
+    "ThkSolverError",
     "ValidationError",
     "AuthorizationError",
     "InvalidStateTransitionError",

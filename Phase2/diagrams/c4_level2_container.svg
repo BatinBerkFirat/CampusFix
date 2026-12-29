@@ -9,19 +9,19 @@
   </defs>
 
   <rect width="920" height="560" fill="#ffffff" rx="8"/>
-  <text x="24" y="28" font-size="15" font-weight="700" fill="#0f172a">C4 Level 2: Container Diagram — CampusFix (Layered Architecture)</text>
+  <text x="24" y="28" font-size="15" font-weight="700" fill="#0f172a">C4 Level 2: Container Diagram — ThkSolver (Layered Architecture)</text>
   <text x="24" y="45" font-size="11" fill="#64748b">Runtime containers, layer responsibilities, protocols, and external integrations</text>
 
   <!-- Actors Top Bar -->
   <g filter="url(#shadow2)">
     <rect x="260" y="60" width="400" height="54" rx="8" fill="#0f4c81" stroke="#083358" stroke-width="1.5"/>
-    <text x="460" y="83" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">CampusFix Users (4 RBAC Roles)</text>
+    <text x="460" y="83" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">ThkSolver Users (4 RBAC Roles)</text>
     <text x="460" y="100" text-anchor="middle" font-size="9.5" fill="#dbeafe">Student / Staff  •  Facilities Office  •  Technician  •  Department Administrator</text>
   </g>
 
   <!-- System Boundary -->
   <rect x="30" y="142" width="860" height="296" rx="12" fill="#f8fafc" stroke="#334155" stroke-width="1.5" stroke-dasharray="6,4"/>
-  <text x="46" y="162" font-size="11" font-weight="700" fill="#334155">CampusFix System Boundary</text>
+  <text x="46" y="162" font-size="11" font-weight="700" fill="#334155">ThkSolver System Boundary</text>
 
   <!-- Container 1: Web Application (Presentation Layer) -->
   <g filter="url(#shadow2)">
@@ -34,7 +34,7 @@
   <!-- Container 2: Core Backend Application (Business Logic + Data Access) -->
   <g filter="url(#shadow2)">
     <rect x="65" y="294" width="375" height="122" rx="8" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="1.5"/>
-    <text x="252" y="317" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">CampusFix API &amp; Core Application</text>
+    <text x="252" y="317" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">ThkSolver API &amp; Core Application</text>
     <text x="252" y="332" text-anchor="middle" font-size="9.5" fill="#bfdbfe">[Container: Python 3.11 Application Service]</text>
     <rect x="85" y="344" width="335" height="26" rx="4" fill="#1e40af"/>
     <text x="252" y="361" text-anchor="middle" font-size="9.5" fill="#ffffff">Business Logic Layer: IssueService, IssueValidator, RBAC &amp; State Machine</text>

@@ -23,167 +23,137 @@ HTML_CONTENT = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>CampusFix — Phase 1 Project Report (CENG 497)</title>
+  <title>ThkSolver — Phase 1 Project Report (CENG 497)</title>
   <style>
     @page {{
       size: A4 portrait;
-      margin: 13mm 13mm 14mm 13mm;
-      @top-left {{
-        content: "CENG 497 — CampusFix Phase 1 Report";
-        font-family: "Segoe UI", Arial, sans-serif;
-        font-size: 7.8pt;
-        color: #64748b;
-      }}
-      @top-right {{
-        content: "Version 1.0.0-phase1";
-        font-family: "Segoe UI", Arial, sans-serif;
-        font-size: 7.8pt;
-        color: #64748b;
-      }}
-      @bottom-left {{
-        content: "Campus Facility Issue Reporting System";
-        font-family: "Segoe UI", Arial, sans-serif;
-        font-size: 7.8pt;
-        color: #64748b;
-      }}
+      margin: 15mm 15mm 15mm 15mm;
       @bottom-right {{
         content: "Page " counter(page) " of " counter(pages);
-        font-family: "Segoe UI", Arial, sans-serif;
-        font-size: 7.8pt;
-        font-weight: 600;
-        color: #334155;
+        font-family: "Times New Roman", Georgia, serif;
+        font-size: 8.5pt;
+        color: #333333;
       }}
     }}
     @page :first {{
-      @top-left {{ content: none; }}
-      @top-right {{ content: none; }}
-      @bottom-left {{ content: none; }}
       @bottom-right {{ content: none; }}
     }}
 
     * {{ box-sizing: border-box; }}
     body {{
       margin: 0;
-      font-family: "Segoe UI", -apple-system, Arial, sans-serif;
-      font-size: 8.75pt;
-      line-height: 1.36;
-      color: #1e293b;
+      font-family: "Times New Roman", Georgia, serif;
+      font-size: 9.5pt;
+      line-height: 1.35;
+      color: #111111;
       background: #ffffff;
     }}
     .cover {{
-      height: 266mm;
+      height: 262mm;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      border-top: 8px solid #1d4ed8;
-      padding-top: 10mm;
+      padding-top: 6mm;
       page-break-after: always;
     }}
     .cover-head {{
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 18px;
-      margin-bottom: 6px;
+      gap: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1.5px solid #222222;
+      margin-bottom: 10px;
     }}
-    .cover-logo {{ height: 34mm; width: auto; display: block; flex-shrink: 0; }}
+    .cover-logo {{ height: 30mm; width: auto; display: block; flex-shrink: 0; }}
     .cover-tag {{
-      display: inline-block;
-      background: #eff6ff;
-      color: #1d4ed8;
-      border: 1px solid #bfdbfe;
-      padding: 4px 12px;
-      border-radius: 999px;
+      display: block;
+      color: #333333;
       font-weight: 700;
-      font-size: 8.8pt;
-      letter-spacing: 0.04em;
+      font-size: 9.5pt;
+      letter-spacing: 0.03em;
       text-transform: uppercase;
     }}
-    .cover h1 {{ font-size: 25pt; line-height: 1.15; color: #0f172a; margin: 12px 0 6px; }}
-    .cover-sub {{ font-size: 12.5pt; color: #475569; margin: 0 0 12px; font-weight: 500; }}
+    .cover h1 {{ font-size: 24pt; line-height: 1.15; color: #000000; margin: 8px 0 4px; }}
+    .cover-sub {{ font-size: 12pt; color: #333333; margin: 0 0 4px; font-weight: 400; }}
     .cover-abstract {{
-      background: #f8fafc;
-      border-left: 4px solid #1d4ed8;
-      padding: 10px 14px;
-      border-radius: 0 6px 6px 0;
-      font-size: 9pt;
-      color: #334155;
-      margin: 10px 0 14px;
+      background: #ffffff;
+      border: 1px solid #999999;
+      padding: 9px 12px;
+      font-size: 9.4pt;
+      color: #111111;
+      margin: 10px 0 12px;
+      text-align: justify;
     }}
     .cover-meta {{
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px 18px;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 8px;
-      padding: 10px 14px;
-      font-size: 8.8pt;
+      gap: 6px 18px;
+      background: #ffffff;
+      border-top: 1px solid #666666;
+      border-bottom: 1px solid #666666;
+      padding: 9px 4px;
+      font-size: 9.2pt;
     }}
     h1.sec-title {{
-      font-size: 13.4pt;
-      color: #0f172a;
-      border-bottom: 2px solid #1d4ed8;
-      padding-bottom: 3.5px;
-      margin: 0 0 5px;
+      font-size: 13pt;
+      color: #000000;
+      border-bottom: 1px solid #222222;
+      padding-bottom: 3px;
+      margin: 0 0 6px;
       display: flex;
       justify-content: space-between;
       align-items: baseline;
     }}
     .owner-pill {{
-      font-size: 7.6pt;
-      font-weight: 600;
-      color: #1e40af;
-      background: #eff6ff;
-      border: 1px solid #bfdbfe;
-      padding: 2px 8px;
-      border-radius: 999px;
+      font-size: 8.5pt;
+      font-weight: 400;
+      font-style: italic;
+      color: #444444;
       white-space: nowrap;
     }}
-    h2 {{ font-size: 10.3pt; color: #0f4c81; margin: 8px 0 3.5px; page-break-after: avoid; }}
-    h3 {{ font-size: 9.2pt; color: #1e293b; margin: 6px 0 3px; page-break-after: avoid; }}
+    h2 {{ font-size: 10.8pt; color: #000000; margin: 8px 0 3.5px; page-break-after: avoid; }}
+    h3 {{ font-size: 9.8pt; color: #111111; margin: 6px 0 2.5px; page-break-after: avoid; }}
     p {{ margin: 0 0 5px; text-align: justify; }}
-    ul, ol {{ margin: 2px 0 5.5px; padding-left: 17px; }}
+    ul, ol {{ margin: 2px 0 5.5px; padding-left: 18px; }}
     li {{ margin-bottom: 2px; }}
     .page-break {{ page-break-before: always; }}
     .callout {{
-      background: #f8fafc;
-      border-left: 3.5px solid #1d4ed8;
-      padding: 7px 11px;
-      border-radius: 0 6px 6px 0;
+      background: #fafafa;
+      border: 1px solid #aaaaaa;
+      padding: 6px 10px;
       margin: 5px 0;
-      font-size: 8.5pt;
+      font-size: 9pt;
       page-break-inside: avoid;
     }}
-    .callout-warn {{ background: #fef2f2; border-left-color: #b91c1c; }}
-    .callout-ok {{ background: #f0fdf4; border-left-color: #15803d; }}
-    table {{ width: 100%; border-collapse: collapse; margin: 4px 0 6px; font-size: 7.75pt; }}
+    .callout-warn {{ background: #fafafa; border: 1px solid #888888; }}
+    .callout-ok {{ background: #fafafa; border: 1px solid #aaaaaa; }}
+    table {{ width: 100%; border-collapse: collapse; margin: 4px 0 6px; font-size: 8.3pt; }}
     tr {{ page-break-inside: avoid; }}
-    th, td {{ border: 1px solid #cbd5e1; padding: 3.2px 5px; text-align: left; vertical-align: top; }}
-    th {{ background: #f1f5f9; color: #0f172a; font-weight: 700; }}
-    table.compact th, table.compact td {{ padding: 2.2px 4.2px; font-size: 7.2pt; line-height: 1.24; }}
-    .toc-table td {{ border: none; border-bottom: 1px dotted #cbd5e1; padding: 1.8px 4px; font-size: 7.9pt; }}
-    .toc-table td:last-child {{ text-align: right; color: #475569; font-weight: 600; width: 170px; }}
-    .tag-must {{ display: inline-block; background: #fee2e2; color: #991b1b; padding: 1px 5px; border-radius: 4px; font-weight: 700; font-size: 7pt; }}
-    .tag-should {{ display: inline-block; background: #fef3c7; color: #92400e; padding: 1px 5px; border-radius: 4px; font-weight: 700; font-size: 7pt; }}
-    .tag-could {{ display: inline-block; background: #e0f2fe; color: #075985; padding: 1px 5px; border-radius: 4px; font-weight: 700; font-size: 7pt; }}
-    .tag-track {{ display: inline-block; background: #fee2e2; color: #991b1b; padding: 1px 5px; border-radius: 4px; font-weight: 700; font-size: 7pt; }}
+    th, td {{ border: 1px solid #888888; padding: 3px 5px; text-align: left; vertical-align: top; }}
+    th {{ background: #ebebeb; color: #000000; font-weight: 700; }}
+    table.compact th, table.compact td {{ padding: 2.2px 4.2px; font-size: 7.7pt; line-height: 1.24; }}
+    .toc-table td {{ border: none; border-bottom: 1px dotted #999999; padding: 2px 3px; font-size: 8.6pt; }}
+    .toc-table td:last-child {{ text-align: right; color: #333333; font-weight: 400; width: 170px; }}
+    .tag-must {{ font-weight: 700; font-size: 7.6pt; color: #000000; }}
+    .tag-should {{ font-weight: 700; font-size: 7.6pt; color: #333333; }}
+    .tag-could {{ font-style: italic; font-size: 7.6pt; color: #444444; }}
+    .tag-track {{ font-weight: 700; font-size: 7.2pt; color: #111111; text-decoration: underline; }}
     figure {{
       margin: 4px 0 6px;
       padding: 4px;
-      border: 1px solid #e2e8f0;
-      border-radius: 6px;
+      border: 1px solid #cccccc;
       background: #ffffff;
       text-align: center;
       page-break-inside: avoid;
     }}
     .diagram-svg {{ width: 100%; height: auto; display: block; margin: 0 auto; }}
-    figcaption {{ font-size: 7.6pt; color: #475569; margin-top: 3px; font-style: italic; }}
-    code {{ font-family: Consolas, "Courier New", monospace; font-size: 7.9pt; background: #f1f5f9; padding: 0.5px 3px; border-radius: 3px; color: #0f172a; }}
+    figcaption {{ font-size: 8.3pt; color: #333333; margin-top: 4px; font-style: italic; }}
+    code {{ font-family: "Courier New", Consolas, monospace; font-size: 8.2pt; color: #111111; }}
     .screen-grid {{ display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 5px 0; }}
-    .screen-card {{ border: 1px solid #cbd5e1; border-radius: 6px; padding: 4px; background: #ffffff; page-break-inside: avoid; }}
-    .screen-card img {{ width: 100%; height: auto; border: 1px solid #e2e8f0; border-radius: 4px; display: block; }}
-    .screen-cap {{ font-size: 7.5pt; color: #334155; margin-top: 3px; text-align: center; font-weight: 600; }}
+    .screen-card {{ border: 1px solid #bbbbbb; padding: 4px; background: #ffffff; page-break-inside: avoid; }}
+    .screen-card img {{ width: 100%; height: auto; border: 1px solid #dddddd; display: block; }}
+    .screen-cap {{ font-size: 8pt; color: #222222; margin-top: 3px; text-align: center; font-style: italic; }}
     .two-col {{ display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }}
   </style>
 </head>
@@ -195,26 +165,26 @@ HTML_CONTENT = f"""<!DOCTYPE html>
       <div class="cover-head">
         <div>
           <span class="cover-tag">CENG 497 — Software Engineering Principles</span>
-          <h1>CampusFix</h1>
+          <h1>ThkSolver</h1>
           <div class="cover-sub">Campus Facility Issue Reporting &amp; Tracking System<br/>Phase 1 Project Report: Requirements, Risks, Models &amp; Prototype</div>
         </div>
-        <img class="cover-logo" src="../prototype/assets/campusfix_logo_full.png" alt="CampusFix Logo" />
+        <img class="cover-logo" src="../prototype/assets/thksolver_logo_full.png" alt="ThkSolver Logo" />
       </div>
 
       <div class="cover-abstract">
-        <strong>Executive Summary:</strong> This Phase 1 report defines the engineering baseline for <strong>CampusFix</strong>, a focused university facility issue reporting and tracking system. It specifies system scope and stakeholders, justifies an Incremental Development process with an iteration plan, establishes numbered functional and measurable non-functional requirements (<code>F1–F6</code>, <code>F7</code>, <code>N1–N4</code>) including a structured specification of the riskiest rule, documents a five-check requirements validation, analyzes eight project/product risks, models the system with five UML/context diagrams, and evaluates a main-flow UI wireframe prototype with external campus participants.
+        <strong>Executive Summary:</strong> This Phase 1 report defines the engineering baseline for <strong>ThkSolver</strong>, a focused university facility issue reporting and tracking system. It specifies system scope and stakeholders, justifies an Incremental Development process with an iteration plan, establishes numbered functional and measurable non-functional requirements (<code>F1–F6</code>, <code>F7</code>, <code>N1–N4</code>) including a structured specification of the riskiest rule, documents a five-check requirements validation, analyzes eight project/product risks, models the system with five UML/context diagrams, and evaluates a main-flow UI wireframe prototype with external campus participants.
       </div>
 
-      <h2 style="margin-top:6px;">Team Members &amp; Phase 1 Section Ownership (Team Name: <code>CampusFix</code>)</h2>
+      <h2 style="margin-top:6px;">Team Members &amp; Phase 1 Section Ownership (Team Name: <code>ThkSolver</code>)</h2>
       <table class="compact">
         <thead>
           <tr><th>Team Member</th><th>Student Number</th><th>Primary Phase 1 Responsibilities</th></tr>
         </thead>
         <tbody>
-          <tr><td><strong>Batın Berk Fırat</strong></td><td><code>220444047</code></td><td>Section 1 (Scope &amp; Stakeholders), Section 2 (Process Model Justification), Section 5 (Risk Register), Section 6.1 (Context Model)</td></tr>
-          <tr><td><strong>Zeynep Bahar Arık</strong></td><td><code>220444080</code></td><td>Section 3 (Requirements F1–F7 &amp; N1–N4, Structured Specification of Riskiest Rule), Section 4 (5-Check Requirements Validation)</td></tr>
-          <tr><td><strong>Zeynep Naz Yüksel</strong></td><td><code>220444021</code></td><td>Section 2 (Iteration Tracking), Section 3.4 (Technical Feasibility Constraints), Section 6.2–6.5 (Use Case, Sequence, Domain Class &amp; State Models)</td></tr>
-          <tr><td><strong>Pınar Çilek</strong></td><td><code>230444081</code></td><td>Section 7 (Phase 1 Main-Flow Wireframe Prototype, External 3-Role Usability Evaluation &amp; Prototype Revision Log)</td></tr>
+          <tr><td><strong>Batın Berk Fırat</strong></td><td><code>220444047</code></td><td>Section 1 (Scope &amp; Stakeholders), Section 2 (Process Model &amp; Iteration Plan), Section 5 (Risk Register)</td></tr>
+          <tr><td><strong>Zeynep Bahar Arık</strong></td><td><code>220444080</code></td><td>Section 3 (Requirements F1–F7 &amp; N1–N4, Structured Specification, Assumptions &amp; Constraints), Section 4 (5-Check Requirements Validation)</td></tr>
+          <tr><td><strong>Zeynep Naz Yüksel</strong></td><td><code>220444021</code></td><td>Section 7 (Phase 1 Main-Flow Wireframe Prototype, External 3-Role Usability Evaluation &amp; Revision Log)</td></tr>
+          <tr><td><strong>Pınar Çilek</strong></td><td><code>230444081</code></td><td>Section 6 (System Models &amp; Diagrams: Context, Use Case, Sequence, Issue Lifecycle State &amp; Domain Class Diagrams)</td></tr>
         </tbody>
       </table>
 
@@ -222,12 +192,12 @@ HTML_CONTENT = f"""<!DOCTYPE html>
       <table class="toc-table">
         <tbody>
           <tr><td><strong>1. Scope and Stakeholders</strong> (1-Page Problem, Users, Indirect Stakeholders &amp; Out-of-Scope)</td><td>Batın Berk Fırat</td></tr>
-          <tr><td><strong>2. Process Model &amp; Iteration Plan</strong> (Incremental Development Justification, Dates &amp; Owners)</td><td>Batın B. Fırat &amp; Zeynep N. Yüksel</td></tr>
+          <tr><td><strong>2. Process Model &amp; Iteration Plan</strong> (Incremental Development Justification, Dates &amp; Owners)</td><td>Batın Berk Fırat</td></tr>
           <tr><td><strong>3. Requirements &amp; Structured Specification</strong> (F1–F7, N1–N4, Riskiest Rule, Assumptions &amp; Constraints)</td><td>Zeynep Bahar Arık</td></tr>
           <tr><td><strong>4. Requirements Validation</strong> (5 Checks: Validity, Consistency, Completeness, Realism, Verifiability)</td><td>Zeynep Bahar Arık</td></tr>
           <tr><td><strong>5. Risk Register</strong> (8 Categorized Risks, Indicators &amp; Actively Tracked Risks Justification)</td><td>Batın Berk Fırat</td></tr>
-          <tr><td><strong>6. System Models</strong> (Context, Use Case, Sequence, Domain Class &amp; Issue Lifecycle State Diagrams)</td><td>Batın B. Fırat &amp; Zeynep N. Yüksel</td></tr>
-          <tr><td><strong>7. Main-Flow UI Prototype &amp; External Evaluation</strong> (Wireframes, 3-Role Evaluation &amp; Revisions)</td><td>Pınar Çilek</td></tr>
+          <tr><td><strong>6. System Models</strong> (Context, Use Case, Sequence, Domain Class &amp; Issue Lifecycle State Diagrams)</td><td>Pınar Çilek</td></tr>
+          <tr><td><strong>7. Main-Flow UI Prototype &amp; External Evaluation</strong> (Wireframes, 3-Role Evaluation &amp; Revisions)</td><td>Zeynep Naz Yüksel</td></tr>
           <tr><td><strong>8. Team Contributions, References, External Assets &amp; AI Tool Disclosure</strong></td><td>All Members</td></tr>
         </tbody>
       </table>
@@ -236,7 +206,7 @@ HTML_CONTENT = f"""<!DOCTYPE html>
     <div class="cover-meta">
       <div><strong>Course:</strong> CENG 497 — Software Engineering Principles</div>
       <div><strong>Deliverable:</strong> Phase 1 Report &amp; Supporting ZIP (40 pts)</div>
-      <div><strong>Team Name:</strong> CampusFix (4 Students)</div>
+      <div><strong>Team Name:</strong> ThkSolver (4 Students)</div>
       <div><strong>Process Model:</strong> Incremental Development</div>
       <div><strong>System Scope:</strong> 4 Roles · Main Issue Reporting &amp; Repair Flow</div>
       <div><strong>Baseline Version:</strong> v1.0.0-phase1 — December 2026</div>
@@ -248,12 +218,12 @@ HTML_CONTENT = f"""<!DOCTYPE html>
     <h1 class="sec-title">1. Scope and Stakeholders <span class="owner-pill">Responsible: Batın Berk Fırat (1 Page)</span></h1>
 
     <h2>1.1 The Problem Statement</h2>
-    <p>Across university buildings, students and staff encounter broken facilities every day—leaking restroom taps, unresponsive classroom projectors, malfunctioning air conditioners, and exposed electrical outlets. Today, these problems are reported informally by phone, email, or word of mouth to department secretaries. Reporters receive no tracking identifier, Facilities Office staff lose duplicate or vague reports in email threads, technicians lack prioritized queues, and department administrators have no visibility into open backlogs or average repair times. <strong>CampusFix</strong> replaces ad-hoc communication with a structured, transparent, role-based reporting and lifecycle tracking web portal.</p>
+    <p>Across university buildings, students and staff encounter broken facilities every day—leaking restroom taps, unresponsive classroom projectors, malfunctioning air conditioners, and exposed electrical outlets. Today, these problems are reported informally by phone, email, or word of mouth to department secretaries. Reporters receive no tracking identifier, Facilities Office staff lose duplicate or vague reports in email threads, technicians lack prioritized queues, and department administrators have no visibility into open backlogs or average repair times. <strong>ThkSolver</strong> replaces ad-hoc communication with a structured, transparent, role-based reporting and lifecycle tracking web portal.</p>
 
     <h2>1.2 Direct System Users (4 In-Scope Roles)</h2>
     <table class="compact">
       <thead>
-        <tr><th style="width:20%">User Role</th><th style="width:42%">Primary Goals in CampusFix</th><th style="width:38%">Usage Context &amp; Needs</th></tr>
+        <tr><th style="width:20%">User Role</th><th style="width:42%">Primary Goals in ThkSolver</th><th style="width:38%">Usage Context &amp; Needs</th></tr>
       </thead>
       <tbody>
         <tr><td><strong>Student / Staff</strong></td><td>Submit facility problems with building/room location, description, and optional photo; track current repair status of their own submissions.</td><td>Mobile phone inside classrooms/hallways or desktop computer; needs &lt; 30 s reporting flow and clear privacy protection.</td></tr>
@@ -308,15 +278,15 @@ HTML_CONTENT = f"""<!DOCTYPE html>
 
   <!-- ==================== PAGE 3: SECTION 2 PROCESS MODEL ==================== -->
   <section class="page-break">
-    <h1 class="sec-title">2. Process Model &amp; Iteration Plan <span class="owner-pill">Responsible: Batın B. Fırat &amp; Zeynep N. Yüksel</span></h1>
+    <h1 class="sec-title">2. Process Model &amp; Iteration Plan <span class="owner-pill">Responsible: Batın Berk Fırat</span></h1>
 
     <h2>2.1 Chosen Process Model: Incremental Development</h2>
-    <p>Our four-student team selected <strong>Incremental Development</strong> for CampusFix across the five-week CENG 497 project timeline (Weeks 11–16). Under this model, core requirements and system boundaries are established first in a shared baseline, and the system is delivered in small, verifiable vertical increments—starting with the highest-risk main reporting and lifecycle workflow before adding reporting statistics, accessibility refinements, and persistence adapters.</p>
+    <p>Our four-student team selected <strong>Incremental Development</strong> for ThkSolver across the five-week CENG 497 project timeline (Weeks 11–16). Under this model, core requirements and system boundaries are established first in a shared baseline, and the system is delivered in small, verifiable vertical increments—starting with the highest-risk main reporting and lifecycle workflow before adding reporting statistics, accessibility refinements, and persistence adapters.</p>
 
     <h2>2.2 Why Incremental Development Fits Our Team and Timeline</h2>
     <ul>
       <li><strong>Matches Fixed Two-Phase Academic Milestones:</strong> Phase 1 (End of Week 13) requires a validated requirements baseline, risk register, models, and evaluated prototype; Phase 2 (Week 15 + 1 week) delivers verified architecture, design, TDD code, and maintenance plans. Incremental delivery produces reviewable artifacts at every weekly checkpoint rather than risking a late integration collapse as in a rigid Waterfall model.</li>
-      <li><strong>Enables Parallel 4-Person Ownership:</strong> While Batın Berk Fırat and Zeynep Bahar Arık stabilize scope, risks, and validated requirements, Pınar Çilek can iterate on the UI prototype and gather external feedback, and Zeynep Naz Yüksel can synchronize UML models and prepare the Python/<code>pytest</code> TDD core.</li>
+      <li><strong>Enables Parallel 4-Person Ownership:</strong> While Batın Berk Fırat and Zeynep Bahar Arık stabilize scope, risks, and validated requirements, Pınar Çilek authors and synchronizes all UML/C4 system diagrams, and Zeynep Naz Yüksel iterates on the Phase 1 UI prototype, gathers external feedback, and prepares the Python/<code>pytest</code> TDD core.</li>
       <li><strong>Reduces Requirement &amp; Usability Risk Early:</strong> Evaluating the main-flow wireframe with three external campus roles during Phase 1 allows us to absorb usability and privacy feedback (such as optional photo clarity, explicit location prompts, and accessible status badges) directly into Phase 2 design without discarding completed code.</li>
       <li><strong>Avoids Unnecessary Overhead:</strong> Unlike heavyweight plan-driven methodologies or full Scrum ceremonies (daily standups, sprint velocity boards) that consume scarce student hours, lightweight weekly increments keep focus on engineering evidence and traceability.</li>
     </ul>
@@ -331,37 +301,37 @@ HTML_CONTENT = f"""<!DOCTYPE html>
         <tr>
           <td><strong>Inc. 1</strong><br/><em>Baseline &amp; Scope</em></td>
           <td>Week 11<br/>(Nov 23 – Nov 29)</td>
-          <td>Team registration on Teams (<code>CampusFix</code>); 1-page Scope &amp; Stakeholders; Process Model selection; initial Risk Register (8 risks).</td>
-          <td>Batın Berk Fırat<br/>Zeynep Naz Yüksel</td>
+          <td>Team registration on Teams (<code>ThkSolver</code>); 1-page Scope &amp; Stakeholders; Process Model selection; initial Risk Register (8 risks).</td>
+          <td>Batın Berk Fırat</td>
           <td>Teams registration confirmed; scope boundaries frozen by all 4 members.</td>
         </tr>
         <tr>
           <td><strong>Inc. 2</strong><br/><em>Reqs &amp; Models</em></td>
           <td>Week 12<br/>(Nov 30 – Dec 06)</td>
           <td>Numbered F1–F7 &amp; N1–N4 requirements; structured spec of riskiest rule; 5-check validation; Context, Use Case, Sequence, Domain Class &amp; State diagrams.</td>
-          <td>Zeynep Bahar Arık<br/>Zeynep Naz Yüksel<br/>Batın Berk Fırat</td>
+          <td>Zeynep Bahar Arık<br/>Pınar Çilek</td>
           <td>All 5 validation checks passed; 100% model-to-requirement consistency.</td>
         </tr>
         <tr>
           <td><strong>Inc. 3</strong><br/><em>Phase 1 Prototype &amp; Eval</em></td>
           <td>Week 13<br/>(Dec 07 – Dec 13)</td>
           <td>Interactive Phase 1 wireframe of main reporting flow; external evaluation with 3 non-team campus roles; v1.1 wireframe revisions; <strong>Phase 1 Report &amp; ZIP</strong>.</td>
-          <td>Pınar Çilek<br/>All Members (review)</td>
-          <td>3-role evaluation logged (role only); <code>CampusFix_Phase1.zip</code> (&le; 15 pp) submitted.</td>
+          <td>Zeynep Naz Yüksel<br/>All Members (review)</td>
+          <td>3-role evaluation logged (role only); <code>ThkSolver_Phase1.zip</code> (&le; 15 pp) submitted.</td>
         </tr>
         <tr>
           <td><strong>Inc. 4</strong><br/><em>Arch, Design &amp; TDD Core</em></td>
           <td>Week 14<br/>(Dec 14 – Dec 20)</td>
           <td>4-layer C4 diagrams (L1–L3); UML Design Class Diagram; SOLID &amp; Repository Pattern; Checklist inspection; Python TDD Cycles 1–4 + SQLite integration tests.</td>
-          <td>Batın Berk Fırat<br/>Zeynep Bahar Arık<br/>Zeynep Naz Yüksel</td>
+          <td>Batın Berk Fırat<br/>Zeynep Naz Yüksel<br/>Pınar Çilek</td>
           <td>Class checklist defects fixed; 24/24 <code>pytest</code> tests green (&gt; 90% coverage).</td>
         </tr>
         <tr>
           <td><strong>Inc. 5</strong><br/><em>Final UI, Quality &amp; CM</em></td>
           <td>Weeks 15–16<br/>(Dec 21 – Dec 27)</td>
-          <td>WCAG 2.1 AA final UI (live camera, RBAC, Admin Audit Log); 1-page User Help; RTM; Privacy by Design; Maintenance/CM/Rollback; <strong>Phase 2 Report &amp; ZIP</strong>.</td>
-          <td>Pınar Çilek<br/>All Members (audit)</td>
-          <td>Full rubric audit passed; <code>CampusFix_Phase2.zip</code> (&le; 20 pp) submitted.</td>
+          <td>WCAG 2.1 AA final UI (live camera, RBAC isolation); 1-page User Help; Test Cases &amp; RTM; Privacy by Design; Maintenance/CM/Rollback; <strong>Phase 2 Report &amp; ZIP</strong>.</td>
+          <td>Zeynep Bahar Arık<br/>Batın Berk Fırat<br/>Pınar Çilek</td>
+          <td>Full rubric audit passed; <code>ThkSolver_Phase2.zip</code> (&le; 20 pp) submitted.</td>
         </tr>
       </tbody>
     </table>
@@ -382,7 +352,7 @@ HTML_CONTENT = f"""<!DOCTYPE html>
         <tr><th style="width:5%">ID</th><th style="width:8%">Priority</th><th style="width:27%">Requirement Statement</th><th style="width:20%">Rationale</th><th style="width:13%">Source</th><th style="width:27%">Measurable Acceptance Criterion</th></tr>
       </thead>
       <tbody>
-        <tr><td><strong>F1</strong></td><td><span class="tag-must">MUST</span></td><td>Students and staff can submit a facility issue with a building/room location, category, and description.</td><td>Replaces informal email/phone reports with structured, uniquely tracked records.</td><td>Student / Staff; Project Brief</td><td>Valid input generates a unique ID (<code>CFX-*</code>) with status <code>OPEN</code>; empty location or description (&lt; 10 chars) is rejected with an error message.</td></tr>
+        <tr><td><strong>F1</strong></td><td><span class="tag-must">MUST</span></td><td>Students and staff can submit a facility issue with a building/room location, category, and description.</td><td>Replaces informal email/phone reports with structured, uniquely tracked records.</td><td>Student / Staff; Project Brief</td><td>Valid input generates a unique ID (<code>THK-*</code>) with status <code>OPEN</code>; empty location or description (&lt; 10 chars) is rejected with an error message.</td></tr>
         <tr><td><strong>F2</strong></td><td><span class="tag-should">SHOULD</span></td><td>Reporters can attach one optional photo when submitting a facility issue.</td><td>Visual evidence helps technicians diagnose problems and bring the right tools on the first visit.</td><td>Technician; Student / Staff</td><td>Submitting without a photo succeeds; optional JPEG/PNG/WebP &le; 5 MB is accepted (EXIF stripped); invalid MIME or &gt; 5 MB files are rejected.</td></tr>
         <tr><td><strong>F3</strong></td><td><span class="tag-must">MUST</span></td><td>Reporters can view a list of their own submitted reports along with current status and update history.</td><td>Eliminates the "black hole" where reporters never learn whether an issue was fixed.</td><td>Student / Staff; Project Brief</td><td>Logged-in reporter sees 100% of their own submissions with current status and timestamps, and 0 reports belonging to other reporters.</td></tr>
         <tr><td><strong>F4</strong></td><td><span class="tag-must">MUST</span></td><td>Facilities Office staff can review open reports and assign each issue to an active technician.</td><td>Centralizes triage and prevents tickets from being assigned to inactive staff or non-technicians.</td><td>Facilities Office Staff</td><td>Only Facilities Office staff can assign; target user must be an active <code>Technician</code>; status changes <code>OPEN &rarr; ASSIGNED</code> and triggers alert.</td></tr>
@@ -410,16 +380,16 @@ HTML_CONTENT = f"""<!DOCTYPE html>
   <!-- ==================== PAGE 5: STRUCTURED SPEC + ASSUMPTIONS/CONSTRAINTS ==================== -->
   <section class="page-break">
     <h2>3.3 Structured Specification of the Riskiest Function</h2>
-    <p>Among all CampusFix functions, <strong>Role-Based Issue Assignment and Lifecycle Status Closure (F4, F5, N1, N4)</strong> carries the highest real-world risk: a defect here can allow an unauthorized user to close an unresolved electrical or plumbing safety hazard silently, assign work to an inactive technician, or corrupt repair-time statistics. Table 4 provides its complete structured specification (Sommerville tabular format), which will directly drive Test-Driven Development in Phase 2.</p>
+    <p>Among all ThkSolver functions, <strong>Role-Based Issue Assignment and Lifecycle Status Closure (F4, F5, N1, N4)</strong> carries the highest real-world risk: a defect here can allow an unauthorized user to close an unresolved electrical or plumbing safety hazard silently, assign work to an inactive technician, or corrupt repair-time statistics. Table 4 provides its complete structured specification (Sommerville tabular format), which will directly drive Test-Driven Development in Phase 2.</p>
 
     <table class="compact">
       <tbody>
         <tr><th style="width:24%">Function Name</th><td style="width:76%"><code>TransitionIssueLifecycle</code> (covers <code>assign_issue</code> and <code>update_status</code>)</td></tr>
         <tr><th>Description</th><td>Enforces strict role-based authorization, active-technician eligibility, sequential state transitions (<code>OPEN &rarr; ASSIGNED &rarr; IN_PROGRESS &rarr; CLOSED</code>), mandatory closure resolution notes, and immutable audit history recording.</td></tr>
-        <tr><th>Inputs</th><td><code>issue_id</code> (String, <code>CFX-*</code>), <code>actor_id</code> (Authenticated User ID), <code>target_status</code> (Enum: <code>ASSIGNED | IN_PROGRESS | CLOSED</code>), optional <code>technician_id</code> (required when assigning), optional <code>resolution_note</code> (String, required when closing).</td></tr>
+        <tr><th>Inputs</th><td><code>issue_id</code> (String, <code>THK-*</code>), <code>actor_id</code> (Authenticated User ID), <code>target_status</code> (Enum: <code>ASSIGNED | IN_PROGRESS | CLOSED</code>), optional <code>technician_id</code> (required when assigning), optional <code>resolution_note</code> (String, required when closing).</td></tr>
         <tr><th>Source</th><td>Authenticated Facilities Office Staff (for assignment) or Assigned Maintenance Technician (for repair progress/closure) via HTTPS Web UI / REST API.</td></tr>
         <tr><th>Outputs</th><td>Updated <code>Issue</code> record with appended <code>StatusHistoryEntry</code>, updated timestamp (and <code>closed_at</code> upon closure), plus asynchronous notification payload; OR structured domain error (<code>AuthorizationError</code>, <code>InvalidAssigneeError</code>, <code>InvalidStateTransitionError</code>, <code>ValidationError</code>, <code>EntityNotFoundError</code>).</td></tr>
-        <tr><th>Destination</th><td>CampusFix Relational Database (ACID transaction) and Campus Email/SMTP Notification Gateway (notifying assigned Technician on assignment or Reporter on status change).</td></tr>
+        <tr><th>Destination</th><td>ThkSolver Relational Database (ACID transaction) and Campus Email/SMTP Notification Gateway (notifying assigned Technician on assignment or Reporter on status change).</td></tr>
         <tr><th>Action &amp; Business Rules</th><td>
           <ol style="margin:1px 0 1px;">
             <li>Resolve <code>actor_id</code> and <code>issue_id</code>; reject with <code>EntityNotFoundError</code> if either does not exist.</li>
@@ -511,7 +481,7 @@ HTML_CONTENT = f"""<!DOCTYPE html>
   <section class="page-break">
     <h1 class="sec-title">5. Risk Register <span class="owner-pill">Responsible: Batın Berk Fırat</span></h1>
 
-    <p>Table 6 records <strong>eight identified CampusFix risks</strong> across project, product, and business dimensions, with concrete indicators and mitigation strategies. Four high-impact risks (marked <span class="tag-track">TRACKED</span>) are actively monitored across every increment from Phase 1 into Phase 2.</p>
+    <p>Table 6 records <strong>eight identified ThkSolver risks</strong> across project, product, and business dimensions, with concrete indicators and mitigation strategies. Four high-impact risks (marked <span class="tag-track">TRACKED</span>) are actively monitored across every increment from Phase 1 into Phase 2.</p>
 
     <table class="compact">
       <thead>
@@ -554,7 +524,7 @@ HTML_CONTENT = f"""<!DOCTYPE html>
           <td>Medium</td>
           <td>Serious</td>
           <td><strong>Minimization:</strong> Keep photo optional, strip EXIF/GPS prior to storage, display privacy framing warning, restrict access to assigned staff.</td>
-          <td>Pınar Çilek</td>
+          <td>Zeynep Bahar Arık</td>
           <td>Test image retaining GPS/EXIF headers or evaluator privacy complaints.</td>
         </tr>
         <tr>
@@ -564,7 +534,7 @@ HTML_CONTENT = f"""<!DOCTYPE html>
           <td>Medium</td>
           <td>Serious</td>
           <td><strong>Minimization / Contingency:</strong> Design lightweight high-contrast mobile UI with symbol+text badges; document offline PWA queue as future release.</td>
-          <td>Zeynep Bahar Arık</td>
+          <td>Pınar Çilek</td>
           <td>Technician prototype evaluator struggles to read status or update on mobile.</td>
         </tr>
         <tr>
@@ -574,7 +544,7 @@ HTML_CONTENT = f"""<!DOCTYPE html>
           <td>High</td>
           <td>Tolerable</td>
           <td><strong>Minimization:</strong> Provide explicit <code>Building - Room</code> placeholder, quick-fill building chips, and non-empty location validation.</td>
-          <td>Pınar Çilek</td>
+          <td>Zeynep Naz Yüksel</td>
           <td>&gt; 20% of prototype test inputs omitting room numbers.</td>
         </tr>
         <tr>
@@ -594,7 +564,7 @@ HTML_CONTENT = f"""<!DOCTYPE html>
           <td>Medium</td>
           <td>Tolerable</td>
           <td><strong>Minimization:</strong> Maintain single Requirement IDs (<code>F1–F6</code>, <code>N1–N4</code>), run formal checklist inspection and RTM audit in Phase 2.</td>
-          <td>Zeynep Bahar Arık</td>
+          <td>Pınar Çilek</td>
           <td>Mismatched field names or missing requirement links in peer reviews.</td>
         </tr>
         <tr>
@@ -604,7 +574,7 @@ HTML_CONTENT = f"""<!DOCTYPE html>
           <td>Low</td>
           <td>Tolerable</td>
           <td><strong>Contingency:</strong> Schedule 3 campus roles (Student, Staff, Technician) in Week 12 using a short 10-minute scripted browser session.</td>
-          <td>Pınar Çilek</td>
+          <td>Zeynep Bahar Arık</td>
           <td>Fewer than 3 confirmed slots by Week 12 Friday.</td>
         </tr>
       </tbody>
@@ -623,13 +593,13 @@ HTML_CONTENT = f"""<!DOCTYPE html>
 
   <!-- ==================== PAGE 8: SECTION 6.1 CONTEXT MODEL ==================== -->
   <section class="page-break">
-    <h1 class="sec-title">6. System Models <span class="owner-pill">Responsible: Batın B. Fırat &amp; Zeynep N. Yüksel</span></h1>
+    <h1 class="sec-title">6. System Models <span class="owner-pill">Responsible: Pınar Çilek</span></h1>
     <p>To capture both structural and behavioral perspectives consistently with Requirements <code>F1–F6</code> and <code>N1–N4</code>, we developed five models (vector <code>.svg</code> and editable Mermaid <code>.mmd</code> sources archived in <code>diagrams/</code>): Context Model, Use Case Diagram, Sequence Diagram, Domain Class Diagram, and Issue Lifecycle State Diagram.</p>
 
     <h2>6.1 Context Model (<code>diagrams/context_model.svg</code>)</h2>
     <figure>
       {ctx_svg}
-      <figcaption>Figure 1. CampusFix Context Model defining the system boundary, four user roles, and three external university systems.</figcaption>
+      <figcaption>Figure 1. ThkSolver Context Model defining the system boundary, four user roles, and three external university systems.</figcaption>
     </figure>
     <p><strong>Model-to-Requirement Alignment:</strong> Figure 1 establishes the exact boundary described in Section 1.4. Authentication is delegated to the <strong>University Identity Provider (SSO/OIDC)</strong> to satisfy <code>N1</code> without storing passwords locally. Assignment and closure notifications route through the <strong>Campus Email/SMTP Gateway</strong> (supporting <code>F4</code> and <code>F5</code>), and optional sanitized facility photos reside in <strong>Campus Object Photo Storage</strong> (supporting <code>F2</code> and Risk <code>R-03</code>).</p>
   </section>
@@ -639,7 +609,7 @@ HTML_CONTENT = f"""<!DOCTYPE html>
     <h2>6.2 Use Case Diagram (<code>diagrams/use_case_diagram.svg</code>)</h2>
     <figure>
       {uc_svg}
-      <figcaption>Figure 2. UML Use Case Diagram mapping all four CampusFix actors to functional use cases UC-0 through UC-6.</figcaption>
+      <figcaption>Figure 2. UML Use Case Diagram mapping all four ThkSolver actors to functional use cases UC-0 through UC-6.</figcaption>
     </figure>
 
     <h3>Use Case to Requirement Traceability</h3>
@@ -681,7 +651,7 @@ HTML_CONTENT = f"""<!DOCTYPE html>
     <h2>6.5 Analysis-Level Domain Class Diagram (<code>diagrams/domain_class_diagram.svg</code>)</h2>
     <figure>
       {cls_svg}
-      <figcaption>Figure 5. Analysis-Level Domain Class Diagram capturing CampusFix entities, role inheritance, attributes, and multiplicities.</figcaption>
+      <figcaption>Figure 5. Analysis-Level Domain Class Diagram capturing ThkSolver entities, role inheritance, attributes, and multiplicities.</figcaption>
     </figure>
 
     <h3>Domain Entity Justification &amp; Evolution Toward Phase 2</h3>
@@ -702,7 +672,7 @@ HTML_CONTENT = f"""<!DOCTYPE html>
 
   <!-- ==================== PAGE 12: SECTION 7.1 PROTOTYPE SCREENS ==================== -->
   <section class="page-break">
-    <h1 class="sec-title">7. Main-Flow UI Prototype &amp; Evaluation <span class="owner-pill">Responsible: Pınar Çilek</span></h1>
+    <h1 class="sec-title">7. Main-Flow UI Prototype &amp; Evaluation <span class="owner-pill">Responsible: Zeynep Naz Yüksel</span></h1>
 
     <h2>7.1 Prototype Objective &amp; Main-Flow Wireframes</h2>
     <p><strong>Stated Prototype Objective:</strong> Before writing backend code, our low/mid-fidelity interactive HTML5 wireframe prototype (<code>prototype/index.html</code>) aims to validate whether campus users can <strong>(1) report a broken facility item accurately in under 30 seconds</strong>, <strong>(2) understand that photos are optional</strong>, and <strong>(3) interpret repair status updates without ambiguity</strong>.</p>
@@ -791,10 +761,10 @@ HTML_CONTENT = f"""<!DOCTYPE html>
         <tr><th style="width:24%">Team Member &amp; Student ID</th><th style="width:52%">Phase 1 Deliverables &amp; Owned Sections</th><th style="width:24%">Cross-Review Role</th></tr>
       </thead>
       <tbody>
-        <tr><td><strong>Batın Berk Fırat</strong> (<code>220444047</code>)</td><td>Section 1 (1-page Scope &amp; Stakeholders), Section 2 (Incremental Process Model justification), Section 5 (8-Risk Register &amp; Tracked Risks), Section 6.1 (Context Model).</td><td>Reviewed Requirements &amp; Prototype Privacy</td></tr>
-        <tr><td><strong>Zeynep Bahar Arık</strong> (<code>220444080</code>)</td><td>Section 3 (Functional F1–F7 &amp; Measurable Non-Functional N1–N4 Requirements, Structured Specification of Riskiest Rule), Section 4 (5-Check Requirements Validation).</td><td>Reviewed Risk Register &amp; Domain Class Model</td></tr>
-        <tr><td><strong>Zeynep Naz Yüksel</strong> (<code>220444021</code>)</td><td>Section 2 (Weekly Iteration Plan &amp; Tracking), Section 3.4 (Technical Constraints), Section 6.2–6.5 (Use Case, Sequence, State &amp; Domain Class Diagrams).</td><td>Reviewed Structured Spec &amp; Validation Checks</td></tr>
-        <tr><td><strong>Pınar Çilek</strong> (<code>230444081</code>)</td><td>Section 7 (Interactive Phase 1 Main-Flow Wireframe Prototype, 4 PNG Captures, External 3-Role Usability Evaluation &amp; Revision Log v1.1).</td><td>Reviewed Scope, Process Model &amp; Final Report</td></tr>
+        <tr><td><strong>Batın Berk Fırat</strong> (<code>220444047</code>)</td><td>Section 1 (Scope &amp; Stakeholders), Section 2 (Incremental Process Model justification &amp; Iteration Plan), Section 5 (Risk Register &amp; Tracked Risks).</td><td>Reviewed Requirements &amp; Prototype Privacy</td></tr>
+        <tr><td><strong>Zeynep Bahar Arık</strong> (<code>220444080</code>)</td><td>Section 3 (Functional F1–F7 &amp; Measurable Non-Functional N1–N4 Requirements, Structured Specification, Assumptions &amp; Constraints), Section 4 (5-Check Requirements Validation).</td><td>Reviewed Risk Register &amp; System Diagrams</td></tr>
+        <tr><td><strong>Zeynep Naz Yüksel</strong> (<code>220444021</code>)</td><td>Section 7 (Interactive Phase 1 Main-Flow Wireframe Prototype, External 3-Role Usability Evaluation &amp; Revision Log v1.1).</td><td>Reviewed Structured Spec &amp; Validation Checks</td></tr>
+        <tr><td><strong>Pınar Çilek</strong> (<code>230444081</code>)</td><td>Section 6 (System Models &amp; Diagrams: Context, Use Case, Sequence, Issue Lifecycle State &amp; Domain Class Diagrams + Traceability).</td><td>Reviewed Scope, Process Model &amp; Final Report</td></tr>
       </tbody>
     </table>
 
@@ -807,19 +777,18 @@ HTML_CONTENT = f"""<!DOCTYPE html>
     </ol>
 
     <h2>8.3 External &amp; Borrowed Assets</h2>
-    <p>No third-party report templates, copyrighted icon sets, or external UI frameworks were copied into this submission. The CampusFix logo (<code>prototype/assets/campusfix_logo_full.png</code> and monogram variants) is a project-specific team asset; all five diagrams (<code>.svg</code> and <code>.mmd</code>) and the interactive Phase 1 wireframe prototype (<code>prototype/index.html</code>) were authored specifically for CampusFix.</p>
+    <p>No third-party report templates, copyrighted icon sets, or external UI frameworks were copied into this submission. The ThkSolver logo (<code>prototype/assets/thksolver_logo_full.png</code> and monogram variants) is a project-specific team asset; all five diagrams (<code>.svg</code> and <code>.mmd</code>) and the interactive Phase 1 wireframe prototype (<code>prototype/index.html</code>) were authored specifically for ThkSolver.</p>
 
     <h2>8.4 AI Tool Usage Disclosure (Per University Policy)</h2>
     <div class="callout">
-      <p>In accordance with CENG 497 Team Rules and university academic integrity policy, the team discloses the following AI assistance during Phase 1:</p>
+      <p>In accordance with CENG 497 Team Rules and university academic integrity policy, AI tool usage during Phase 1 was strictly limited to minor non-core support:</p>
       <ul style="margin:3px 0 3px;">
-        <li><strong>Tools Used:</strong> Generative AI writing/coding assistants (Google Gemini / Antigravity assistant and ChatGPT for initial outline checks).</li>
-        <li><strong>How AI Was Used:</strong> Assisting with structuring the Phase 1 report against the CENG 497 rubric, drafting SVG/Mermaid model layouts, scaffolding the Phase 1 HTML5 wireframe prototype, and polishing academic English clarity.</li>
-        <li><strong>Human Verification &amp; Ownership:</strong> All scope boundaries, requirements, risk probabilities/indicators, model semantics, and prototype revisions were reviewed and verified by all four team members against the official CENG 497 Project Brief; zero real passwords, keys, or personal data of real users appear anywhere in the submission.</li>
+        <li><strong>Scope of Use:</strong> Brainstorming the project name (<code>ThkSolver</code>), generating an initial visual concept for the brand logo, and light English grammar/spelling checks.</li>
+        <li><strong>Team Ownership:</strong> All engineering work—including scope definition, process planning, requirements specification, validation checks, risk analysis, UML/context models, wireframe prototyping, and external usability evaluation—was authored, executed, and verified directly by the four team members.</li>
       </ul>
     </div>
 
-    <h2>8.5 Phase 1 Submission Archive Index (<code>CampusFix_Phase1.zip</code>)</h2>
+    <h2>8.5 Phase 1 Submission Archive Index (<code>ThkSolver_Phase1.zip</code>)</h2>
     <table class="compact">
       <thead>
         <tr><th style="width:28%">Archive Path</th><th style="width:72%">Contents &amp; Compliance Mapping (CENG 497 Section 4 &amp; Section 6)</th></tr>

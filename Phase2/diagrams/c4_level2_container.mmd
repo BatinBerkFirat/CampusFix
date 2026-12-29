@@ -1,10 +1,10 @@
 C4Container
-  title CampusFix - Container Diagram (C4 Level 2 - Layered Architecture)
-  Person(users, "CampusFix Users", "Student/Staff, Facilities Office, Technician, Department Admin")
+  title ThkSolver - Container Diagram (C4 Level 2 - Layered Architecture)
+  Person(users, "ThkSolver Users", "Student/Staff, Facilities Office, Technician, Department Admin")
 
-  System_Boundary(cf, "CampusFix") {
+  System_Boundary(ts, "ThkSolver") {
     Container(web, "Web Application", "HTML5 / CSS3 / JS", "Presentation Layer: Accessible forms, role dashboards, status tracking")
-    Container(api, "CampusFix API & Core Application", "Python 3.11", "Business Logic (IssueService, IssueValidator) & Data Access (Repositories)")
+    Container(api, "ThkSolver API & Core Application", "Python 3.11", "Business Logic (IssueService, IssueValidator) & Data Access (Repositories)")
     ContainerDb(db, "Relational Database", "SQLite / PostgreSQL", "Database Layer: Users, Issues, Technicians, StatusHistory")
     Container(photos, "Photo Media Store", "S3-Compatible Object Store", "Encrypted storage for optional EXIF-stripped photos")
   }

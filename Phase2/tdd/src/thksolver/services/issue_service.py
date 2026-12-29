@@ -1,25 +1,25 @@
-"""Core business logic service for CampusFix facility issues (TDD Cycle 3 REFACTOR)."""
+"""Core business logic service for ThkSolver facility issues (TDD Cycle 3 REFACTOR)."""
 from datetime import datetime, timezone
 from typing import Dict, FrozenSet, List, Optional
 import uuid
 
-from campusfix.models.enums import IssueCategory, IssuePriority, IssueStatus, UserRole
-from campusfix.models.exceptions import (
+from thksolver.models.enums import IssueCategory, IssuePriority, IssueStatus, UserRole
+from thksolver.models.exceptions import (
     AuthorizationError,
     EntityNotFoundError,
     InvalidAssigneeError,
     InvalidStateTransitionError,
 )
-from campusfix.models.issue import (
+from thksolver.models.issue import (
     DepartmentStatistics,
     Issue,
     PhotoAttachment,
     StatusHistoryEntry,
 )
-from campusfix.models.user import User
-from campusfix.repositories.base import IssueRepository, UserRepository
-from campusfix.services.notification import NotificationService
-from campusfix.services.validation import IssueValidator
+from thksolver.models.user import User
+from thksolver.repositories.base import IssueRepository, UserRepository
+from thksolver.services.notification import NotificationService
+from thksolver.services.validation import IssueValidator
 
 
 class IssueService:
@@ -65,7 +65,7 @@ class IssueService:
         )
         now = datetime.now(timezone.utc)
         issue = Issue(
-            issue_id=f"CFX-{uuid.uuid4().hex[:8].upper()}",
+            issue_id=f"THK-{uuid.uuid4().hex[:8].upper()}",
             reporter_id=reporter.user_id,
             department=reporter.department,
             location=cleaned_location,

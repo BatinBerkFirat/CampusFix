@@ -4,15 +4,15 @@ import time
 
 import pytest
 
-from campusfix.models.enums import IssueCategory, IssueStatus
-from campusfix.models.exceptions import ValidationError
-from campusfix.repositories.in_memory import (
+from thksolver.models.enums import IssueCategory, IssueStatus
+from thksolver.models.exceptions import ValidationError
+from thksolver.repositories.in_memory import (
     InMemoryIssueRepository,
     InMemoryUserRepository,
 )
-from campusfix.repositories.sqlite_repo import SQLiteIssueRepository
-from campusfix.services.issue_service import IssueService
-from campusfix.services.notification import InMemoryNotificationService
+from thksolver.repositories.sqlite_repo import SQLiteIssueRepository
+from thksolver.services.issue_service import IssueService
+from thksolver.services.notification import InMemoryNotificationService
 
 
 @pytest.mark.parametrize("backend", ["in_memory", "sqlite"])
@@ -24,7 +24,7 @@ def test_full_issue_lifecycle_behaves_identically_across_repository_backends(
     if backend == "in_memory":
         repo = InMemoryIssueRepository()
     else:
-        repo = SQLiteIssueRepository(str(tmp_path / "campusfix.db"))
+        repo = SQLiteIssueRepository(str(tmp_path / "thksolver.db"))
 
     notifier = InMemoryNotificationService()
     service = IssueService(

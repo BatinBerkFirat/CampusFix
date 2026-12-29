@@ -5,7 +5,7 @@
     </marker>
   </defs>
   <rect width="920" height="420" fill="#ffffff" rx="8"/>
-  <text x="24" y="28" font-size="15" font-weight="700" fill="#0f172a">Phase 1 Context Model — CampusFix System Boundary &amp; Environment</text>
+  <text x="24" y="28" font-size="15" font-weight="700" fill="#0f172a">Phase 1 Context Model — ThkSolver System Boundary &amp; Environment</text>
   <text x="24" y="45" font-size="11" fill="#64748b">Direct user roles, external campus systems, and key information flows (aligned with F1–F6, N1–N4)</text>
 
   <!-- Direct Users (Top Row) -->
@@ -31,7 +31,7 @@
 
   <!-- Central System Box -->
   <rect x="250" y="182" width="420" height="92" rx="10" fill="#2563eb" stroke="#1d4ed8" stroke-width="2"/>
-  <text x="460" y="209" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">CampusFix</text>
+  <text x="460" y="209" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">ThkSolver</text>
   <text x="460" y="226" text-anchor="middle" font-size="10" font-weight="600" fill="#dbeafe">[System in Scope — Web Application &amp; Maintenance Core]</text>
   <text x="460" y="244" text-anchor="middle" font-size="9.5" fill="#eff6ff">Issue Reporting, RBAC Workflow, Lifecycle Tracking, Notifications &amp; Statistics</text>
   <text x="460" y="260" text-anchor="middle" font-size="8.8" fill="#bfdbfe">Out of Scope: Spare-Parts Inventory, Payroll/HR, IoT Sensors, Emergency 911 Dispatch</text>

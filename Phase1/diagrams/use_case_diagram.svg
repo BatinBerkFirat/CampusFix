@@ -5,12 +5,12 @@
     </marker>
   </defs>
   <rect width="920" height="460" fill="#ffffff" rx="8"/>
-  <text x="24" y="28" font-size="15" font-weight="700" fill="#0f172a">UML Use Case Diagram — CampusFix (All 4 Roles &amp; Core Functional Scope)</text>
+  <text x="24" y="28" font-size="15" font-weight="700" fill="#0f172a">UML Use Case Diagram — ThkSolver (All 4 Roles &amp; Core Functional Scope)</text>
   <text x="24" y="45" font-size="11" fill="#64748b">Mapped directly to Functional Requirements F1–F6 and Non-Functional RBAC Requirement N1</text>
 
   <!-- System Boundary -->
   <rect x="200" y="58" width="520" height="384" rx="10" fill="#f8fafc" stroke="#2563eb" stroke-width="2"/>
-  <text x="460" y="79" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e40af">CampusFix System Boundary</text>
+  <text x="460" y="79" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e40af">ThkSolver System Boundary</text>
 
   <!-- Left Actors -->
   <!-- Student / Staff -->

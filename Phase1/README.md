@@ -1,7 +1,7 @@
-# CampusFix — CENG 497 Phase 1 Deliverables
+# ThkSolver — CENG 497 Phase 1 Deliverables
 
 **Course:** CENG 497 – Software Engineering Principles  
-**Team Name:** `CampusFix`  
+**Team Name:** `ThkSolver`  
 **Phase:** Phase 1 — Requirements, Risks, Models & Prototype (40 Points)  
 **Baseline Tag:** `v1.0.0-phase1`
 
@@ -32,7 +32,7 @@ Then visit: **http://localhost:8000/prototype/index.html**
 
 | Member | Student Number | Primary Phase 1 Responsibilities |
 | --- | --- | --- |
-| Batın Berk Fırat | 220444047 | Scope & Stakeholders (1 page), Process Model Justification, Risk Register (8 risks), Context Model |
-| Zeynep Bahar Arık | 220444080 | Requirements (`F1–F6`, `N1–N4`, `F7`), Structured Specification of Riskiest Rule, 5-Check Validation |
-| Zeynep Naz Yüksel | 220444021 | Use Case, Sequence, Domain Class & State Diagrams, Technical Constraints, Iteration Tracking |
-| Pınar Çilek | 230444081 | Low/Mid-Fidelity UI Prototype of Main Flow, External 3-Role Usability Evaluation, Revision Log |
+| Batın Berk Fırat | 220444047 | Scope & Stakeholders, Process Model Justification & Iteration Plan, Risk Register |
+| Zeynep Bahar Arık | 220444080 | Requirements (`F1–F7`, `N1–N4`), Structured Specification of Riskiest Rule, Assumptions & Constraints, 5-Check Validation |
+| Zeynep Naz Yüksel | 220444021 | Low/Mid-Fidelity UI Prototype of Main Flow, External 3-Role Usability Evaluation, Revision Log |
+| Pınar Çilek | 230444081 | System Models & Diagrams (Context, Use Case, Sequence, State & Domain Class) |

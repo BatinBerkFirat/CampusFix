@@ -17,7 +17,7 @@
   <line x1="89" y1="88" x2="89" y2="410" stroke="#94a3b8" stroke-dasharray="4,3"/>
 
   <rect x="180" y="56" width="134" height="32" rx="5" fill="#2563eb"/>
-  <text x="247" y="76" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">CampusFix Web UI</text>
+  <text x="247" y="76" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">ThkSolver Web UI</text>
   <line x1="247" y1="88" x2="247" y2="410" stroke="#94a3b8" stroke-dasharray="4,3"/>
 
   <rect x="346" y="56" width="150" height="32" rx="5" fill="#15803d"/>
@@ -51,7 +51,7 @@
   <text x="505" y="178" text-anchor="middle" font-size="8.5" fill="#0f172a">3. Save atomic Issue (OPEN)</text>
 
   <path d="M421 208 L91 208" stroke="#2563eb" stroke-width="1.4" stroke-dasharray="4,2" marker-end="url(#seq-ret)"/>
-  <text x="256" y="202" text-anchor="middle" font-size="8.5" fill="#1d4ed8">4. Return tracking ID (CFX-*) &amp; confirmation (&lt; 2 s, N2)</text>
+  <text x="256" y="202" text-anchor="middle" font-size="8.5" fill="#1d4ed8">4. Return tracking ID (THK-*) &amp; confirmation (&lt; 2 s, N2)</text>
 
   <!-- Step 2: Assignment -->
   <path d="M735 244 L423 244" stroke="#1e293b" stroke-width="1.5" marker-end="url(#seq-arr)"/>

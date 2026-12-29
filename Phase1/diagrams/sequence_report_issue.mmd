@@ -1,6 +1,6 @@
 sequenceDiagram
   actor Student as Student / Staff
-  participant UI as CampusFix Web UI
+  participant UI as ThkSolver Web UI
   participant Core as Issue Workflow Core
   participant DB as Database & Media
   actor Fac as Facilities Staff
@@ -10,7 +10,7 @@ sequenceDiagram
   UI->>Core: 2. POST /issues (validated payload)
   Note over Core: Validate fields & EXIF stripping (N4)
   Core->>DB: 3. Save atomic Issue (status = OPEN)
-  Core-->>Student: 4. Return unique tracking ID (CFX-*) within 2 s (N2)
+  Core-->>Student: 4. Return unique tracking ID (THK-*) within 2 s (N2)
 
   Fac->>Core: 5. Assign issue to active Technician (F4, N1 RBAC)
   Core->>DB: 6. Update status -> ASSIGNED + history entry

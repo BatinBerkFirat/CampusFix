@@ -9,8 +9,8 @@ import json
 import sqlite3
 from typing import List, Optional
 
-from campusfix.models.enums import IssueCategory, IssuePriority, IssueStatus
-from campusfix.models.issue import Issue, PhotoAttachment, StatusHistoryEntry
+from thksolver.models.enums import IssueCategory, IssuePriority, IssueStatus
+from thksolver.models.issue import Issue, PhotoAttachment, StatusHistoryEntry
 from .base import IssueRepository
 
 

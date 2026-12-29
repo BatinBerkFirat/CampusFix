@@ -1,8 +1,8 @@
-"""Runs the full CampusFix pytest suite and prints a genuine statement-coverage report.
+"""Runs the full ThkSolver pytest suite and prints a genuine statement-coverage report.
 
 Uses Python's standard-library `trace` and `dis` modules so coverage works out-of-the-box
 even in offline environments without `pytest-cov`. If `pytest-cov` is installed, you may
-equivalently run: `pytest --cov=campusfix --cov-report=term-missing`.
+equivalently run: `pytest --cov=thksolver --cov-report=term-missing`.
 """
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ import pytest
 
 TDD_DIR = Path(__file__).resolve().parent
 SRC_DIR = TDD_DIR / "src"
-PKG_DIR = SRC_DIR / "campusfix"
+PKG_DIR = SRC_DIR / "thksolver"
 
 
 def _executable_lines(py_file: Path) -> set[int]:
@@ -54,10 +54,10 @@ def main() -> int:
     if str(SRC_DIR) not in sys.path:
         sys.path.insert(0, str(SRC_DIR))
 
-    # Pre-import package modules outside trace? No — clear cached campusfix modules
+    # Pre-import package modules outside trace? No — clear cached thksolver modules
     # so module-level definitions (classes, dataclasses, enums) are also traced accurately.
     for name in list(sys.modules):
-        if name == "campusfix" or name.startswith("campusfix."):
+        if name == "thksolver" or name.startswith("thksolver."):
             del sys.modules[name]
 
     tracer = trace.Trace(count=True, trace=False)
@@ -70,7 +70,7 @@ def main() -> int:
             p = Path(filename).resolve()
             executed_by_file.setdefault(p, set()).add(lineno)
 
-    print("\n---------- coverage: campusfix (stdlib trace, term-missing) ----------")
+    print("\n---------- coverage: thksolver (stdlib trace, term-missing) ----------")
     print(f"{'Name':<44} {'Stmts':>6} {'Miss':>6} {'Cover':>7}   Missing")
     print("-" * 78)
 

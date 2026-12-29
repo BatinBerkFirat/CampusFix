@@ -9,7 +9,7 @@
   </defs>
 
   <rect width="960" height="660" fill="#ffffff" rx="8"/>
-  <text x="20" y="26" font-size="15" font-weight="700" fill="#0f172a">UML Design Class Diagram — CampusFix Main Flow (Mapped to Containers &amp; Layers)</text>
+  <text x="20" y="26" font-size="15" font-weight="700" fill="#0f172a">UML Design Class Diagram — ThkSolver Main Flow (Mapped to Containers &amp; Layers)</text>
   <text x="20" y="42" font-size="10.5" fill="#64748b">Every class belongs to one container and one architectural layer; likely change boundaries are marked &lt;&lt;interface&gt;&gt;</text>
 
   <!-- Band 1: Presentation -->

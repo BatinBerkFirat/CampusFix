@@ -1,18 +1,18 @@
-"""Shared pytest fixtures for CampusFix TDD suite (synthetic role accounts only)."""
+"""Shared pytest fixtures for ThkSolver TDD suite (synthetic role accounts only)."""
 import pytest
 
-from campusfix.models.user import (
+from thksolver.models.user import (
     Administrator,
     FacilitiesStaff,
     StudentStaff,
     Technician,
 )
-from campusfix.repositories.in_memory import (
+from thksolver.repositories.in_memory import (
     InMemoryIssueRepository,
     InMemoryUserRepository,
 )
-from campusfix.services.issue_service import IssueService
-from campusfix.services.notification import InMemoryNotificationService
+from thksolver.services.issue_service import IssueService
+from thksolver.services.notification import InMemoryNotificationService
 
 
 @pytest.fixture

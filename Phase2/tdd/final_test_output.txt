@@ -26,24 +26,24 @@ tests/test_tdd_issue_lifecycle.py::test_reporter_can_view_only_their_own_reports
 tests/test_tdd_issue_lifecycle.py::test_administrator_can_view_department_statistics PASSED [ 95%]
 tests/test_tdd_issue_lifecycle.py::test_non_administrator_cannot_view_department_statistics PASSED [100%]
 
-============================= 24 passed in 1.30s ==============================
+============================= 24 passed in 1.40s ==============================
 
----------- coverage: campusfix (stdlib trace, term-missing) ----------
+---------- coverage: thksolver (stdlib trace, term-missing) ----------
 Name                                          Stmts   Miss   Cover   Missing
 ------------------------------------------------------------------------------
-src/campusfix/__init__.py                         1      0    100%   
-src/campusfix/models/__init__.py                  6      0    100%   
-src/campusfix/models/enums.py                    25      0    100%   
-src/campusfix/models/exceptions.py               13      0    100%   
-src/campusfix/models/issue.py                    42      0    100%   
-src/campusfix/models/user.py                     32      0    100%   
-src/campusfix/repositories/__init__.py            5      0    100%   
-src/campusfix/repositories/base.py               25      0    100%   
-src/campusfix/repositories/in_memory.py          45      5     89%   32-35, 40
-src/campusfix/repositories/sqlite_repo.py       126     20     84%   52-58, 121-125, 128-132, 136-138
-src/campusfix/services/__init__.py                5      0    100%   
-src/campusfix/services/issue_service.py         190      8     96%   55, 92, 164, 194, 206, 208, 210, 226
-src/campusfix/services/notification.py           25      0    100%   
-src/campusfix/services/validation.py             48      0    100%   
+src/thksolver/__init__.py                         1      0    100%   
+src/thksolver/models/__init__.py                  6      0    100%   
+src/thksolver/models/enums.py                    25      0    100%   
+src/thksolver/models/exceptions.py               13      0    100%   
+src/thksolver/models/issue.py                    42      0    100%   
+src/thksolver/models/user.py                     32      0    100%   
+src/thksolver/repositories/__init__.py            5      0    100%   
+src/thksolver/repositories/base.py               25      0    100%   
+src/thksolver/repositories/in_memory.py          45      5     89%   32-35, 40
+src/thksolver/repositories/sqlite_repo.py       126     20     84%   52-58, 121-125, 128-132, 136-138
+src/thksolver/services/__init__.py                5      0    100%   
+src/thksolver/services/issue_service.py         190      8     96%   55, 92, 164, 194, 206, 208, 210, 226
+src/thksolver/services/notification.py           25      0    100%   
+src/thksolver/services/validation.py             48      0    100%   
 ------------------------------------------------------------------------------
 TOTAL                                           588     33   94.4%

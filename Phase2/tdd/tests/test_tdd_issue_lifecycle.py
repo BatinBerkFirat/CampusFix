@@ -1,18 +1,18 @@
-"""TDD Test Suite for CampusFix Issue Lifecycle & Role-Based Safety Rules."""
+"""TDD Test Suite for ThkSolver Issue Lifecycle & Role-Based Safety Rules."""
 import pytest
 
-from campusfix.models.enums import IssueCategory, IssuePriority, IssueStatus
-from campusfix.models.exceptions import (
+from thksolver.models.enums import IssueCategory, IssuePriority, IssueStatus
+from thksolver.models.exceptions import (
     AuthorizationError,
     EntityNotFoundError,
     InvalidAssigneeError,
     InvalidStateTransitionError,
     ValidationError,
 )
-from campusfix.models.issue import PhotoAttachment
-from campusfix.repositories.in_memory import InMemoryIssueRepository
-from campusfix.services.issue_service import IssueService
-from campusfix.services.notification import InMemoryNotificationService
+from thksolver.models.issue import PhotoAttachment
+from thksolver.repositories.in_memory import InMemoryIssueRepository
+from thksolver.services.issue_service import IssueService
+from thksolver.services.notification import InMemoryNotificationService
 
 
 # =============================================================================
@@ -37,7 +37,7 @@ def test_create_issue_with_valid_data_generates_unique_id_and_open_status(
         category=IssueCategory.AV_EQUIPMENT,
     )
 
-    assert issue_1.issue_id.startswith("CFX-")
+    assert issue_1.issue_id.startswith("THK-")
     assert issue_1.issue_id != issue_2.issue_id
     assert issue_1.status == IssueStatus.OPEN
     assert issue_1.department == "Computer Engineering"
@@ -252,9 +252,9 @@ def test_assignment_rejects_non_technician_or_inactive_technician(
 
 
 def test_assign_nonexistent_issue_raises_not_found(issue_service: IssueService) -> None:
-    with pytest.raises(EntityNotFoundError, match="CFX-MISSING"):
+    with pytest.raises(EntityNotFoundError, match="THK-MISSING"):
         issue_service.assign_issue(
-            issue_id="CFX-MISSING",
+            issue_id="THK-MISSING",
             actor_id="USR-FAC-01",
             technician_id="USR-TECH-01",
         )

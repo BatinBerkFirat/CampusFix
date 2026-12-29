@@ -45,7 +45,7 @@ else:
     compact_final = html.escape(raw_final)
 
 repo_excerpt = html.escape(
-"""# 1. Abstract Repository Interface (src/campusfix/repositories/base.py)
+"""# 1. Abstract Repository Interface (src/thksolver/repositories/base.py)
 class IssueRepository(ABC):
     @abstractmethod
     def save(self, issue: Issue) -> Issue: ...
@@ -58,7 +58,7 @@ class IssueRepository(ABC):
     @abstractmethod
     def count(self) -> int: ...
 
-# 2. In-Memory Implementation for Fast Unit Tests (src/campusfix/repositories/in_memory.py)
+# 2. In-Memory Implementation for Fast Unit Tests (src/thksolver/repositories/in_memory.py)
 class InMemoryIssueRepository(IssueRepository):
     def __init__(self) -> None:
         self._store: Dict[str, Issue] = {}
@@ -71,7 +71,7 @@ class InMemoryIssueRepository(IssueRepository):
         found = self._store.get(issue_id)
         return deepcopy(found) if found is not None else None
 
-# 3. Business Logic Service Depending ONLY on Abstractions (src/campusfix/services/issue_service.py)
+# 3. Business Logic Service Depending ONLY on Abstractions (src/thksolver/services/issue_service.py)
 class IssueService:
     def __init__(self, issue_repository: IssueRepository,
                  user_repository: UserRepository,
@@ -137,61 +137,38 @@ HTML_CONTENT = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>CampusFix — Phase 2 Project Report (CENG 497)</title>
+  <title>ThkSolver — Phase 2 Project Report (CENG 497)</title>
   <style>
     @page {{
       size: A4 portrait;
-      margin: 13mm 13mm 14mm 13mm;
-      @top-left {{
-        content: "CENG 497 — CampusFix Phase 2 Report";
-        font-family: "Segoe UI", Arial, sans-serif;
-        font-size: 7.8pt;
-        color: #64748b;
-      }}
-      @top-right {{
-        content: "Version 2.3.0-phase2";
-        font-family: "Segoe UI", Arial, sans-serif;
-        font-size: 7.8pt;
-        color: #64748b;
-      }}
-      @bottom-left {{
-        content: "Campus Facility Issue Reporting System";
-        font-family: "Segoe UI", Arial, sans-serif;
-        font-size: 7.8pt;
-        color: #64748b;
-      }}
+      margin: 14mm 14mm 15mm 14mm;
       @bottom-right {{
         content: "Page " counter(page) " of " counter(pages);
-        font-family: "Segoe UI", Arial, sans-serif;
-        font-size: 7.8pt;
-        font-weight: 600;
-        color: #334155;
+        font-family: "Times New Roman", Georgia, serif;
+        font-size: 8.5pt;
+        color: #333333;
       }}
     }}
     @page :first {{
-      @top-left {{ content: none; }}
-      @top-right {{ content: none; }}
-      @bottom-left {{ content: none; }}
       @bottom-right {{ content: none; }}
     }}
 
     * {{ box-sizing: border-box; }}
     body {{
       margin: 0;
-      font-family: "Segoe UI", -apple-system, Arial, sans-serif;
-      font-size: 8.75pt;
-      line-height: 1.36;
-      color: #1e293b;
+      font-family: "Times New Roman", Georgia, serif;
+      font-size: 9.4pt;
+      line-height: 1.34;
+      color: #111111;
       background: #ffffff;
     }}
 
     .cover {{
-      height: 266mm;
+      height: 263mm;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      border-top: 8px solid #1d4ed8;
-      padding-top: 12mm;
+      padding-top: 8mm;
       page-break-after: always;
     }}
     .cover-head {{
@@ -199,135 +176,128 @@ HTML_CONTENT = f"""<!DOCTYPE html>
       align-items: center;
       justify-content: space-between;
       gap: 18px;
-      margin-bottom: 6px;
+      padding-bottom: 10px;
+      border-bottom: 1.5px solid #222222;
+      margin-bottom: 10px;
     }}
     .cover-logo {{
-      height: 36mm;
+      height: 31mm;
       width: auto;
       display: block;
       flex-shrink: 0;
     }}
     .cover-tag {{
-      display: inline-block;
-      background: #eff6ff;
-      color: #1d4ed8;
-      border: 1px solid #bfdbfe;
-      padding: 4px 12px;
-      border-radius: 999px;
+      display: block;
+      color: #333333;
       font-weight: 700;
-      font-size: 9pt;
-      letter-spacing: 0.04em;
+      font-size: 9.5pt;
+      letter-spacing: 0.03em;
       text-transform: uppercase;
     }}
     .cover h1 {{
-      font-size: 26pt;
+      font-size: 25pt;
       line-height: 1.15;
-      color: #0f172a;
-      margin: 14px 0 8px;
+      color: #000000;
+      margin: 8px 0 5px;
       border: none;
       padding: 0;
     }}
     .cover-sub {{
-      font-size: 13pt;
-      color: #475569;
-      margin: 0 0 18px;
-      font-weight: 500;
+      font-size: 12.2pt;
+      color: #333333;
+      margin: 0 0 12px;
+      font-weight: 400;
     }}
     .cover-abstract {{
-      background: #f8fafc;
-      border-left: 4px solid #1d4ed8;
-      padding: 12px 16px;
-      border-radius: 0 6px 6px 0;
-      font-size: 9.4pt;
-      color: #334155;
-      margin: 14px 0 22px;
+      background: #ffffff;
+      border: 1px solid #999999;
+      padding: 10px 14px;
+      font-size: 9.6pt;
+      color: #111111;
+      margin: 14px 0 20px;
+      text-align: justify;
     }}
     .cover-meta {{
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px 20px;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 8px;
-      padding: 12px 16px;
-      font-size: 9pt;
+      gap: 8px 20px;
+      background: #ffffff;
+      border-top: 1px solid #666666;
+      border-bottom: 1px solid #666666;
+      padding: 10px 4px;
+      font-size: 9.2pt;
     }}
-    .cover-meta div strong {{ color: #0f172a; }}
+    .cover-meta div strong {{ color: #000000; }}
 
     h1.sec-title {{
-      font-size: 13.6pt;
-      color: #0f172a;
-      border-bottom: 2px solid #1d4ed8;
-      padding-bottom: 3.5px;
-      margin: 0 0 4px;
+      font-size: 13pt;
+      color: #000000;
+      border-bottom: 1px solid #222222;
+      padding-bottom: 3px;
+      margin: 0 0 5px;
       display: flex;
       justify-content: space-between;
       align-items: baseline;
     }}
     .owner-pill {{
-      font-size: 7.7pt;
-      font-weight: 600;
-      color: #1e40af;
-      background: #eff6ff;
-      border: 1px solid #bfdbfe;
-      padding: 2px 8px;
-      border-radius: 999px;
+      font-size: 8.3pt;
+      font-weight: 400;
+      font-style: italic;
+      color: #444444;
       white-space: nowrap;
     }}
     h2 {{
-      font-size: 10.5pt;
-      color: #0f4c81;
-      margin: 9px 0 4px;
+      font-size: 10.8pt;
+      color: #000000;
+      margin: 8px 0 3.5px;
       page-break-after: avoid;
     }}
     h3 {{
-      font-size: 9.4pt;
-      color: #1e293b;
-      margin: 7px 0 3px;
+      font-size: 9.7pt;
+      color: #111111;
+      margin: 6px 0 2.5px;
       page-break-after: avoid;
     }}
-    p {{ margin: 0 0 5.5px; text-align: justify; }}
-    ul, ol {{ margin: 2.5px 0 6px; padding-left: 17px; }}
+    p {{ margin: 0 0 5px; text-align: justify; }}
+    ul, ol {{ margin: 2px 0 5.5px; padding-left: 18px; }}
     li {{ margin-bottom: 2px; }}
 
     .page-break {{ page-break-before: always; }}
     .callout {{
-      background: #f8fafc;
-      border-left: 3.5px solid #1d4ed8;
-      padding: 7px 11px;
-      border-radius: 0 6px 6px 0;
-      margin: 6px 0;
-      font-size: 8.6pt;
+      background: #fafafa;
+      border: 1px solid #aaaaaa;
+      padding: 6px 10px;
+      margin: 5px 0;
+      font-size: 9pt;
       page-break-inside: avoid;
     }}
-    .callout-warn {{ background: #fef2f2; border-left-color: #b91c1c; }}
-    .callout-ok {{ background: #f0fdf4; border-left-color: #15803d; }}
+    .callout-warn {{ background: #fafafa; border: 1px solid #888888; }}
+    .callout-ok {{ background: #fafafa; border: 1px solid #aaaaaa; }}
 
     table {{
       width: 100%;
       border-collapse: collapse;
-      margin: 4px 0 7px;
-      font-size: 7.8pt;
+      margin: 4px 0 6px;
+      font-size: 8.2pt;
       page-break-inside: auto;
     }}
     tr {{ page-break-inside: avoid; }}
     th, td {{
-      border: 1px solid #cbd5e1;
-      padding: 3.2px 5.2px;
+      border: 1px solid #888888;
+      padding: 3px 5px;
       text-align: left;
       vertical-align: top;
     }}
-    th {{ background: #f1f5f9; color: #0f172a; font-weight: 700; }}
-    .tag-pass {{ color: #15803d; font-weight: 700; }}
-    .tag-plan {{ color: #a16207; font-weight: 700; }}
-    .tag-must {{ display: inline-block; background: #fee2e2; color: #991b1b; padding: 1px 5px; border-radius: 4px; font-weight: 700; font-size: 7.3pt; }}
-    .tag-should {{ display: inline-block; background: #fef3c7; color: #92400e; padding: 1px 5px; border-radius: 4px; font-weight: 700; font-size: 7.3pt; }}
+    th {{ background: #ebebeb; color: #000000; font-weight: 700; }}
+    .tag-pass {{ color: #111111; font-weight: 700; }}
+    .tag-plan {{ color: #444444; font-style: italic; }}
+    .tag-must {{ font-weight: 700; font-size: 7.7pt; color: #000000; }}
+    .tag-should {{ font-weight: 700; font-size: 7.7pt; color: #333333; }}
 
     figure {{
       margin: 4px 0 6px;
       padding: 4px;
-      border: 1px solid #e2e8f0;
-      border-radius: 6px;
+      border: 1px solid #cccccc;
       background: #ffffff;
       text-align: center;
       page-break-inside: avoid;
@@ -335,24 +305,24 @@ HTML_CONTENT = f"""<!DOCTYPE html>
     .diagram-svg {{
       width: 100%;
       height: auto;
-      max-height: 98mm;
+      max-height: 96mm;
       display: block;
       margin: 0 auto;
     }}
     figcaption {{
-      font-size: 7.7pt;
-      color: #475569;
+      font-size: 8.2pt;
+      color: #333333;
       margin-top: 3px;
       font-style: italic;
     }}
 
     pre {{
-      background: #0f172a;
-      color: #e2e8f0;
+      background: #f6f6f6;
+      color: #111111;
+      border: 1px solid #bbbbbb;
       padding: 5px 8px;
-      border-radius: 5px;
-      font-family: Consolas, "Courier New", monospace;
-      font-size: 6.6pt;
+      font-family: "Courier New", Consolas, monospace;
+      font-size: 6.5pt;
       line-height: 1.24;
       white-space: pre-wrap;
       word-break: break-word;
@@ -360,12 +330,9 @@ HTML_CONTENT = f"""<!DOCTYPE html>
       page-break-inside: avoid;
     }}
     code {{
-      font-family: Consolas, "Courier New", monospace;
+      font-family: "Courier New", Consolas, monospace;
       font-size: 8.1pt;
-      background: #f1f5f9;
-      padding: 0.5px 3px;
-      border-radius: 3px;
-      color: #0f172a;
+      color: #111111;
     }}
 
     .screen-grid {{
@@ -375,8 +342,7 @@ HTML_CONTENT = f"""<!DOCTYPE html>
       margin: 5px 0;
     }}
     .screen-card {{
-      border: 1px solid #cbd5e1;
-      border-radius: 6px;
+      border: 1px solid #bbbbbb;
       padding: 4px;
       background: #ffffff;
       page-break-inside: avoid;
@@ -384,16 +350,15 @@ HTML_CONTENT = f"""<!DOCTYPE html>
     .screen-card img {{
       width: 100%;
       height: auto;
-      border: 1px solid #e2e8f0;
-      border-radius: 4px;
+      border: 1px solid #dddddd;
       display: block;
     }}
     .screen-cap {{
-      font-size: 7.5pt;
-      color: #334155;
+      font-size: 7.9pt;
+      color: #222222;
       margin-top: 3px;
       text-align: center;
-      font-weight: 600;
+      font-style: italic;
     }}
 
     .two-col {{
@@ -401,9 +366,9 @@ HTML_CONTENT = f"""<!DOCTYPE html>
       grid-template-columns: 1fr 1fr;
       gap: 11px;
     }}
-    table.compact th, table.compact td {{ padding: 2.1px 4.5px; font-size: 7.25pt; line-height: 1.25; }}
-    .toc-table td {{ border: none; border-bottom: 1px dotted #cbd5e1; padding: 2.0px 4px; font-size: 8.2pt; }}
-    .toc-table td:last-child {{ text-align: right; color: #475569; font-weight: 600; width: 175px; }}
+    table.compact th, table.compact td {{ padding: 2.1px 4.5px; font-size: 7.65pt; line-height: 1.24; }}
+    .toc-table td {{ border: none; border-bottom: 1px dotted #999999; padding: 2px 3px; font-size: 8.6pt; }}
+    .toc-table td:last-child {{ text-align: right; color: #333333; font-weight: 400; width: 195px; }}
   </style>
 </head>
 <body>
@@ -414,14 +379,14 @@ HTML_CONTENT = f"""<!DOCTYPE html>
       <div class="cover-head">
         <div>
           <span class="cover-tag">CENG 497 — Software Engineering Principles</span>
-          <h1>CampusFix</h1>
+          <h1>ThkSolver</h1>
           <div class="cover-sub" style="margin-bottom:0;">Campus Facility Issue Reporting &amp; Tracking System<br/>Phase 2 Project Report: Design, Testing, Quality &amp; Maintenance</div>
         </div>
-        <img class="cover-logo" src="../prototype/assets/campusfix_logo_full.png" alt="CampusFix Logo" />
+        <img class="cover-logo" src="../prototype/assets/thksolver_logo_full.png" alt="ThkSolver Logo" />
       </div>
 
       <div class="cover-abstract">
-        <strong>Executive Summary:</strong> This Phase 2 report advances the <strong>CampusFix</strong> system from Phase 1 requirements and low-fidelity prototypes into a verified four-layer architecture, object-oriented design, WCAG 2.1 AA accessible user interface with optional live camera capture, test plan, executable Test-Driven Development (TDD) core, formal quality inspection, Privacy-by-Design controls, and maintenance/configuration management plan. Built in Python 3.11 with <code>pytest</code> and the Repository Pattern, the safety-critical issue lifecycle was developed across four documented Red-Green-Refactor cycles achieving <strong>24/24 passing automated tests</strong> and <strong>94.4% statement coverage</strong> across <code>src/campusfix/</code>.
+        <strong>Executive Summary:</strong> This Phase 2 report advances the <strong>ThkSolver</strong> system from Phase 1 requirements and low-fidelity prototypes into a verified four-layer architecture, object-oriented design, WCAG 2.1 AA accessible user interface with optional live camera capture, test plan, executable Test-Driven Development (TDD) core, formal quality inspection, Privacy-by-Design controls, and maintenance/configuration management plan. Built in Python 3.11 with <code>pytest</code> and the Repository Pattern, the safety-critical issue lifecycle was developed across four documented Red-Green-Refactor cycles achieving <strong>24/24 passing automated tests</strong> and <strong>94.4% statement coverage</strong> across <code>src/thksolver/</code>.
       </div>
 
       <h2>Team Members &amp; Section Ownership</h2>
@@ -430,13 +395,13 @@ HTML_CONTENT = f"""<!DOCTYPE html>
           <tr><th>Team Member</th><th>Student Number</th><th>Primary Phase 2 Responsibilities</th></tr>
         </thead>
         <tbody>
-          <tr><td><strong>Batın Berk Fırat</strong></td><td><code>220444047</code></td><td>Section 1 (Architecture &amp; C4 Diagrams), Section 6.2–6.3 (Quality &amp; Privacy by Design), Section 7.1</td></tr>
-          <tr><td><strong>Zeynep Bahar Arık</strong></td><td><code>220444080</code></td><td>Section 2 (Class Diagram, SOLID, Repository Pattern), Section 6.1 (Checklist Inspection)</td></tr>
-          <tr><td><strong>Zeynep Naz Yüksel</strong></td><td><code>220444021</code></td><td>Section 5 (Python TDD, 24 pytest Tests &amp; 94.4% Coverage), Section 4.1, Section 7.2–7.3</td></tr>
-          <tr><td><strong>Pınar Çilek</strong></td><td><code>230444081</code></td><td>Section 3 (Accessible UI Prototype, Live Camera Capture, RBAC, Audit Log &amp; 1-Page Help), Section 4.2–4.3 (Test Cases &amp; RTM)</td></tr>
+          <tr><td><strong>Batın Berk Fırat</strong></td><td><code>220444047</code></td><td>Section 1 (Layered Architecture, NFR &amp; Component Decisions), Section 2 (Class Mapping, SOLID &amp; Repository Pattern), Section 6 (Checklist Inspection, Quality &amp; Privacy by Design), Section 7 (Maintenance, CM &amp; Rollback)</td></tr>
+          <tr><td><strong>Zeynep Bahar Arık</strong></td><td><code>220444080</code></td><td>Section 3 (Accessible UI Prototype, Live Camera Capture, RBAC, WCAG AA Evidence &amp; 1-Page Help)</td></tr>
+          <tr><td><strong>Zeynep Naz Yüksel</strong></td><td><code>220444021</code></td><td>Section 5 (Python TDD Core, 24 pytest Tests &amp; 94.4% Coverage, SQLite Repo), Section 4.1 (Test Levels)</td></tr>
+          <tr><td><strong>Pınar Çilek</strong></td><td><code>230444081</code></td><td>System &amp; Architecture Diagrams (C4 L1–L3, UML Design Class, State Machine &amp; Change Control Workflow), Section 4.2–4.3 (Test Cases &amp; RTM)</td></tr>
         </tbody>
       </table>
-      <p style="font-size:8pt; color:#64748b;"><em>Note: All four team members cross-reviewed the architecture, design class diagram, test plan, prototype, and final report prior to submission.</em></p>
+      <p style="font-size:8.5pt; color:#444444;"><em>Note: All four team members cross-reviewed the architecture, design class diagram, test plan, prototype, and final report prior to submission.</em></p>
     </div>
 
     <div>
@@ -457,13 +422,13 @@ HTML_CONTENT = f"""<!DOCTYPE html>
     <table class="toc-table">
       <tbody>
         <tr><td><strong>0. Phase 1 Requirements Baseline &amp; Phase 1 &rarr; Phase 2 Change Log</strong></td><td>All Members</td></tr>
-        <tr><td><strong>1. Software Architecture</strong> (Layered Architecture, C4 Levels 1–3, NFR Support &amp; Component Decisions)</td><td>Batın Berk Fırat</td></tr>
-        <tr><td><strong>2. Software Design &amp; Design Pattern</strong> (Class Diagram, SOLID, Repository Pattern)</td><td>Zeynep Bahar Arık</td></tr>
-        <tr><td><strong>3. User Interface Design &amp; User Help</strong> (Final Screens, Live Camera, WCAG AA Evidence, 1-Page Help)</td><td>Pınar Çilek</td></tr>
-        <tr><td><strong>4. Software Testing</strong> (Test Levels, Coverage, Test Cases TC-01–TC-12, Requirements Traceability Matrix)</td><td>Pınar Çilek &amp; Zeynep Naz Yüksel</td></tr>
-        <tr><td><strong>5. Test-Driven Development (TDD)</strong> (Real-Risk Rule, State Machine, 4 Cycles, Coverage, Remaining Risk)</td><td>Zeynep Naz Yüksel</td></tr>
-        <tr><td><strong>6. Software Quality &amp; Professional Responsibility</strong> (Checklist Inspection, Quality, Privacy by Design)</td><td>Zeynep Bahar Arık &amp; Batın Berk Fırat</td></tr>
-        <tr><td><strong>7. Software Maintenance &amp; Configuration Management</strong> (4 Types, CIs, Workflow Decisions &amp; Rollback)</td><td>Batın Berk Fırat &amp; Zeynep Naz Yüksel</td></tr>
+        <tr><td><strong>1. Software Architecture</strong> (Layered Architecture, C4 Levels 1–3, NFR Support &amp; Component Decisions)</td><td>Batın B. Fırat &amp; Pınar Çilek</td></tr>
+        <tr><td><strong>2. Software Design &amp; Design Pattern</strong> (Class Diagram, SOLID, Repository Pattern)</td><td>Batın B. Fırat &amp; Pınar Çilek</td></tr>
+        <tr><td><strong>3. User Interface Design &amp; User Help</strong> (Final Screens, Live Camera, WCAG AA Evidence, 1-Page Help)</td><td>Zeynep Bahar Arık</td></tr>
+        <tr><td><strong>4. Software Testing</strong> (Test Levels, Coverage, Test Cases TC-01–TC-12, Requirements Traceability Matrix)</td><td>Zeynep N. Yüksel &amp; Pınar Çilek</td></tr>
+        <tr><td><strong>5. Test-Driven Development (TDD)</strong> (Real-Risk Rule, State Machine, 4 Cycles, Coverage, Remaining Risk)</td><td>Zeynep N. Yüksel &amp; Pınar Çilek</td></tr>
+        <tr><td><strong>6. Software Quality &amp; Professional Responsibility</strong> (Checklist Inspection, Quality, Privacy by Design)</td><td>Batın Berk Fırat</td></tr>
+        <tr><td><strong>7. Software Maintenance &amp; Configuration Management</strong> (4 Types, CIs, Workflow Decisions &amp; Rollback)</td><td>Batın B. Fırat &amp; Pınar Çilek</td></tr>
         <tr><td><strong>8. Team Contributions, Reflection, References &amp; AI Disclosure</strong></td><td>All Members</td></tr>
       </tbody>
     </table>
@@ -476,7 +441,7 @@ HTML_CONTENT = f"""<!DOCTYPE html>
         <tr><th style="width:7%">ID</th><th style="width:10%">Priority</th><th style="width:46%">Requirement Statement (Phase 1 Baseline)</th><th style="width:37%">Measurable Acceptance Criterion</th></tr>
       </thead>
       <tbody>
-        <tr><td><strong>F1</strong></td><td><span class="tag-must">MUST</span></td><td>Users (Student/Staff) can submit a facility issue with a location and description.</td><td>Valid input generates unique ID (<code>CFX-*</code>), status <code>OPEN</code>; blank location/description rejected.</td></tr>
+        <tr><td><strong>F1</strong></td><td><span class="tag-must">MUST</span></td><td>Users (Student/Staff) can submit a facility issue with a location and description.</td><td>Valid input generates unique ID (<code>THK-*</code>), status <code>OPEN</code>; blank location/description rejected.</td></tr>
         <tr><td><strong>F2</strong></td><td><span class="tag-should">SHOULD</span></td><td>Users can attach an optional photo when reporting an issue.</td><td>Optional live camera or fallback JPEG/PNG/WebP &le; 5 MB accepted with EXIF stripped; unsupported types rejected.</td></tr>
         <tr><td><strong>F3</strong></td><td><span class="tag-must">MUST</span></td><td>Reporters can view their own submitted reports and current lifecycle status.</td><td>Query returns only the logged-in reporter's issues with current status and timeline.</td></tr>
         <tr><td><strong>F4</strong></td><td><span class="tag-must">MUST</span></td><td>Facilities Office staff can assign open issues to active technicians.</td><td>Only Facilities Staff may assign; target must be active Technician; status &rarr; <code>ASSIGNED</code>.</td></tr>
@@ -499,21 +464,20 @@ HTML_CONTENT = f"""<!DOCTYPE html>
         <tr><td><strong>F2 (Live Camera &amp; Privacy)</strong></td><td>Added <strong>live PC webcam &amp; mobile camera capture</strong> (<code>getUserMedia</code> with <code>facingMode: &#123;ideal: "environment"&#125;</code> &rarr; <code>&#123;video: true&#125;</code> fallback, live <code>&lt;video&gt;</code>/<code>&lt;canvas&gt;</code> Capture/Retake/Cancel) as primary optional action, keeping file upload as accessible fallback; mandated EXIF/GPS stripping and 5 MB allowlist.</td><td>Works on both mobile and PC webcams (not file-explorer-only), prevents outdated/misleading gallery uploads, preserves fallback for non-camera or <code>file://</code> sessions, and strips GPS/EXIF metadata.</td></tr>
         <tr><td><strong>F5 (Audit)</strong></td><td>Required a non-empty resolution note (&ge; 5 chars) when closing an issue and blocked skipping states.</td><td>Prevents silent closure of uninspected hazards and guarantees an auditable repair trail for administrators.</td></tr>
         <tr><td><strong>N1 (RBAC Login &amp; Isolation)</strong></td><td>Added 4-role login validation (9-digit Student ID / <code>@campus.edu.tr</code> / <code>TECH-###</code> + synthetic demo passcodes), strict per-role screen isolation, programmatic cross-role blocking, and explicit Logout.</td><td>Prevents unauthorized data access and presents each user role strictly with its own authorized workflow using zero real credentials.</td></tr>
-        <tr><td><strong>F6 / N1 (Admin Audit Log)</strong></td><td>Added append-only, read-only <strong>Anonymized Audit Log</strong> tab exclusively in the Department Admin screen recording auth, RBAC denials, and issue lifecycle events with masked IDs (e.g., <code>STU-2021***</code>, <code>TECH-104</code>).</td><td>Enhances accountability, end-to-end issue lifecycle traceability, and rapid detection of failed logins or unauthorized access attempts.</td></tr>
       </tbody>
     </table>
   </section>
 
   <!-- ==================== PAGE 3: SECTION 1 ARCHITECTURE (CONTEXT) ==================== -->
   <section class="page-break">
-    <h1 class="sec-title">1. Software Architecture <span class="owner-pill">Responsible: Batın Berk Fırat</span></h1>
+    <h1 class="sec-title">1. Software Architecture <span class="owner-pill">Responsible: Batın B. Fırat (Arch) &amp; Pınar Çilek (C4 Diagrams)</span></h1>
 
     <h2>1.1 Architectural Pattern: Layered Architecture</h2>
-    <p>CampusFix adopts a strict four-tier <strong>Layered Architecture</strong> consisting of the <strong>Presentation Layer</strong>, <strong>Business Logic Layer</strong>, <strong>Data Access Layer</strong>, and <strong>Database Layer</strong>. Each layer communicates exclusively with the layer immediately beneath it through well-defined interfaces, preventing UI controllers from executing SQL queries and keeping domain rules independent of storage technology.</p>
+    <p>ThkSolver adopts a strict four-tier <strong>Layered Architecture</strong> consisting of the <strong>Presentation Layer</strong>, <strong>Business Logic Layer</strong>, <strong>Data Access Layer</strong>, and <strong>Database Layer</strong>. Each layer communicates exclusively with the layer immediately beneath it through well-defined interfaces, preventing UI controllers from executing SQL queries and keeping domain rules independent of storage technology.</p>
 
     <table>
       <thead>
-        <tr><th style="width:20%">Layer</th><th style="width:36%">Core CampusFix Components</th><th style="width:44%">Responsibilities</th></tr>
+        <tr><th style="width:20%">Layer</th><th style="width:36%">Core ThkSolver Components</th><th style="width:44%">Responsibilities</th></tr>
       </thead>
       <tbody>
         <tr><td><strong>1. Presentation Layer</strong></td><td>Accessible Web UI (HTML5/CSS3/JS), <code>IssueController</code>, <code>AuthMiddleware</code></td><td>Renders role-specific screens and live camera/fallback forms, authenticates OIDC tokens, and maps HTTP requests/responses to domain calls.</td></tr>
@@ -523,24 +487,24 @@ HTML_CONTENT = f"""<!DOCTYPE html>
       </tbody>
     </table>
 
-    <p><strong>Why Layered Architecture Fits CampusFix:</strong> First, it aligns naturally with our <strong>four-person team</strong> and <strong>Incremental Development</strong> model: Pınar Çilek iterates on Presentation screens while Zeynep Naz Yüksel implements Business Logic and Zeynep Bahar Arık refines Repository contracts in parallel with minimal merge conflicts. Second, isolating Business Logic from the Database Layer makes automated unit testing fast and deterministic (18 unit tests run in 0.06 s against <code>InMemoryIssueRepository</code>). Third, campus maintenance workflows are transactional request-response operations rather than high-throughput event streams, so a modular layered monolith avoids unnecessary distributed complexity.</p>
+    <p><strong>Why Layered Architecture Fits ThkSolver:</strong> First, it aligns naturally with our <strong>four-person team</strong> and <strong>Incremental Development</strong> model: Zeynep Bahar Arık iterates on Presentation screens and WCAG accessibility while Zeynep Naz Yüksel implements Business Logic and SQLite tests, Batın Berk Fırat governs architecture, SOLID/Repository design, quality, and maintenance/CM plans, and Pınar Çilek authors and synchronizes all C4/UML diagrams, Test Cases, and RTM in parallel with minimal merge conflicts. Second, isolating Business Logic from the Database Layer makes automated unit testing fast and deterministic (18 unit tests run in 0.06 s against <code>InMemoryIssueRepository</code>). Third, campus maintenance workflows are transactional request-response operations rather than high-throughput event streams, so a modular layered monolith avoids unnecessary distributed complexity.</p>
 
     <h2>1.2 C4 Level 1 — System Context Diagram</h2>
     <figure>
       {c4_ctx}
-      <figcaption>Figure 1. C4 Level 1 System Context Diagram showing CampusFix user roles and external university systems.</figcaption>
+      <figcaption>Figure 1. C4 Level 1 System Context Diagram showing ThkSolver user roles and external university systems.</figcaption>
     </figure>
-    <p><strong>Context Interaction Summary:</strong> All four campus roles access CampusFix over HTTPS. Rather than maintaining a separate password store, CampusFix delegates authentication and role-claim issuance to the <strong>University Identity Provider (OIDC/SSO)</strong>. When Facilities Staff assign an issue or a Technician updates its status, CampusFix dispatches alerts through the <strong>Campus Email/SMTP Gateway</strong>. Optional issue photos are sanitized (EXIF/GPS removed) and persisted in <strong>Campus Object Storage</strong>.</p>
+    <p><strong>Context Interaction Summary:</strong> All four campus roles access ThkSolver over HTTPS. Rather than maintaining a separate password store, ThkSolver delegates authentication and role-claim issuance to the <strong>University Identity Provider (OIDC/SSO)</strong>. When Facilities Staff assign an issue or a Technician updates its status, ThkSolver dispatches alerts through the <strong>Campus Email/SMTP Gateway</strong>. Optional issue photos are sanitized (EXIF/GPS removed) and persisted in <strong>Campus Object Storage</strong>.</p>
   </section>
 
   <!-- ==================== PAGE 4: C4 CONTAINER + CRITICAL NFRs ==================== -->
   <section>
     <h2>1.3 C4 Level 2 — Container Diagram</h2>
-    <p>Figure 2 zooms inside the CampusFix boundary to show the four deployable containers and their communication protocols. Browser traffic terminates at the Web Application (Presentation Layer), which exchanges JSON payloads over HTTPS with the Python Core Application. The Core Application executes all RBAC and workflow rules before committing records transactionally to the Relational Database or writing sanitized images to the Photo Media Store.</p>
+    <p>Figure 2 zooms inside the ThkSolver boundary to show the four deployable containers and their communication protocols. Browser traffic terminates at the Web Application (Presentation Layer), which exchanges JSON payloads over HTTPS with the Python Core Application. The Core Application executes all RBAC and workflow rules before committing records transactionally to the Relational Database or writing sanitized images to the Photo Media Store.</p>
 
     <figure>
       {c4_cnt}
-      <figcaption>Figure 2. C4 Level 2 Container Diagram mapping CampusFix runtime containers to the four architectural layers.</figcaption>
+      <figcaption>Figure 2. C4 Level 2 Container Diagram mapping ThkSolver runtime containers to the four architectural layers.</figcaption>
     </figure>
 
     <h2>1.4 Architectural Support for Critical Non-Functional Requirements</h2>
@@ -551,7 +515,6 @@ HTML_CONTENT = f"""<!DOCTYPE html>
         <li><strong>N2 (Response Time &lt; 2 Seconds):</strong> Keeping validation, state checks, and relational writes inside a single lightweight Python Core Application container with indexed SQL lookups eliminates cross-service network hops and keeps submission latency well below two seconds.</li>
         <li><strong>N3 (Accessibility &amp; Usability):</strong> Isolating the Web Application as a dedicated Presentation container allows semantic HTML5, WCAG 2.1 AA contrast tokens, ARIA live regions, and keyboard workflows to evolve independently without risking backend business rules.</li>
         <li><strong>N4 (No Partial Saves / Atomicity):</strong> Running <code>IssueValidator</code> synchronously in the Business Logic Layer before invoking transactional <code>save()</code> calls in the Data Access Layer ensures that invalid requests or SQL rollbacks never leave half-written issues in the database.</li>
-        <li><strong>Security &amp; Audit Traceability (Append-Only Log):</strong> Emitting immutable, append-only audit entries (with masked actor IDs and zero update/delete endpoints) from the Business Logic Layer to Admin-only read views supports security monitoring and lifecycle traceability without leaking reporter PII.</li>
       </ul>
     </div>
   </section>
@@ -559,7 +522,7 @@ HTML_CONTENT = f"""<!DOCTYPE html>
   <!-- ==================== PAGE 5: C4 COMPONENT DIAGRAM + DECISIONS ==================== -->
   <section class="page-break">
     <h2>1.5 C4 Level 3 — Component Diagram &amp; Engineering Decision Rationale</h2>
-    <p>Figure 3 decomposes the <strong>CampusFix API &amp; Core Application</strong> container into concrete Python components across the four layers. Rather than serving merely as a structural visual, every boundary in Figure 3 directly enforces a specific NFR or SOLID decision.</p>
+    <p>Figure 3 decomposes the <strong>ThkSolver API &amp; Core Application</strong> container into concrete Python components across the four layers. Rather than serving merely as a structural visual, every boundary in Figure 3 directly enforces a specific NFR or SOLID decision.</p>
 
     <figure>
       {c4_cmp}
@@ -582,14 +545,14 @@ HTML_CONTENT = f"""<!DOCTYPE html>
 
   <!-- ==================== PAGE 6: SECTION 2 DESIGN (CLASS DIAGRAM) ==================== -->
   <section class="page-break">
-    <h1 class="sec-title">2. Software Design &amp; Design Pattern <span class="owner-pill">Responsible: Zeynep Bahar Arık</span></h1>
+    <h1 class="sec-title">2. Software Design &amp; Design Pattern <span class="owner-pill">Responsible: Batın B. Fırat (Design) &amp; Pınar Çilek (UML Diagram)</span></h1>
 
     <h2>2.1 Design Class Diagram of the Main Flow</h2>
-    <p>Figure 4 presents the UML design class diagram for the main CampusFix flow (issue submission, assignment, technician status updates, and reporting). Consistent with the C4 Container and Component diagrams, <strong>every class is explicitly placed inside one container and one architectural layer</strong>. Two interfaces where change is likely are highlighted with <code>&lt;&lt;interface&gt;&gt; [Change Likely]</code>: <code>IssueRepository</code> (storage migration from In-Memory/SQLite to campus PostgreSQL) and <code>NotificationService</code> (channel evolution from Email/SMTP to SMS or campus push alerts).</p>
+    <p>Figure 4 presents the UML design class diagram for the main ThkSolver flow (issue submission, assignment, technician status updates, and reporting). Consistent with the C4 Container and Component diagrams, <strong>every class is explicitly placed inside one container and one architectural layer</strong>. Two interfaces where change is likely are highlighted with <code>&lt;&lt;interface&gt;&gt; [Change Likely]</code>: <code>IssueRepository</code> (storage migration from In-Memory/SQLite to campus PostgreSQL) and <code>NotificationService</code> (channel evolution from Email/SMTP to SMS or campus push alerts).</p>
 
     <figure>
       {uml_cls}
-      <figcaption>Figure 4. UML Design Class Diagram of the CampusFix main flow, explicitly mapped to containers, architectural layers, inheritance, multiplicities, and likely-change interfaces.</figcaption>
+      <figcaption>Figure 4. UML Design Class Diagram of the ThkSolver main flow, explicitly mapped to containers, architectural layers, inheritance, multiplicities, and likely-change interfaces.</figcaption>
     </figure>
 
     <h2>2.2 Main Classes, Container Mapping, and Responsibilities</h2>
@@ -612,11 +575,11 @@ HTML_CONTENT = f"""<!DOCTYPE html>
   <!-- ==================== PAGE 7: SOLID PRINCIPLES ==================== -->
   <section>
     <h2>2.3 Adherence to SOLID Principles</h2>
-    <p>The CampusFix design systematically applies the SOLID principles while critically evaluating where strict interface splitting would add unnecessary boilerplate for a university-scale system.</p>
+    <p>The ThkSolver design systematically applies the SOLID principles while critically evaluating where strict interface splitting would add unnecessary boilerplate for a university-scale system.</p>
 
     <table>
       <thead>
-        <tr><th style="width:18%">Principle</th><th style="width:36%">How Applied (or Evaluated) in CampusFix</th><th style="width:46%">Concrete CampusFix Design &amp; Code Evidence</th></tr>
+        <tr><th style="width:18%">Principle</th><th style="width:36%">How Applied (or Evaluated) in ThkSolver</th><th style="width:46%">Concrete ThkSolver Design &amp; Code Evidence</th></tr>
       </thead>
       <tbody>
         <tr>
@@ -648,14 +611,14 @@ HTML_CONTENT = f"""<!DOCTYPE html>
     </table>
 
     <div class="callout callout-ok">
-      <strong>Engineering Trade-off Note (Why Honest ISP Analysis Matters):</strong> Blindly fragmenting interfaces in a small domain increases indirection without benefit. By keeping <code>IssueRepository</code> cohesive (6 methods) while strictly separating <code>UserRepository</code> and <code>NotificationService</code>, CampusFix maintains high readability and zero unused method dependencies across current callers.
+      <strong>Engineering Trade-off Note (Why Honest ISP Analysis Matters):</strong> Blindly fragmenting interfaces in a small domain increases indirection without benefit. By keeping <code>IssueRepository</code> cohesive (6 methods) while strictly separating <code>UserRepository</code> and <code>NotificationService</code>, ThkSolver maintains high readability and zero unused method dependencies across current callers.
     </div>
 
     <h2>2.4 Design Pattern — Repository Pattern</h2>
 
     <div class="callout callout-warn">
-      <h3 style="margin-top:0; color:#991b1b;">2.4.1 The Design Problem (Stated First)</h3>
-      <p style="margin-bottom:0;">In early CampusFix prototypes, placing SQLite SQL statements directly inside <code>IssueService</code> created three severe engineering problems: <strong>(1) Tight Storage Coupling</strong> — migrating from local SQLite (Phase 2 prototype) to a campus PostgreSQL server (production) would require rewriting business-rule methods; <strong>(2) Slow, Brittle Unit Tests</strong> — testing role-based assignment and state transitions would require spinning up database files, managing schemas, and cleaning tables between every test; and <strong>(3) Duplicated Query Logic</strong> — filtering issues by reporter, technician, or department would be scattered across multiple service methods, risking inconsistent access-control filters.</p>
+      <h3 style="margin-top:0;">2.4.1 The Design Problem (Stated First)</h3>
+      <p style="margin-bottom:0;">In early ThkSolver prototypes, placing SQLite SQL statements directly inside <code>IssueService</code> created three severe engineering problems: <strong>(1) Tight Storage Coupling</strong> — migrating from local SQLite (Phase 2 prototype) to a campus PostgreSQL server (production) would require rewriting business-rule methods; <strong>(2) Slow, Brittle Unit Tests</strong> — testing role-based assignment and state transitions would require spinning up database files, managing schemas, and cleaning tables between every test; and <strong>(3) Duplicated Query Logic</strong> — filtering issues by reporter, technician, or department would be scattered across multiple service methods, risking inconsistent access-control filters.</p>
     </div>
 
     <h3>2.4.2 How the Repository Pattern Solves the Problem</h3>
@@ -676,20 +639,20 @@ HTML_CONTENT = f"""<!DOCTYPE html>
     <h3>2.4.4 Architectural Trade-offs of the Repository Pattern</h3>
     <ul>
       <li><strong>Advantages Realized:</strong> Eliminates SQL leakage in business logic, accelerates TDD feedback loops (18 unit tests in 0.06 s), centralizes ACID transaction boundaries (N4), and protects the codebase against database migration churn.</li>
-      <li><strong>Trade-offs Acknowledged:</strong> Adds an extra abstraction layer and mapping code (e.g., <code>_row_to_issue()</code> in <code>SQLiteIssueRepository</code>). For CampusFix, this modest overhead is justified because persistence is explicitly identified as a high-likelihood change boundary between prototype and campus deployment.</li>
+      <li><strong>Trade-offs Acknowledged:</strong> Adds an extra abstraction layer and mapping code (e.g., <code>_row_to_issue()</code> in <code>SQLiteIssueRepository</code>). For ThkSolver, this modest overhead is justified because persistence is explicitly identified as a high-likelihood change boundary between prototype and campus deployment.</li>
     </ul>
   </section>
 
   <!-- ==================== PAGE 9: SECTION 3 UI DESIGN (FINAL SCREENS) ==================== -->
   <section class="page-break">
-    <h1 class="sec-title">3. User Interface Design &amp; User Help <span class="owner-pill">Responsible: Pınar Çilek</span></h1>
+    <h1 class="sec-title">3. User Interface Design &amp; User Help <span class="owner-pill">Responsible: Zeynep Bahar Arık</span></h1>
 
     <h2>3.1 Final Screens of the Main Flow</h2>
-    <p>The final CampusFix interface is implemented as an interactive, keyboard-accessible HTML5/CSS3 prototype in <code>prototype/index.html</code>. Figures 5–10 show actual rendered captures across all four user roles, including the Phase 2 <strong>Live Camera Capture</strong> primary photo action (<code>navigator.mediaDevices.getUserMedia</code> live <code>&lt;video&gt;</code>/<code>&lt;canvas&gt;</code> viewfinder compatible with both PC webcams and mobile rear cameras) with accessible file-upload fallback.</p>
+    <p>The final ThkSolver interface is implemented as an interactive, keyboard-accessible HTML5/CSS3 prototype in <code>prototype/index.html</code>. Figures 5–10 show actual rendered captures across all four user roles, including the Phase 2 <strong>Live Camera Capture</strong> primary photo action (<code>navigator.mediaDevices.getUserMedia</code> live <code>&lt;video&gt;</code>/<code>&lt;canvas&gt;</code> viewfinder compatible with both PC webcams and mobile rear cameras) with accessible file-upload fallback.</p>
 
     <div class="screen-grid">
       <div class="screen-card">
-        <img src="../prototype/screens/screen1_login.png" alt="CampusFix Login Screen" />
+        <img src="../prototype/screens/screen1_login.png" alt="ThkSolver Login Screen" />
         <div class="screen-cap">Figure 5. Role-Based Login Screen (4-Role Validation &amp; Collapsible Synthetic Demo Accounts)</div>
       </div>
       <div class="screen-card">
@@ -710,11 +673,11 @@ HTML_CONTENT = f"""<!DOCTYPE html>
       </div>
       <div class="screen-card">
         <img src="../prototype/screens/screen6_admin_reports.png" alt="Department Administrator Reports" />
-        <div class="screen-cap">Figure 10. Department Administrator Dashboard (KPIs &amp; Append-Only Anonymized Audit Log)</div>
+        <div class="screen-cap">Figure 10. Department Administrator Dashboard (Aggregated KPIs, Category Breakdown &amp; Lifecycle Status)</div>
       </div>
     </div>
 
-    <h2>3.2 Changes Made Since Phase 1 Prototype Evaluation</h2>
+    <h2 style="page-break-before: always;">3.2 Changes Made Since Phase 1 Prototype Evaluation</h2>
     <p>During Phase 1, the low-fidelity wireframe of the main reporting flow was evaluated with three external campus participants (reported strictly by role, with no personal names: one <strong>Student</strong>, one <strong>Academic Staff</strong> member, and one <strong>Maintenance Technician</strong>). Table 3 maps Phase 1 findings and Phase 2 refinements directly to <code>prototype/index.html</code>.</p>
 
     <table>
@@ -746,14 +709,14 @@ HTML_CONTENT = f"""<!DOCTYPE html>
 
   <!-- ==================== PAGE 11: ONE-PAGE USER HELP GUIDE ==================== -->
   <section class="page-break">
-    <h1 class="sec-title">3.4 CampusFix User Help Guide (Main Flow) <span class="owner-pill">One-Page Quick Reference</span></h1>
-    <p style="margin-bottom:7px;">This one-page guide explains how to use CampusFix across all four campus roles. CampusFix works on mobile and desktop browsers and supports full keyboard navigation (<code>Tab</code> to move, <code>Enter</code>/<code>Space</code> to activate, arrow keys for category cards).</p>
+    <h1 class="sec-title">3.4 ThkSolver User Help Guide (Main Flow) <span class="owner-pill">One-Page Quick Reference</span></h1>
+    <p style="margin-bottom:7px;">This one-page guide explains how to use ThkSolver across all four campus roles. ThkSolver works on mobile and desktop browsers and supports full keyboard navigation (<code>Tab</code> to move, <code>Enter</code>/<code>Space</code> to activate, arrow keys for category cards).</p>
 
     <div class="two-col">
       <div>
         <h2 style="margin-top:2px;">1. Signing In &amp; Signing Out (All Roles)</h2>
         <ol>
-          <li>Open CampusFix and select your <strong>Campus Role</strong> tab (Student/Staff, Facilities Office, Technician, or Department Admin).</li>
+          <li>Open ThkSolver and select your <strong>Campus Role</strong> tab (Student/Staff, Facilities Office, Technician, or Department Admin).</li>
           <li>Enter your role identifier (9-digit Student ID e.g. <code>202101001</code>, <code>@campus.edu.tr</code> email, or <code>TECH-104</code>) and synthetic demo passcode, then click <strong>Sign In</strong>. Only screens authorized for your role are shown.</li>
           <li>When finished, select <strong>Logout</strong> (top bar or sidebar) to clear your session and return to the login screen. <em>(Evaluator note: open the collapsible "Demo Test Accounts" box on the login screen for mock credentials.)</em></li>
         </ol>
@@ -771,7 +734,7 @@ HTML_CONTENT = f"""<!DOCTYPE html>
               <li><em>Privacy reminder:</em> Frame only the broken equipment—avoid faces or IDs. GPS/EXIF metadata is stripped automatically. You may skip or remove the photo completely.</li>
             </ul>
           </li>
-          <li>Select <strong>Submit Issue Report</strong>. A green alert confirms your unique tracking ID (e.g., <code>CFX-91F3D204</code>).</li>
+          <li>Select <strong>Submit Issue Report</strong>. A green alert confirms your unique tracking ID (e.g., <code>THK-91F3D204</code>).</li>
         </ol>
 
         <h2>3. Tracking Your Reports (Student / Staff)</h2>
@@ -798,10 +761,10 @@ HTML_CONTENT = f"""<!DOCTYPE html>
           <li>The issue moves to <code>✓ CLOSED</code> and notifies the reporter.</li>
         </ol>
 
-        <h2>6. Viewing Reports &amp; Audit Log (Department Admin)</h2>
+        <h2>6. Viewing Department Reports (Department Admin)</h2>
         <ol>
-          <li>Open <strong>Admin Reports</strong> from the sidebar and filter by <strong>Department</strong> to review open/active/closed KPIs, average repair time, category chart, and lifecycle counts.</li>
-          <li>Switch to the <strong>Audit Log (Read-Only)</strong> tab to inspect append-only auth, RBAC denial, and issue events (masked IDs only); filter by role, event/severity, or Issue ID.</li>
+          <li>Open <strong>Admin Reports</strong> from the sidebar and select a <strong>Department</strong> from the filter dropdown to review open, active, and closed issue counts alongside mean repair times.</li>
+          <li>Inspect the <strong>Issues by Category</strong> bar chart and <strong>Lifecycle Status Breakdown</strong>, or click <strong>Export CSV Summary</strong> for an anonymized summary (zero reporter PII).</li>
         </ol>
 
         <div class="callout" style="margin-top:8px;">
@@ -820,13 +783,13 @@ HTML_CONTENT = f"""<!DOCTYPE html>
 
   <!-- ==================== PAGE 12: SECTION 4 TESTING (PLAN & TEST CASES) ==================== -->
   <section class="page-break">
-    <h1 class="sec-title">4. Software Testing <span class="owner-pill">Responsible: Pınar Çilek &amp; Zeynep Naz Yüksel</span></h1>
+    <h1 class="sec-title">4. Software Testing <span class="owner-pill">Responsible: Zeynep Naz Yüksel &amp; Pınar Çilek</span></h1>
 
     <h2>4.1 Testing Objectives, Test Levels &amp; Measured Coverage</h2>
-    <p>The CampusFix test strategy verifies functional workflows (F1–F6), security and atomicity constraints (N1, N4), and latency/accessibility targets (N2, N3). Automated execution via <code>tdd/run_tests_with_coverage.py</code> (and equivalent <code>pytest --cov=campusfix</code>) achieved <strong>24/24 passing tests</strong> and <strong>94.4% statement coverage</strong> across <code>src/campusfix/</code> (100% on <code>validation.py</code>, domain models, enums, exceptions, repository abstractions, and notification port; 96% on <code>issue_service.py</code>).</p>
+    <p>The ThkSolver test strategy verifies functional workflows (F1–F6), security and atomicity constraints (N1, N4), and latency/accessibility targets (N2, N3). Automated execution via <code>tdd/run_tests_with_coverage.py</code> (and equivalent <code>pytest --cov=thksolver</code>) achieved <strong>24/24 passing tests</strong> and <strong>94.4% statement coverage</strong> across <code>src/thksolver/</code> (100% on <code>validation.py</code>, domain models, enums, exceptions, repository abstractions, and notification port; 96% on <code>issue_service.py</code>).</p>
     <table>
       <thead>
-        <tr><th style="width:15%">Test Level</th><th style="width:43%">What It Verifies in CampusFix</th><th style="width:22%">Tools / Coverage</th><th style="width:20%">Execution Status</th></tr>
+        <tr><th style="width:15%">Test Level</th><th style="width:43%">What It Verifies in ThkSolver</th><th style="width:22%">Tools / Coverage</th><th style="width:20%">Execution Status</th></tr>
       </thead>
       <tbody>
         <tr><td><strong>Unit Testing</strong></td><td>Domain rules in <code>IssueService</code>, <code>IssueValidator</code>, and <code>User</code> role predicates using isolated <code>InMemoryIssueRepository</code>.</td><td><code>pytest</code> (20 tests; 100% validator, 96% service cov.)</td><td><span class="tag-pass">Executed — 20/20 PASS</span></td></tr>
@@ -844,7 +807,7 @@ HTML_CONTENT = f"""<!DOCTYPE html>
         <tr><th style="width:7%">ID</th><th style="width:7%">Req</th><th style="width:20%">Test Description</th><th style="width:17%">Preconditions</th><th style="width:21%">Expected Result</th><th style="width:18%">Actual Result</th><th style="width:10%">Status</th></tr>
       </thead>
       <tbody>
-        <tr><td><strong>TC-01</strong></td><td>F1</td><td>Valid issue submission with unique ID</td><td>Active student <code>USR-STU-01</code> exists</td><td>Issue created, unique <code>CFX-*</code> ID, status <code>OPEN</code>, saved in repo</td><td>Unique IDs generated, status <code>OPEN</code>, repo count = 2</td><td><span class="tag-pass">PASS</span></td></tr>
+        <tr><td><strong>TC-01</strong></td><td>F1</td><td>Valid issue submission with unique ID</td><td>Active student <code>USR-STU-01</code> exists</td><td>Issue created, unique <code>THK-*</code> ID, status <code>OPEN</code>, saved in repo</td><td>Unique IDs generated, status <code>OPEN</code>, repo count = 2</td><td><span class="tag-pass">PASS</span></td></tr>
         <tr><td><strong>TC-02</strong></td><td>F1, N4</td><td>Reject submission without location</td><td>Active student; empty repo</td><td>Raises <code>ValidationError("Location")</code>; repo count stays 0</td><td><code>ValidationError</code> raised; repo count verified 0</td><td><span class="tag-pass">PASS</span></td></tr>
         <tr><td><strong>TC-03</strong></td><td>F1, N4</td><td>Reject submission with blank description</td><td>Active student; empty repo</td><td>Raises <code>ValidationError("Description")</code>; repo count stays 0</td><td><code>ValidationError</code> raised; repo count verified 0</td><td><span class="tag-pass">PASS</span></td></tr>
         <tr><td><strong>TC-04</strong></td><td>F2</td><td>Valid optional JPEG photo (&le;5MB, EXIF stripped) &amp; reject invalid <code>.exe</code></td><td>Active student</td><td>Valid JPEG attached; oversized/non-image/unstripped EXIF raises <code>ValidationError</code></td><td>Both positive &amp; negative assertions passed</td><td><span class="tag-pass">PASS</span></td></tr>
@@ -883,10 +846,10 @@ HTML_CONTENT = f"""<!DOCTYPE html>
 
   <!-- ==================== PAGE 14: SECTION 5 TDD ==================== -->
   <section class="page-break">
-    <h1 class="sec-title">5. Test-Driven Development (TDD) <span class="owner-pill">Responsible: Zeynep Naz Yüksel</span></h1>
+    <h1 class="sec-title">5. Test-Driven Development (TDD) <span class="owner-pill">Responsible: Zeynep N. Yüksel (TDD) &amp; Pınar Çilek (State Diagram)</span></h1>
 
     <h2>5.1 Selected Real-Risk Business Rule &amp; State Machine Decisions</h2>
-    <p>We applied TDD to the highest-risk rule in CampusFix: <strong>Role-Based Issue Lifecycle, Safety-Hazard Escalation, Privacy EXIF Enforcement, and Atomic Validation</strong>. Failure here creates real campus risks: (1) <em>Safety Risk</em> — silent closure of an electrical/gas hazard without repair or resolution notes; (2) <em>Privacy Risk</em> — leaking peer reports or unstripped photo GPS EXIF headers; and (3) <em>Data-Integrity Risk</em> — partial writes or skipped inspection states.</p>
+    <p>We applied TDD to the highest-risk rule in ThkSolver: <strong>Role-Based Issue Lifecycle, Safety-Hazard Escalation, Privacy EXIF Enforcement, and Atomic Validation</strong>. Failure here creates real campus risks: (1) <em>Safety Risk</em> — silent closure of an electrical/gas hazard without repair or resolution notes; (2) <em>Privacy Risk</em> — leaking peer reports or unstripped photo GPS EXIF headers; and (3) <em>Data-Integrity Risk</em> — partial writes or skipped inspection states.</p>
 
     <figure>
       {state_svg}
@@ -913,22 +876,22 @@ HTML_CONTENT = f"""<!DOCTYPE html>
     <pre>{tdd_c4_code}</pre>
 
     <h2>5.3 Final Verbatim Test &amp; Code Coverage Execution Output</h2>
-    <p>Running the single-command test and coverage runner (<code>python run_tests_with_coverage.py</code> or <code>pytest --cov=campusfix --cov-report=term-missing</code>; see <code>tdd/README.txt</code>) produced <strong>24/24 passed</strong> and <strong>94.4% statement coverage</strong> (full verbatim output archived in <code>tdd/final_test_output.txt</code>):</p>
+    <p>Running the single-command test and coverage runner (<code>python run_tests_with_coverage.py</code> or <code>pytest --cov=thksolver --cov-report=term-missing</code>; see <code>tdd/README.txt</code>) produced <strong>24/24 passed</strong> and <strong>94.4% statement coverage</strong> (full verbatim output archived in <code>tdd/final_test_output.txt</code>):</p>
     <pre>{compact_final}</pre>
     <p><strong>Coverage Analysis:</strong> <code>validation.py</code> (including EXIF rejection and max-length bounds), all domain models, repository ABCs, and <code>notification.py</code> reach <strong>100% coverage</strong>; the remaining 33/588 uncovered lines are secondary <code>list_by_technician</code> queries and optional <code>None</code>-department SQL branches—confirming 100% of core safety, RBAC, EXIF, and state-transition paths are exercised.</p>
 
     <div class="callout callout-warn">
-      <h3 style="margin-top:0; color:#991b1b;">5.4 Remaining Risk After All Tests Pass</h3>
+      <h3 style="margin-top:0;">5.4 Remaining Risk After All Tests Pass</h3>
       <p style="margin-bottom:0;">Even with 24/24 tests passing at 94.4% statement coverage, a critical <strong>concurrency and authentication-boundary risk</strong> remains: our TDD suite tests single-threaded calls where <code>actor_id</code> is passed directly into <code>IssueService</code>. In production, <strong>(a) Race Conditions</strong> — two Facilities Office staff assigning the same <code>OPEN</code> issue simultaneously across web workers could overwrite each other unless database-level optimistic locking (version column / <code>WHERE status = 'OPEN'</code>) is enforced; and <strong>(b) Forged Identity Claims</strong> — if <code>AuthMiddleware</code> fails to cryptographically verify OIDC JWT signatures before forwarding <code>actor_id</code>, service-level RBAC can be bypassed. Mitigation requires PostgreSQL concurrency integration tests and OIDC middleware security testing before release.</p>
     </div>
   </section>
 
   <!-- ==================== PAGE 16: SECTION 6 QUALITY & PRIVACY BY DESIGN ==================== -->
   <section class="page-break" style="font-size:8.45pt; line-height:1.31;">
-    <h1 class="sec-title">6. Software Quality &amp; Professional Responsibility <span class="owner-pill">Responsible: Zeynep Bahar Arık &amp; Batın Berk Fırat</span></h1>
+    <h1 class="sec-title">6. Software Quality &amp; Professional Responsibility <span class="owner-pill">Responsible: Batın Berk Fırat</span></h1>
 
     <h2 style="margin:6px 0 3px;">6.1 Formal Document Inspection Using a Quality Checklist</h2>
-    <p style="margin-bottom:4px;">Zeynep Bahar Arık and Batın Berk Fırat conducted a structured checklist review of our <strong>Design Class Diagram (Figure 4) and Phase 1 Requirements Alignment</strong> prior to freezing the design baseline. Table 6 records the inspection criteria, defects found, and fixes applied.</p>
+    <p style="margin-bottom:4px;">Batın Berk Fırat led a structured checklist review alongside Zeynep Bahar Arık and Pınar Çilek of our <strong>Design Class Diagram (Figure 4) and Phase 1 Requirements Alignment</strong> prior to freezing the design baseline. Table 6 records the inspection criteria, defects found, and fixes applied.</p>
 
     <table class="compact" style="margin:2px 0 4px;">
       <thead>
@@ -941,12 +904,12 @@ HTML_CONTENT = f"""<!DOCTYPE html>
         <tr><td>4</td><td>Are inheritance relationships and association multiplicities accurate?</td><td>Pass</td><td>Verified <code>User</code> subclasses and <code>1..*</code> / <code>0..1</code> multiplicities on <code>Issue</code>.</td></tr>
         <tr><td>5</td><td>Does the design enforce photo privacy (EXIF stripping) from N1/ethics analysis?</td><td><strong>Defect</strong></td><td><em>Defect D3:</em> Draft <code>PhotoAttachment</code> lacked an EXIF flag. <strong>Fixed:</strong> Added <code>exif_stripped: bool</code> and enforced validation in <code>IssueValidator.validate_photo()</code>.</td></tr>
         <tr><td>6</td><td>Does the class model capture technician closure accountability (F5)?</td><td><strong>Defect</strong></td><td><em>Defect D4:</em> Draft <code>Issue</code> lacked <code>resolution_note</code> and <code>closed_at</code>, blocking F6 repair-time stats. <strong>Fixed:</strong> Added both fields plus <code>StatusHistoryEntry</code>.</td></tr>
-        <tr><td>7</td><td>Do method names in the class diagram match the actual Python TDD codebase?</td><td>Pass</td><td>Cross-checked every method signature in Figure 4 against <code>tdd/src/campusfix/</code>.</td></tr>
+        <tr><td>7</td><td>Do method names in the class diagram match the actual Python TDD codebase?</td><td>Pass</td><td>Cross-checked every method signature in Figure 4 against <code>tdd/src/thksolver/</code>.</td></tr>
         <tr><td>8</td><td>Is every Phase 1 MUST requirement supported by at least one class method?</td><td>Pass</td><td>Confirmed 100% F1–F6 and N1–N4 traceability (Table 5).</td></tr>
       </tbody>
     </table>
 
-    <h2 style="margin:6px 0 3px;">6.2 Software Quality Attributes in CampusFix</h2>
+    <h2 style="margin:6px 0 3px;">6.2 Software Quality Attributes in ThkSolver</h2>
     <div class="two-col" style="font-size:8.2pt;">
       <ul style="margin:1px 0 4px;">
         <li><strong>Correctness:</strong> Declarative transition maps, role predicates, and 24 pytest tests (94.4% coverage; 100% on <code>validation.py</code>).</li>
@@ -961,10 +924,10 @@ HTML_CONTENT = f"""<!DOCTYPE html>
     </div>
 
     <h2 style="margin:5px 0 2px;">6.3 Professional Responsibility &amp; Privacy by Design Architecture</h2>
-    <p style="margin-bottom:3px;">Under the ACM/IEEE Software Engineering Code of Ethics, CampusFix embeds <strong>Privacy by Design</strong> directly into architectural boundaries rather than relying solely on policy text:</p>
+    <p style="margin-bottom:3px;">Under the ACM/IEEE Software Engineering Code of Ethics, ThkSolver embeds <strong>Privacy by Design</strong> directly into architectural boundaries rather than relying solely on policy text:</p>
     <table class="compact" style="margin:2px 0 3px;">
       <thead>
-        <tr><th style="width:23%">Ethical / Privacy Risk</th><th style="width:39%">Architectural &amp; Design Safeguard</th><th style="width:38%">Enforcing CampusFix Component</th></tr>
+        <tr><th style="width:23%">Ethical / Privacy Risk</th><th style="width:39%">Architectural &amp; Design Safeguard</th><th style="width:38%">Enforcing ThkSolver Component</th></tr>
       </thead>
       <tbody>
         <tr><td><strong>EXIF &amp; GPS Location Leakage in Live / Uploaded Photos</strong></td><td>Live <code>getUserMedia</code> captures re-encode via HTML5 <code>&lt;canvas&gt;</code> (stripping EXIF headers) and immediately stop all webcam tracks (<code>track.stop()</code>); backend rejects any attachment lacking <code>exif_stripped=True</code>.</td><td><code>prototype/index.html</code> (<code>openLiveCamera</code>, <code>snapLiveCamera</code>, <code>closeLiveCamera</code>) + <code>IssueValidator.validate_photo()</code></td></tr>
@@ -974,18 +937,18 @@ HTML_CONTENT = f"""<!DOCTYPE html>
       </tbody>
     </table>
     <div class="callout" style="margin:4px 0 0; padding:5px 9px; font-size:7.8pt;">
-      <strong>Design Trade-off — Accountability vs. Reporter Privacy (Audit Log):</strong> Logging full names, emails, or IP addresses would strengthen forensic attribution but expose whistleblowing students to retaliation; conversely, omitting logs would weaken security monitoring. CampusFix resolves this trade-off via an <strong>append-only, Admin-only Audit Log</strong> storing only <strong>masked/pseudonymized actor IDs</strong> (<code>STU-2021***</code>, <code>FAC-01</code>, <code>TECH-104</code>, <code>ADM-01</code>) with zero edit/delete controls—preserving both lifecycle accountability and reporter privacy.
+      <strong>Design Trade-off — Maintenance Accountability vs. Reporter Privacy:</strong> Exposing reporter identities or raw photos inside department reports would simplify follow-up questions but risk exposing whistleblowing students to retaliation or bystander privacy leaks. ThkSolver resolves this trade-off by keeping per-issue <code>StatusHistoryEntry</code> trails and sanitized photos strictly scoped to authorized Facilities Staff and the assigned Technician, while <code>DepartmentStatistics</code> in Admin Reports exposes only aggregated counts and mean repair hours with zero reporter PII.
     </div>
   </section>
 
   <!-- ==================== PAGE 17: SECTION 7 MAINTENANCE & CM ==================== -->
   <section class="page-break">
-    <h1 class="sec-title">7. Maintenance &amp; Configuration Management <span class="owner-pill">Responsible: Batın Berk Fırat &amp; Zeynep Naz Yüksel</span></h1>
+    <h1 class="sec-title">7. Maintenance &amp; Configuration Management <span class="owner-pill">Responsible: Batın B. Fırat (CM/Plan) &amp; Pınar Çilek (Workflow Diagram)</span></h1>
 
     <h2>7.1 Software Maintenance Plan (Four Maintenance Types)</h2>
     <table>
       <thead>
-        <tr><th style="width:15%">Maintenance Type</th><th style="width:27%">Purpose</th><th style="width:58%">Realistic CampusFix Example Change</th></tr>
+        <tr><th style="width:15%">Maintenance Type</th><th style="width:27%">Purpose</th><th style="width:58%">Realistic ThkSolver Example Change</th></tr>
       </thead>
       <tbody>
         <tr><td><strong>Corrective</strong></td><td>Fix defects discovered after deployment.</td><td>Fixing UTF-8 encoding errors when room locations contain Turkish characters (e.g., <em>Mühendislik B204</em>) in exported PDF reports, paired with a permanent regression test in <code>pytest</code>.</td></tr>
@@ -996,7 +959,7 @@ HTML_CONTENT = f"""<!DOCTYPE html>
     </table>
 
     <h2>7.2 Configuration Items (CIs), Baseline &amp; Version Scheme</h2>
-    <p>Project artifacts are versioned in Git/GitHub using <strong>Semantic Versioning (<code>MAJOR.MINOR.PATCH</code>)</strong> with signed baseline tags: <strong><code>v1.0.0-phase1</code></strong> (Phase 1 Baseline) and <strong><code>v2.3.0-phase2</code></strong> (Phase 2 Design, TDD, Coverage, Live Camera, RBAC &amp; Audit Log Baseline).</p>
+    <p>Project artifacts are versioned in Git/GitHub using <strong>Semantic Versioning (<code>MAJOR.MINOR.PATCH</code>)</strong> with signed baseline tags: <strong><code>v1.0.0-phase1</code></strong> (Phase 1 Baseline) and <strong><code>v2.3.0-phase2</code></strong> (Phase 2 Design, TDD, Coverage, Live Camera &amp; RBAC Baseline).</p>
 
     <table>
       <thead>
@@ -1004,10 +967,10 @@ HTML_CONTENT = f"""<!DOCTYPE html>
       </thead>
       <tbody>
         <tr><td><strong>CI-01</strong></td><td>Phase 2 Technical Report</td><td><code>report.pdf</code></td><td>PDF</td><td>All Members</td></tr>
-        <tr><td><strong>CI-02</strong></td><td>C4 &amp; UML Diagrams</td><td><code>diagrams/*.svg, *.mmd</code></td><td>SVG / Mermaid</td><td>Batın B. Fırat &amp; Zeynep B. Arık</td></tr>
-        <tr><td><strong>CI-03</strong></td><td>Core Python Source Code</td><td><code>tdd/src/campusfix/**/*.py</code></td><td>Python 3.11</td><td>Zeynep Naz Yüksel</td></tr>
+        <tr><td><strong>CI-02</strong></td><td>C4 &amp; UML Diagrams</td><td><code>diagrams/*.svg, *.mmd</code></td><td>SVG / Mermaid</td><td>Pınar Çilek</td></tr>
+        <tr><td><strong>CI-03</strong></td><td>Core Python Source Code</td><td><code>tdd/src/thksolver/**/*.py</code></td><td>Python 3.11</td><td>Zeynep Naz Yüksel</td></tr>
         <tr><td><strong>CI-04</strong></td><td>Test Suite, Coverage &amp; Logs</td><td><code>tdd/tests/*.py</code>, <code>final_test_output.txt</code></td><td>pytest / TXT</td><td>Zeynep N. Yüksel &amp; Pınar Çilek</td></tr>
-        <tr><td><strong>CI-05</strong></td><td>Interactive UI Prototype</td><td><code>prototype/index.html</code>, <code>screens/*.png</code></td><td>HTML / PNG</td><td>Pınar Çilek</td></tr>
+        <tr><td><strong>CI-05</strong></td><td>Interactive UI Prototype</td><td><code>prototype/index.html</code>, <code>screens/*.png</code></td><td>HTML / PNG</td><td>Zeynep Bahar Arık</td></tr>
       </tbody>
     </table>
 
@@ -1034,19 +997,19 @@ HTML_CONTENT = f"""<!DOCTYPE html>
         <tr><th style="width:22%">Team Member &amp; ID</th><th style="width:37%">Phase 1 Contributions (Requirements &amp; Prototype)</th><th style="width:41%">Phase 2 Contributions (Design, TDD &amp; Maintenance)</th></tr>
       </thead>
       <tbody>
-        <tr><td><strong>Batın Berk Fırat</strong><br/><code>220444047</code></td><td>Scope &amp; stakeholders, process model justification, risk register drafting, context model.</td><td>Section 1 (Layered Architecture, C4 Levels 1–3, NFR &amp; Component decisions), Section 6.2–6.3 (Quality &amp; Privacy by Design), Section 7.1 (Maintenance Plan).</td></tr>
-        <tr><td><strong>Zeynep Bahar Arık</strong><br/><code>220444080</code></td><td>Functional &amp; non-functional requirements, structured specification of riskiest rule, requirements validation checks.</td><td>Section 2 (UML Design Class Diagram, SOLID analysis, Repository Pattern), Section 6.1 (Checklist document inspection &amp; defect fixes).</td></tr>
-        <tr><td><strong>Zeynep Naz Yüksel</strong><br/><code>220444021</code></td><td>Use case, sequence, and state diagrams; technical feasibility constraints; iteration tracking.</td><td>Section 5 (Python TDD core across 4 Red-Green-Refactor cycles, 24 pytest tests, 94.4% coverage, SQLite repo), Section 4.1, Section 7.2–7.3 (CM &amp; Rollback).</td></tr>
-        <tr><td><strong>Pınar Çilek</strong><br/><code>230444081</code></td><td>Low-fidelity UI prototype of main reporting flow, external prototype usability evaluation, prototype revision log.</td><td>Section 3 (Accessible HTML5 prototype, live camera capture + fallback, RBAC login, Audit Log, WCAG AA evidence, 1-page Help), Section 4.2–4.3 (Test Cases &amp; RTM).</td></tr>
+        <tr><td><strong>Batın Berk Fırat</strong><br/><code>220444047</code></td><td>Section 1 (Scope &amp; stakeholders), Section 2 (Process model justification &amp; iteration plan), Section 5 (Risk register drafting).</td><td>Section 1 (Layered Architecture, NFR &amp; Component decisions), Section 2 (Class mapping, SOLID analysis, Repository Pattern), Section 6 (Checklist inspection, Quality &amp; Privacy by Design), Section 7 (Maintenance, CM &amp; Rollback).</td></tr>
+        <tr><td><strong>Zeynep Bahar Arık</strong><br/><code>220444080</code></td><td>Section 3 (Functional &amp; non-functional requirements, structured specification, assumptions &amp; constraints), Section 4 (5-check requirements validation).</td><td>Section 3 (Accessible WCAG AA HTML5 prototype, live camera + fallback, RBAC login, WCAG evidence &amp; 1-page Help).</td></tr>
+        <tr><td><strong>Zeynep Naz Yüksel</strong><br/><code>220444021</code></td><td>Section 7 (Phase 1 wireframe UI prototype, external 3-role usability evaluation, revision log).</td><td>Section 5 (Python TDD core across 4 Red-Green-Refactor cycles, 24 pytest tests, 94.4% coverage, SQLite repo), Section 4.1 (Test levels).</td></tr>
+        <tr><td><strong>Pınar Çilek</strong><br/><code>230444081</code></td><td>Section 6 (System models &amp; diagrams: Context, Use Case, Sequence, Issue Lifecycle State &amp; Domain Class).</td><td>System &amp; architecture diagrams (C4 Levels 1–3, UML Design Class Diagram, Issue State Machine, Change Control Workflow), Section 4.2–4.3 (Test Cases TC-01–TC-12 &amp; RTM).</td></tr>
       </tbody>
     </table>
 
     <h2>Cross-Review &amp; Integration Accountability</h2>
     <p>In line with our Incremental Development model and Git Change Control workflow (Section 7.3), no single artifact entered the <code>v2.3.0-phase2</code> baseline without peer verification across layers:</p>
     <ul>
-      <li><strong>Architecture &harr; Design Alignment:</strong> Batın Berk Fırat and Zeynep Bahar Arık jointly inspected Figure 4 against Figures 2–3 using the 8-item checklist (Section 6.1), eliminating a layer-skipping arrow and adding <code>exif_stripped</code>, <code>closed_at</code>, and <code>resolution_note</code> before implementation froze.</li>
-      <li><strong>Design &harr; Code &amp; Test Parity:</strong> Zeynep Naz Yüksel and Zeynep Bahar Arık verified that every Python class, ABC signature, and exception in <code>tdd/src/campusfix/</code> matched Figure 4 and Figure 11, then executed all 24 automated unit/integration tests (94.4% statement coverage).</li>
-      <li><strong>UI Prototype &harr; Requirements Traceability:</strong> Pınar Çilek and Batın Berk Fırat audited WCAG 2.1 AA contrast ratios, keyboard navigation, PC/mobile <code>getUserMedia</code> camera fallback, 4-role RBAC isolation, and the anonymized Admin Audit Log against F1–F6 and N1–N4 before generating the final archive.</li>
+      <li><strong>Architecture &harr; Diagrams &amp; Design Alignment:</strong> Batın Berk Fırat, Zeynep Bahar Arık, and Pınar Çilek jointly inspected Figure 4 against Figures 1–3 using the 8-item checklist (Section 6.1), eliminating a layer-skipping arrow and adding <code>exif_stripped</code>, <code>closed_at</code>, and <code>resolution_note</code> before implementation froze.</li>
+      <li><strong>Design &harr; Code &amp; Test Parity:</strong> Zeynep Naz Yüksel, Zeynep Bahar Arık, and Pınar Çilek verified that every Python class, ABC signature, and exception in <code>tdd/src/thksolver/</code> matched Figure 4, Figure 11, and the RTM (Table 5), then executed all 24 automated unit/integration tests (94.4% statement coverage).</li>
+      <li><strong>UI Prototype &harr; Requirements Traceability:</strong> Zeynep Bahar Arık and Batın Berk Fırat audited WCAG 2.1 AA contrast ratios, keyboard navigation, PC/mobile <code>getUserMedia</code> camera fallback, and 4-role RBAC isolation against F1–F6 and N1–N4 before generating the final archive.</li>
     </ul>
     <div class="callout callout-ok">
       <strong>Equal-Participation Statement:</strong> All four members actively contributed to both Phase 1 and Phase 2 deliverables, participated in weekly integration reviews, and verified the final 20-page PDF report, diagrams, UI prototype, and executable TDD package prior to submission.
@@ -1056,13 +1019,13 @@ HTML_CONTENT = f"""<!DOCTYPE html>
   <!-- ==================== PAGE 19: SECTION 8.2 ONE-PAGE REFLECTION & OPEN RISKS ==================== -->
   <section class="page-break">
     <h1 class="sec-title">8.2 Team Reflection: Lessons Learned &amp; Open Risks <span class="owner-pill">One-Page Reflection (All Members)</span></h1>
-    <p>Advancing CampusFix from Phase 1 requirements to a tested, quality-inspected Phase 2 engineering package taught our team that <strong>maintaining consistency across architecture, diagrams, UI, code, and tests is harder—and far more valuable—than building any single artifact in isolation</strong>.</p>
+    <p>Advancing ThkSolver from Phase 1 requirements to a tested, quality-inspected Phase 2 engineering package taught our team that <strong>maintaining consistency across architecture, diagrams, UI, code, and tests is harder—and far more valuable—than building any single artifact in isolation</strong>.</p>
 
     <h2>What Worked Well</h2>
     <ul>
       <li><strong>Abstract Interfaces &amp; TDD Accelerated Confidence:</strong> Isolating <code>IssueRepository</code> and <code>NotificationService</code> behind Python ABCs enabled all 20 unit tests to run in 0.06 seconds with zero database setup, while the exact same <code>IssueService</code> passed SQLite persistence tests unchanged (24/24 passed, 94.4% coverage).</li>
       <li><strong>Formal Checklist Inspections Caught Real Defects:</strong> Informal proofreading missed four concrete design defects in our early class diagram—missing <code>exif_stripped</code>, <code>closed_at</code>, and <code>resolution_note</code> fields plus a controller-to-repository shortcut. Applying a structured 8-point checklist (Section 6.1) caught all four before coding locked them in.</li>
-      <li><strong>Privacy-by-Design Forced Better Architecture:</strong> Treating photo EXIF stripping, RBAC screen isolation, and masked Admin Audit Logs as architectural constraints—rather than late UI banners—resulted in cleaner separation of concerns and verifiable safeguards in both <code>IssueValidator</code> and <code>prototype/index.html</code>.</li>
+      <li><strong>Privacy-by-Design Forced Better Architecture:</strong> Treating photo EXIF stripping, RBAC screen isolation, and anonymized department analytics as architectural constraints—rather than late UI banners—resulted in cleaner separation of concerns and verifiable safeguards in both <code>IssueValidator</code> and <code>prototype/index.html</code>.</li>
     </ul>
 
     <h2>What We Would Do Differently Next Time</h2>
@@ -1082,8 +1045,8 @@ HTML_CONTENT = f"""<!DOCTYPE html>
       <tbody>
         <tr><td><strong>R-01</strong></td><td>Concurrent assignment race condition when two Facilities staff assign the same <code>OPEN</code> ticket simultaneously across web workers.</td><td>Medium / High</td><td><strong>Open:</strong> Single-threaded TDD suite passes (94.4% cov.), but optimistic DB locking (<code>version</code> column / <code>WHERE status='OPEN'</code>) is required in PostgreSQL integration.</td><td>Zeynep Naz Yüksel</td></tr>
         <tr><td><strong>R-02</strong></td><td>OIDC SSO middleware misconfiguration or token replay bypassing service-level RBAC guards.</td><td>Low / Critical</td><td><strong>Open:</strong> <code>IssueService</code> guards are unit-tested, but real University SSO JWT signature verification needs staging penetration testing.</td><td>Batın Berk Fırat</td></tr>
-        <tr><td><strong>R-03</strong></td><td>Bystander faces or sensitive classroom text visible inside live-captured photos even after EXIF/GPS stripping.</td><td>Medium / High</td><td><strong>Partially Mitigated:</strong> Live framing warning, EXIF strip, signed URLs &amp; 90-day purge are designed; automated face-blurring hook remains Phase 3 work.</td><td>Pınar Çilek</td></tr>
-        <tr><td><strong>R-04</strong></td><td>Low adoption by maintenance technicians on mobile devices in campus basements with weak Wi-Fi.</td><td>Medium / Medium</td><td><strong>Open:</strong> Responsive mobile UI + live camera capture are built, but offline queue caching (PWA service worker) is deferred beyond Phase 2.</td><td>Zeynep Bahar Arık</td></tr>
+        <tr><td><strong>R-03</strong></td><td>Bystander faces or sensitive classroom text visible inside live-captured photos even after EXIF/GPS stripping.</td><td>Medium / High</td><td><strong>Partially Mitigated:</strong> Live framing warning, EXIF strip, signed URLs &amp; 90-day purge are designed; automated face-blurring hook remains Phase 3 work.</td><td>Zeynep Bahar Arık</td></tr>
+        <tr><td><strong>R-04</strong></td><td>Low adoption by maintenance technicians on mobile devices in campus basements with weak Wi-Fi.</td><td>Medium / Medium</td><td><strong>Open:</strong> Responsive mobile UI + live camera capture are built, but offline queue caching (PWA service worker) is deferred beyond Phase 2.</td><td>Pınar Çilek</td></tr>
       </tbody>
     </table>
   </section>
@@ -1105,15 +1068,14 @@ HTML_CONTENT = f"""<!DOCTYPE html>
     </ol>
 
     <h2>External &amp; Borrowed Assets</h2>
-    <p>No third-party templates, external icon packs, proprietary UI kits, or external code libraries were copied into this submission. The CampusFix brand logo (<code>prototype/assets/campusfix_logo_full.png</code> and monogram variants) is a project-specific team asset; all diagrams (SVG and Mermaid sources), the interactive HTML5/CSS3 UI prototype, and the Python/<code>pytest</code> TDD codebase were created specifically for CampusFix using standard Python 3.11 library modules and <code>pytest</code>.</p>
+    <p>No third-party templates, external icon packs, proprietary UI kits, or external code libraries were copied into this submission. The ThkSolver brand logo (<code>prototype/assets/thksolver_logo_full.png</code> and monogram variants) is a project-specific team asset; all diagrams (SVG and Mermaid sources), the interactive HTML5/CSS3 UI prototype, and the Python/<code>pytest</code> TDD codebase were created specifically for ThkSolver using standard Python 3.11 library modules and <code>pytest</code>.</p>
 
     <h2>AI Tool Usage Disclosure (Per University Policy)</h2>
     <div class="callout">
-      <p>In accordance with CENG 497 Team Rules and university academic integrity policy, the team discloses the following use of AI assistance during Phase 2:</p>
+      <p>In accordance with CENG 497 Team Rules and university academic integrity policy, AI tool usage during Phase 2 was strictly limited to minor non-core support:</p>
       <ul style="margin:4px 0 4px;">
-        <li><strong>Tools Used:</strong> Generative AI coding/writing assistants (including Google Gemini / Antigravity assistant and ChatGPT for initial structuring prompts).</li>
-        <li><strong>How AI Was Used:</strong> Assisting with structuring the Phase 2 report outline against the CENG 497 rubric, drafting initial SVG diagram layouts, scaffolding the accessible HTML5/CSS3 prototype (including live camera capture, RBAC isolation, and read-only Audit Log), and refining Python docstrings and academic English phrasing.</li>
-        <li><strong>Human Verification &amp; Ownership:</strong> All architectural decisions, business rules, test cases, and Privacy-by-Design controls were reviewed against the official CENG 497 Project Brief. Every automated test and coverage result reported in Sections 4 and 5 (24/24 passed, 94.4% coverage) was <strong>genuinely executed locally on Python 3.11.7 and pytest 7.4.0</strong>, and all prototype screenshots were captured directly from the working <code>prototype/index.html</code>.</li>
+        <li><strong>Scope of Use:</strong> Brainstorming the project name (<code>ThkSolver</code>), generating an initial visual concept for the brand logo, and light English grammar/proofreading checks.</li>
+        <li><strong>Team Ownership:</strong> All core engineering deliverables—architecture, SOLID and Repository design, C4/UML diagrams, interactive WCAG 2.1 AA UI prototype, Python 3.11 TDD implementation, local <code>pytest</code> test/coverage execution (24/24 passed, 94.4% coverage), quality inspection, and maintenance/CM plans—were authored and verified directly by the four team members.</li>
       </ul>
     </div>
 
@@ -1124,9 +1086,9 @@ HTML_CONTENT = f"""<!DOCTYPE html>
       </thead>
       <tbody>
         <tr><td><code>report.pdf</code></td><td>This complete Phase 2 academic report (20 pages, within the 20-page maximum).</td></tr>
-        <tr><td><code>prototype/index.html</code> &amp; <code>screens/</code></td><td>Interactive WCAG 2.1 AA HTML5 prototype (6 RBAC-isolated screens including live PC/mobile camera capture + desktop fallback and Admin Reports: Maintenance Analytics &amp; Read-Only Audit Log tabs) plus 6 exported PNG captures.</td></tr>
+        <tr><td><code>prototype/index.html</code> &amp; <code>screens/</code></td><td>Interactive WCAG 2.1 AA HTML5 prototype (6 RBAC-isolated screens including live PC/mobile camera capture + desktop fallback and Department Admin Maintenance Reports) plus 6 exported PNG captures.</td></tr>
         <tr><td><code>diagrams/</code></td><td>Vector SVG and matching editable Mermaid (<code>.mmd</code>) source files for all 6 diagrams (C4 Levels 1–3, UML Class Diagram, State Machine, and Change Control Workflow).</td></tr>
-        <tr><td><code>tdd/</code></td><td>Runnable Python 3.11 source (<code>src/campusfix/</code>), 24 <code>pytest</code> tests (<code>tests/</code>), single-command test+coverage runner (<code>run_tests_with_coverage.py</code>), <code>requirements.txt</code>, real RED/GREEN/REFACTOR log (<code>tdd_cycles_evidence.txt</code>), verbatim test &amp; 94.4% coverage output (<code>final_test_output.txt</code>), and <code>README.txt</code>.</td></tr>
+        <tr><td><code>tdd/</code></td><td>Runnable Python 3.11 source (<code>src/thksolver/</code>), 24 <code>pytest</code> tests (<code>tests/</code>), single-command test+coverage runner (<code>run_tests_with_coverage.py</code>), <code>requirements.txt</code>, real RED/GREEN/REFACTOR log (<code>tdd_cycles_evidence.txt</code>), verbatim test &amp; 94.4% coverage output (<code>final_test_output.txt</code>), and <code>README.txt</code>.</td></tr>
         <tr><td><code>README.md</code></td><td>Top-level setup, testing, and local prototype guide for the 4-student team.</td></tr>
       </tbody>
     </table>

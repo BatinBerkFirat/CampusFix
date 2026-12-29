@@ -2,8 +2,8 @@
 from copy import deepcopy
 from typing import Dict, List, Optional
 
-from campusfix.models.issue import Issue
-from campusfix.models.user import User
+from thksolver.models.issue import Issue
+from thksolver.models.user import User
 from .base import IssueRepository, UserRepository
 
 

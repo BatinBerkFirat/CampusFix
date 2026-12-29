@@ -7,8 +7,8 @@ without modifying IssueService.
 from abc import ABC, abstractmethod
 from typing import List, Optional
 
-from campusfix.models.issue import Issue
-from campusfix.models.user import User
+from thksolver.models.issue import Issue
+from thksolver.models.user import User
 
 
 class IssueRepository(ABC):
@@ -40,7 +40,7 @@ class IssueRepository(ABC):
 
 
 class UserRepository(ABC):
-    """Abstract contract for retrieving CampusFix user accounts."""
+    """Abstract contract for retrieving ThkSolver user accounts."""
 
     @abstractmethod
     def save(self, user: User) -> User:

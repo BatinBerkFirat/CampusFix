@@ -1,4 +1,4 @@
-CampusFix — Phase 2 TDD & Integration Test Guide (Python + pytest)
+ThkSolver — Phase 2 TDD & Integration Test Guide (Python + pytest)
 ==================================================================
 
 Course: CENG 497 – Software Engineering Principles
@@ -32,7 +32,7 @@ SQLite/In-Memory integration tests (tests/test_repository_integration.py)
 with statement coverage in a single command:
 
   Option A (with pytest-cov installed from requirements.txt):
-    pytest -v --no-header --cov=campusfix --cov-report=term-missing
+    pytest -v --no-header --cov=thksolver --cov-report=term-missing
 
   Option B (zero extra coverage plugin required — uses Python stdlib trace):
     python run_tests_with_coverage.py
@@ -43,7 +43,7 @@ with statement coverage in a single command:
 4. Expected Output
 ------------------
 - 24 passed (20 TDD lifecycle unit tests + 4 Repository Pattern integration tests)
-- 94.4% total statement coverage across `src/campusfix/` (100% on validation,
+- 94.4% total statement coverage across `src/thksolver/` (100% on validation,
   models, exceptions, repository ABCs, and notification port; archived verbatim
   in `final_test_output.txt`)
 
@@ -56,7 +56,7 @@ tdd/
   README.txt                           # This guide
   final_test_output.txt                # Verbatim 24/24 test + 94.4% coverage output
   tdd_cycles_evidence.txt              # Real RED -> GREEN -> REFACTOR outputs (Cycles 1-4)
-  src/campusfix/
+  src/thksolver/
     models/                            # Domain entities, enums, and exceptions
     repositories/                      # IssueRepository & UserRepository ABCs + InMemory & SQLite
     services/                          # IssueService, IssueValidator, NotificationService

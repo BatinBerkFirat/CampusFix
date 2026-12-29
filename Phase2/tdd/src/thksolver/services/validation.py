@@ -1,8 +1,8 @@
-"""Input validation rules for CampusFix issues (Single Responsibility Principle)."""
+"""Input validation rules for ThkSolver issues (Single Responsibility Principle)."""
 from typing import Optional
 
-from campusfix.models.exceptions import ValidationError
-from campusfix.models.issue import PhotoAttachment
+from thksolver.models.exceptions import ValidationError
+from thksolver.models.issue import PhotoAttachment
 
 
 class IssueValidator:

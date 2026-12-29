@@ -19,37 +19,37 @@ tests/test_tdd_issue_lifecycle.py::test_safety_hazard_category_automatically_set
 ____ test_create_issue_with_valid_data_generates_unique_id_and_open_status ____
 tests\test_tdd_issue_lifecycle.py:20: in test_create_issue_with_valid_data_generates_unique_id_and_open_status
     issue_1 = issue_service.create_issue(
-src\campusfix\services\issue_service.py:31: in create_issue
+src\thksolver\services\issue_service.py:31: in create_issue
     raise NotImplementedError("Cycle 1: create_issue not implemented yet")
 E   NotImplementedError: Cycle 1: create_issue not implemented yet
 _________________ test_create_issue_with_valid_optional_photo _________________
 tests\test_tdd_issue_lifecycle.py:48: in test_create_issue_with_valid_optional_photo
     issue = issue_service.create_issue(
-src\campusfix\services\issue_service.py:31: in create_issue
+src\thksolver\services\issue_service.py:31: in create_issue
     raise NotImplementedError("Cycle 1: create_issue not implemented yet")
 E   NotImplementedError: Cycle 1: create_issue not implemented yet
 ________ test_create_issue_rejects_empty_location_without_partial_save ________
 tests\test_tdd_issue_lifecycle.py:66: in test_create_issue_rejects_empty_location_without_partial_save
     issue_service.create_issue(
-src\campusfix\services\issue_service.py:31: in create_issue
+src\thksolver\services\issue_service.py:31: in create_issue
     raise NotImplementedError("Cycle 1: create_issue not implemented yet")
 E   NotImplementedError: Cycle 1: create_issue not implemented yet
 __ test_create_issue_rejects_short_or_empty_description_without_partial_save __
 tests\test_tdd_issue_lifecycle.py:80: in test_create_issue_rejects_short_or_empty_description_without_partial_save
     issue_service.create_issue(
-src\campusfix\services\issue_service.py:31: in create_issue
+src\thksolver\services\issue_service.py:31: in create_issue
     raise NotImplementedError("Cycle 1: create_issue not implemented yet")
 E   NotImplementedError: Cycle 1: create_issue not implemented yet
 _______ test_create_issue_rejects_invalid_photo_type_or_oversized_file ________
 tests\test_tdd_issue_lifecycle.py:101: in test_create_issue_rejects_invalid_photo_type_or_oversized_file
     issue_service.create_issue(
-src\campusfix\services\issue_service.py:31: in create_issue
+src\thksolver\services\issue_service.py:31: in create_issue
     raise NotImplementedError("Cycle 1: create_issue not implemented yet")
 E   NotImplementedError: Cycle 1: create_issue not implemented yet
 ______ test_safety_hazard_category_automatically_sets_critical_priority _______
 tests\test_tdd_issue_lifecycle.py:114: in test_safety_hazard_category_automatically_sets_critical_priority
     issue = issue_service.create_issue(
-src\campusfix\services\issue_service.py:31: in create_issue
+src\thksolver\services\issue_service.py:31: in create_issue
     raise NotImplementedError("Cycle 1: create_issue not implemented yet")
 E   NotImplementedError: Cycle 1: create_issue not implemented yet
 =========================== short test summary info ===========================
@@ -127,25 +127,25 @@ tests/test_tdd_issue_lifecycle.py::test_assign_nonexistent_issue_raises_not_foun
 ______ test_facilities_staff_can_assign_open_issue_to_active_technician _______
 tests\test_tdd_issue_lifecycle.py:145: in test_facilities_staff_can_assign_open_issue_to_active_technician
     assigned = issue_service.assign_issue(
-src\campusfix\services\issue_service.py:74: in assign_issue
+src\thksolver\services\issue_service.py:74: in assign_issue
     raise NotImplementedError("Cycle 2: assign_issue not implemented yet")
 E   NotImplementedError: Cycle 2: assign_issue not implemented yet
 ______________________ test_student_cannot_assign_issue _______________________
 tests\test_tdd_issue_lifecycle.py:166: in test_student_cannot_assign_issue
     issue_service.assign_issue(
-src\campusfix\services\issue_service.py:74: in assign_issue
+src\thksolver\services\issue_service.py:74: in assign_issue
     raise NotImplementedError("Cycle 2: assign_issue not implemented yet")
 E   NotImplementedError: Cycle 2: assign_issue not implemented yet
 ________ test_assignment_rejects_non_technician_or_inactive_technician ________
 tests\test_tdd_issue_lifecycle.py:184: in test_assignment_rejects_non_technician_or_inactive_technician
     issue_service.assign_issue(
-src\campusfix\services\issue_service.py:74: in assign_issue
+src\thksolver\services\issue_service.py:74: in assign_issue
     raise NotImplementedError("Cycle 2: assign_issue not implemented yet")
 E   NotImplementedError: Cycle 2: assign_issue not implemented yet
 _______________ test_assign_nonexistent_issue_raises_not_found ________________
 tests\test_tdd_issue_lifecycle.py:200: in test_assign_nonexistent_issue_raises_not_found
     issue_service.assign_issue(
-src\campusfix\services\issue_service.py:74: in assign_issue
+src\thksolver\services\issue_service.py:74: in assign_issue
     raise NotImplementedError("Cycle 2: assign_issue not implemented yet")
 E   NotImplementedError: Cycle 2: assign_issue not implemented yet
 =========================== short test summary info ===========================
@@ -234,31 +234,31 @@ tests/test_tdd_issue_lifecycle.py::test_closed_issue_cannot_transition_back_to_i
 _________ test_assigned_technician_follows_valid_lifecycle_to_closed __________
 tests\test_tdd_issue_lifecycle.py:225: in test_assigned_technician_follows_valid_lifecycle_to_closed
     in_progress = issue_service.update_status(
-src\campusfix\services\issue_service.py:110: in update_status
+src\thksolver\services\issue_service.py:110: in update_status
     raise NotImplementedError("Cycle 3: update_status not implemented yet")
 E   NotImplementedError: Cycle 3: update_status not implemented yet
 __________ test_cannot_skip_directly_from_assigned_or_open_to_closed __________
 tests\test_tdd_issue_lifecycle.py:257: in test_cannot_skip_directly_from_assigned_or_open_to_closed
     issue_service.update_status(
-src\campusfix\services\issue_service.py:110: in update_status
+src\thksolver\services\issue_service.py:110: in update_status
     raise NotImplementedError("Cycle 3: update_status not implemented yet")
 E   NotImplementedError: Cycle 3: update_status not implemented yet
 _________ test_unassigned_technician_or_student_cannot_update_status __________
 tests\test_tdd_issue_lifecycle.py:277: in test_unassigned_technician_or_student_cannot_update_status
     issue_service.update_status(
-src\campusfix\services\issue_service.py:110: in update_status
+src\thksolver\services\issue_service.py:110: in update_status
     raise NotImplementedError("Cycle 3: update_status not implemented yet")
 E   NotImplementedError: Cycle 3: update_status not implemented yet
 ____________ test_closing_issue_requires_non_empty_resolution_note ____________
 tests\test_tdd_issue_lifecycle.py:301: in test_closing_issue_requires_non_empty_resolution_note
     issue_service.update_status(issue.issue_id, "USR-TECH-01", IssueStatus.IN_PROGRESS)
-src\campusfix\services\issue_service.py:110: in update_status
+src\thksolver\services\issue_service.py:110: in update_status
     raise NotImplementedError("Cycle 3: update_status not implemented yet")
 E   NotImplementedError: Cycle 3: update_status not implemented yet
 ___________ test_closed_issue_cannot_transition_back_to_in_progress ___________
 tests\test_tdd_issue_lifecycle.py:322: in test_closed_issue_cannot_transition_back_to_in_progress
     issue_service.update_status(issue.issue_id, "USR-TECH-02", IssueStatus.IN_PROGRESS)
-src\campusfix\services\issue_service.py:110: in update_status
+src\thksolver\services\issue_service.py:110: in update_status
     raise NotImplementedError("Cycle 3: update_status not implemented yet")
 E   NotImplementedError: Cycle 3: update_status not implemented yet
 =========================== short test summary info ===========================
@@ -361,19 +361,19 @@ tests/test_tdd_issue_lifecycle.py::test_non_administrator_cannot_view_department
 ___ test_reporter_can_view_only_their_own_reports_and_cannot_access_others ____
 tests\test_tdd_issue_lifecycle.py:359: in test_reporter_can_view_only_their_own_reports_and_cannot_access_others
     my_issues = issue_service.get_my_issues("USR-STU-01")
-src\campusfix\services\issue_service.py:162: in get_my_issues
+src\thksolver\services\issue_service.py:162: in get_my_issues
     raise NotImplementedError("Cycle 4: get_my_issues not implemented yet")
 E   NotImplementedError: Cycle 4: get_my_issues not implemented yet
 ______________ test_administrator_can_view_department_statistics ______________
 tests\test_tdd_issue_lifecycle.py:393: in test_administrator_can_view_department_statistics
     stats = issue_service.get_department_statistics(
-src\campusfix\services\issue_service.py:170: in get_department_statistics
+src\thksolver\services\issue_service.py:170: in get_department_statistics
     raise NotImplementedError("Cycle 4: get_department_statistics not implemented yet")
 E   NotImplementedError: Cycle 4: get_department_statistics not implemented yet
 __________ test_non_administrator_cannot_view_department_statistics ___________
 tests\test_tdd_issue_lifecycle.py:410: in test_non_administrator_cannot_view_department_statistics
     issue_service.get_department_statistics(actor_id="USR-STU-01")
-src\campusfix\services\issue_service.py:170: in get_department_statistics
+src\thksolver\services\issue_service.py:170: in get_department_statistics
     raise NotImplementedError("Cycle 4: get_department_statistics not implemented yet")
 E   NotImplementedError: Cycle 4: get_department_statistics not implemented yet
 =========================== short test summary info ===========================
