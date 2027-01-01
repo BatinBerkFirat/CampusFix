@@ -271,7 +271,7 @@
     </ul>
 
     <h2>2.3 Iteration Plan with Dates, Deliverables, and Owners</h2>
-    <p>Table 1 defines our five time-boxed increments spanning registration (Week 11) through final Phase 2 delivery (Week 16), with explicit primary owners and verification checkpoints.</p>
+    <p>Table 1 is the planned schedule (Weeks 11–16), not a retrospective activity log. The repository history starts on December 25; earlier work dates and checkpoints are not independently evidenced by Git.</p>
     <table>
       <thead>
         <tr><th style="width:12%">Increment</th><th style="width:15%">Target Window</th><th style="width:35%">Core Engineering Deliverables</th><th style="width:20%">Primary Owner(s)</th><th style="width:18%">Exit / Verification Gate</th></tr>
@@ -282,41 +282,41 @@
           <td>Week 11<br/>(Nov 23 – Nov 29)</td>
           <td>Team registration on Teams (<code>ThkSolver</code>); 1-page Scope &amp; Stakeholders; Process Model selection; initial Risk Register (8 risks).</td>
           <td>Batın Berk Fırat</td>
-          <td>Teams registration confirmed; scope boundaries frozen by all 4 members.</td>
+          <td>Target: confirm Teams registration and freeze scope.</td>
         </tr>
         <tr>
           <td><strong>Inc. 2</strong><br/><em>Reqs &amp; Models</em></td>
           <td>Week 12<br/>(Nov 30 – Dec 06)</td>
           <td>Numbered F1–F7 &amp; N1–N4 requirements; structured spec of riskiest rule; 5-check validation; Context, Use Case, Sequence, Domain Class &amp; State diagrams.</td>
           <td>Zeynep Bahar Arık<br/>Pınar Çilek</td>
-          <td>All 5 validation checks passed; 100% model-to-requirement consistency.</td>
+          <td>Target: pass all 5 validation checks; align models with requirements.</td>
         </tr>
         <tr>
           <td><strong>Inc. 3</strong><br/><em>Phase 1 Prototype &amp; Eval</em></td>
           <td>Week 13<br/>(Dec 07 – Dec 13)</td>
           <td>Interactive Phase 1 wireframe of main reporting flow; external evaluation with 3 non-team campus roles; v1.1 wireframe revisions; <strong>Phase 1 Report &amp; ZIP</strong>.</td>
           <td>Zeynep Naz Yüksel<br/>All Members (review)</td>
-          <td>3-role evaluation logged (role only); <code>ThkSolver_Phase1.zip</code> (&le; 15 pp) submitted.</td>
+          <td>Target: log 3-role evaluation and submit Phase 1 ZIP (&le; 15 pp).</td>
         </tr>
         <tr>
           <td><strong>Inc. 4</strong><br/><em>Arch, Design &amp; TDD Core</em></td>
           <td>Week 14<br/>(Dec 14 – Dec 20)</td>
           <td>4-layer C4 diagrams (L1–L3); UML Design Class Diagram; SOLID &amp; Repository Pattern; Checklist inspection; Python TDD Cycles 1–4 + SQLite integration tests.</td>
           <td>Batın Berk Fırat<br/>Zeynep Naz Yüksel<br/>Pınar Çilek</td>
-          <td>Class checklist defects fixed; 24/24 <code>pytest</code> tests green (&gt; 90% coverage).</td>
+          <td>Target: address checklist defects; all baseline tests green (&gt; 90% coverage).</td>
         </tr>
         <tr>
           <td><strong>Inc. 5</strong><br/><em>Final UI, Quality &amp; CM</em></td>
           <td>Weeks 15–16<br/>(Dec 21 – Dec 27)</td>
           <td>WCAG 2.1 AA final UI (live camera, RBAC isolation); 1-page User Help; Test Cases &amp; RTM; Privacy by Design; Maintenance/CM/Rollback; <strong>Phase 2 Report &amp; ZIP</strong>.</td>
           <td>Zeynep Bahar Arık<br/>Batın Berk Fırat<br/>Pınar Çilek</td>
-          <td>Full rubric audit passed; <code>ThkSolver_Phase2.zip</code> (&le; 20 pp) submitted.</td>
+          <td>Target: rubric audit and Phase 2 ZIP (&le; 20 pp).</td>
         </tr>
       </tbody>
     </table>
 
     <div class="callout callout-ok">
-      <strong>Coordination Cadence:</strong> The team conducts one structured 45-minute weekly integration review every Sunday to inspect completed artifacts against requirements IDs (<code>F1–F6</code>, <code>N1–N4</code>), update tracked risk indicators, and verify Git branch merges before advancing to the next increment.
+      <strong>Coordination Cadence:</strong> The plan calls for one structured 45-minute weekly integration review each Sunday to inspect completed artifacts against requirements IDs (<code>F1–F6</code>, <code>N1–N4</code>), update tracked risk indicators, and verify Git branch merges before advancing to the next increment.
     </div>
   </section>
 
@@ -350,7 +350,7 @@
       <tbody>
         <tr><td><strong>N1</strong></td><td><span class="tag-must">MUST</span></td><td><strong>Security / RBAC:</strong> Role-based access control must restrict actions and private records strictly by user role and ownership.</td><td>Protects reporter privacy, prevents unauthorized assignments, and safeguards admin metrics.</td><td>Campus IT; Ethics Policy</td><td>100% of unauthorized cross-role actions (e.g., student assigning or reading another student's report) are denied with HTTP 403 / <code>AuthorizationError</code>.</td></tr>
         <tr><td><strong>N2</strong></td><td><span class="tag-must">MUST</span></td><td><strong>Performance:</strong> Submitting a facility issue must respond within 2 seconds under defined test conditions.</td><td>Ensures students can report broken equipment between classes without abandoning the form.</td><td>Student / Staff</td><td>Measured end-to-end issue submission latency is <code>&lt; 2.0 seconds</code> across local single-user SQLite automated integration tests.</td></tr>
-        <tr><td><strong>N3</strong></td><td><span class="tag-must">MUST</span></td><td><strong>Usability &amp; Accessibility:</strong> The web interface must satisfy basic WCAG 2.1 Level AA accessibility rules.</td><td>Ensures equal access for students/staff with visual or motor impairments and bright-screen readability.</td><td>W3C WCAG; University Policy</td><td>Normal text contrast &ge; 4.5:1, base font &ge; 16 px, 100% of inputs have explicit labels/ARIA, and full main flow is operable via keyboard only.</td></tr>
+        <tr><td><strong>N3</strong></td><td><span class="tag-must">MUST</span></td><td><strong>Usability &amp; Accessibility:</strong> The web interface must satisfy basic WCAG 2.1 Level AA accessibility rules.</td><td>Ensures equal access for students/staff with visual or motor impairments and bright-screen readability.</td><td>W3C WCAG; University Policy</td><td>Normal text contrast &ge; 4.5:1, base body font &ge; 16 px (secondary labels may be smaller), 100% of inputs have explicit labels/ARIA, and full main flow is operable via keyboard only.</td></tr>
         <tr><td><strong>N4</strong></td><td><span class="tag-must">MUST</span></td><td><strong>Reliability / Atomicity:</strong> Failed validations or storage errors must never create partially saved or corrupted issues.</td><td>Prevents phantom tickets, broken technician queues, and inaccurate administrator statistics.</td><td>Facilities Office; IT Team</td><td>After any validation or DB error, repository issue count remains strictly unchanged (<code>0</code> partial or orphan records created).</td></tr>
       </tbody>
     </table>
@@ -446,7 +446,7 @@
           <td><strong>5. Verifiability</strong><br/><em>(Objectively testable?)</em></td>
           <td>Does every requirement—especially every NFR—have a quantitative, measurable pass/fail criterion?</td>
           <td><em>Defect V6:</em> Draft <code>N2</code> said "system should be fast" and draft <code>N3</code> said "interface should be user-friendly"—neither could be objectively tested.</td>
-          <td>Rewrote <code>N2</code> to <code>&lt; 2.0 seconds</code> measured in local SQLite tests, and rewrote <code>N3</code> to concrete WCAG 2.1 AA metrics (&ge; 4.5:1 contrast, &ge; 16 px font, 100% labels, keyboard operation).</td>
+          <td>Rewrote <code>N2</code> to <code>&lt; 2.0 seconds</code> measured in local SQLite tests, and rewrote <code>N3</code> to concrete WCAG 2.1 AA metrics (&ge; 4.5:1 contrast, &ge; 16 px base body font, 100% labels, keyboard operation).</td>
         </tr>
       </tbody>
     </table>
@@ -690,7 +690,7 @@
   <!-- ==================== PAGE 13: SECTION 7.2 EXTERNAL EVALUATION ==================== -->
   <section class="page-break">
     <h2>7.2 External Prototype Evaluation (3 Non-Team Roles — No Names)</h2>
-    <p>We evaluated the v1 wireframe prototype with <strong>three participants outside our project team</strong>, representing our primary campus roles. Per CENG 497 privacy rules, participants are identified <strong>strictly by role with zero personal names</strong>: one <strong>Student</strong>, one <strong>Academic Staff</strong> member, and one <strong>Maintenance Technician</strong>.</p>
+    <p>The team’s evaluation record reports a walkthrough of the v1 wireframe with <strong>three participants outside the project team</strong>, representing our primary campus roles. Per CENG 497 privacy rules, participants are identified <strong>strictly by role with zero personal names</strong>: one <strong>Student</strong>, one <strong>Academic Staff</strong> member, and one <strong>Maintenance Technician</strong>.</p>
 
     <h3>Evaluation Tasks Given to Participants</h3>
     <ol>
@@ -732,7 +732,7 @@
     </table>
 
     <div class="callout callout-ok">
-      <strong>Key Prototype Takeaway:</strong> Running a lightweight 10-minute walkthrough with three external campus roles caught four high-value usability and privacy gaps (photo optionality, vague locations, color-only status indicators, and missing closure notes) before a single line of backend Python code was written. All four improvements directly shape our Phase 2 architecture, WCAG 2.1 AA UI, and TDD business rules.
+      <strong>Key Prototype Takeaway:</strong> The team-reported 10-minute walkthrough with three external campus roles identified four high-value usability and privacy gaps (photo optionality, vague locations, color-only status indicators, and missing closure notes) in the Phase 1 evaluation record. The improvements informed the Phase 2 design. Participant evidence and dates must be confirmed by the team before submission.
     </div>
   </section>
 
@@ -750,7 +750,7 @@
         <tr><td><strong>Batın Berk Fırat</strong> (<code>220444047</code>)</td><td>Section 1 (Scope &amp; Stakeholders), Section 2 (Incremental Process Model justification &amp; Iteration Plan), Section 5 (Risk Register &amp; Tracked Risks).</td><td>Reviewed Requirements &amp; Prototype Privacy</td></tr>
         <tr><td><strong>Zeynep Bahar Arık</strong> (<code>220444080</code>)</td><td>Section 3 (Functional F1–F7 &amp; Measurable Non-Functional N1–N4 Requirements, Structured Specification, Assumptions &amp; Constraints), Section 4 (5-Check Requirements Validation).</td><td>Reviewed Risk Register &amp; System Diagrams</td></tr>
         <tr><td><strong>Zeynep Naz Yüksel</strong> (<code>220444021</code>)</td><td>Section 7 (Interactive Phase 1 Main-Flow Wireframe Prototype, External 3-Role Usability Evaluation &amp; Revision Log v1.1).</td><td>Reviewed Structured Spec &amp; Validation Checks</td></tr>
-        <tr><td><strong>Pınar Çilek</strong> (<code>230444081</code>)</td><td>Section 6 (System Models &amp; Diagrams: Context, Use Case, Sequence, Issue Lifecycle State &amp; Domain Class Diagrams + Traceability).</td><td>Reviewed Scope, Process Model &amp; Final Report</td></tr>
+        <tr><td><strong>Pınar Çilek</strong> (<code>230444081</code>)</td><td>Section 6 (System Models &amp; Diagrams + Traceability); coordinated Draw.io replacements and report revisions on her branch (AI-assisted).</td><td>Reviewed Scope, Process Model &amp; Final Report</td></tr>
       </tbody>
     </table>
 
@@ -767,11 +767,8 @@
 
     <h2>8.4 AI Tool Usage Disclosure (Per University Policy)</h2>
     <div class="callout">
-      <p>In accordance with CENG 497 Team Rules and university academic integrity policy, AI tool usage during Phase 1 was strictly limited to minor non-core support:</p>
-      <ul style="margin:3px 0 3px;">
-        <li><strong>Scope of Use:</strong> Brainstorming the project name (<code>ThkSolver</code>), generating an initial visual concept for the brand logo, and light English grammar/spelling checks.</li>
-        <li><strong>Team Ownership:</strong> All engineering work—including scope definition, process planning, requirements specification, validation checks, risk analysis, UML/context models, wireframe prototyping, and external usability evaluation—was authored, executed, and verified directly by the four team members.</li>
-      </ul>
+      <p><strong>AI assistance:</strong> The project used AI for name/logo ideas and language editing. ChatGPT also guided and generated/revised UML and context diagrams, reviewed requirements/model consistency, and edited the report and repository packaging. The Draw.io sources are editable and the revised models require team inspection.</p>
+      <p><strong>Accountability:</strong> Pınar Çilek coordinated the diagram updates. Team members retain responsibility for the deliverables; reported external user evaluation, original authorship and early iteration dates must be confirmed by the team. AI-assisted edits are not evidence of independent human review.</p>
     </div>
 
     <h2>8.5 Phase 1 Submission Archive Index (<code>ThkSolver_Phase1.zip</code>)</h2>

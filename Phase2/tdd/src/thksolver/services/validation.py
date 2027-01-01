@@ -46,7 +46,7 @@ class IssueValidator:
             raise ValidationError("Photo must be JPEG, PNG, or WebP.")
         if photo.size_bytes <= 0 or photo.size_bytes > cls.MAX_PHOTO_BYTES:
             raise ValidationError("Photo size must be between 1 byte and 5 MB.")
-        if not photo.exif_stripped:
+        if photo.exif_stripped is not True:
             raise ValidationError("Photo EXIF metadata must be stripped before storage.")
         return photo
 

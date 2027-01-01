@@ -1,78 +1,68 @@
 ThkSolver — Phase 2 TDD & Integration Test Guide (Python + pytest)
-==================================================================
+=================================================================
 
-Course: CENG 497 – Software Engineering Principles
-Target Real-Risk Rule Implemented via TDD:
-  Role-Based Issue Lifecycle, Safety-Hazard Escalation, Privacy EXIF Check
-  & Atomic Validation (covering F1–F6, N1, N2, N4)
+Course: CENG 497 — Software Engineering Principles
+Scope: Role-based issue lifecycle, safety-hazard escalation, photo metadata
+validation, queues, notification failure handling and atomic persistence.
 
-1. Required Environment
------------------------
-- Python 3.10 or higher (verified on Python 3.11.7)
-- Dependencies listed in requirements.txt: pytest>=7.4.0, pytest-cov>=4.1.0
+1. Setup
+--------
+Python 3.11 or newer (latest verification: Python 3.12.16).
+Open a terminal inside Phase2/tdd/.
 
-2. Virtual Environment (venv) & Dependency Setup
-------------------------------------------------
-Open a terminal inside this `tdd/` directory:
-
-  [Windows PowerShell]
+Windows PowerShell:
     python -m venv .venv
     .\.venv\Scripts\Activate.ps1
-    pip install -r requirements.txt
+    python -m pip install -r requirements.txt
 
-  [macOS / Linux]
+macOS / Linux:
     python3 -m venv .venv
     source .venv/bin/activate
-    pip install -r requirements.txt
+    python -m pip install -r requirements.txt
 
-3. Single-Command Test & Coverage Execution
--------------------------------------------
-Run BOTH the 20 unit tests (tests/test_tdd_issue_lifecycle.py) AND the 4
-SQLite/In-Memory integration tests (tests/test_repository_integration.py)
-with statement coverage in a single command:
+2. Run all automated tests and statement coverage
+-------------------------------------------------
+    python run_tests_with_coverage.py
 
-  Option A (with pytest-cov installed from requirements.txt):
-    pytest -v --no-header --cov=thksolver --cov-report=term-missing
-
-  Option B (zero extra coverage plugin required — uses Python stdlib trace):
+Equivalent command:
     python -m pytest --cov=thksolver --cov-report=term-missing -v
 
-  Option C (tests only, without coverage):
-    pytest -v --no-header
+Tests only:
+    python -m pytest -v
 
-4. Expected Output
-------------------
-- 29 passed (24 TDD lifecycle and review unit tests + 5 Repository Pattern integration tests)
-- 98% total statement coverage across `src/thksolver/` (100% on validation,
-  models, exceptions, repository ABCs, and notification port; archived verbatim
-  in `final_test_output.txt`)
+Expected: 36 passing tests (30 unit, 6 integration), 99% rounded statement
+coverage across src/thksolver/; 100% on models, validation, notification
+port and in-memory repositories. Source: actual final_test_output.txt.
+Coverage requires pytest-cov; it is not the historical stdlib trace metric.
 
-5. Directory Overview
----------------------
-tdd/
-  pytest.ini                           # Adds src/ to pythonpath
-  requirements.txt                     # pytest & pytest-cov dependencies
-  run_tests_with_coverage.py           # Offline-capable single-command test + coverage runner
-  README.txt                           # This guide
-  final_test_output.txt                # Verbatim 29/29 test + 98% coverage output
-  tdd_cycles_evidence.txt              # Real RED -> GREEN -> REFACTOR outputs (Cycles 1-4)
-  src/thksolver/
-    models/                            # Domain entities, enums, and exceptions
-    repositories/                      # IssueRepository & UserRepository ABCs + InMemory & SQLite
-    services/                          # IssueService, IssueValidator, NotificationService
-  tests/
-    conftest.py                        # Shared synthetic role fixtures (zero personal data)
-    test_tdd_issue_lifecycle.py        # 20 unit tests developed across 4 TDD cycles + EXIF/boundary checks
-    test_repository_integration.py     # 4 integration & N2 latency tests (InMemory + SQLite)
+3. Evidence and directory overview
+----------------------------------
+- src/thksolver/: domain models, repository interfaces and implementations,
+  IssueService, IssueValidator and NotificationService.
+- tests/: original tests, first review tests and test_followup_review.py.
+- tdd_cycles_evidence.txt: historical cycle record; original dates and
+  independent team authorship require team confirmation.
+- baseline_final_test_output.txt: historical 24-test/trace result.
+- review_red_output.txt and review_cycle*_*.txt: previous review runs.
+- review1_final_test_output.txt: prior verbatim 29-test coverage run.
+- followup_red_output.txt: six failures, one already passing, before fixes.
+- followup_green_output.txt: seven passed after fixes.
+- final_test_output.txt: full final suite and coverage output, unedited.
+- browser_review.py / browser_review_output.txt: optional Chromium checks
+  for photo re-encoding, assignment and department isolation. Install
+  playwright and Pillow separately, then run playwright install chromium
+  and python browser_review.py (or set CHROMIUM_PATH).
 
-REVIEW EVIDENCE
-- 29 tests: 24 unit cases and 5 integration cases; 98% statement coverage
-  (coverage.py, rounded). Historical 24-test result is retained in
-  baseline_final_test_output.txt; its original trace metric is not comparable.
-- review_red_output.txt: four tests initially failed, one passed.
-- review_cycle{1,2,3}_{green,refactor}.txt: real focused execution logs.
-- browser_review.py and browser_review_output.txt: optional Chromium
-  regression checks for photo re-encoding, assignment and department isolation.
-  Install playwright and Pillow separately; run playwright install chromium,
-  then python browser_review.py (or set CHROMIUM_PATH).
-- Full deployment, real device camera and screen-reader evaluation remain planned.
+4. Follow-up behavior and limits
+--------------------------------
+- Facilities staff may list OPEN tickets; active technicians may list
+  their own unfinished assigned tickets. Both queues sort critical first.
+- A post-save notifier exception is logged and saved state returned.
+  Delivery is best-effort; durable retries/outbox are not implemented.
+- PhotoAttachment defaults to exif_stripped=False; only explicit True is
+  accepted by the metadata validator. Real server-side verification of
+  sanitized image bytes/storage is planned.
+- Production concurrency, OIDC, actual SMTP, physical camera and full
+  accessibility/device audit remain planned.
+- AI-assisted changes and execution are disclosed in Phase 2 report §8.3;
+  original logs are retained. The full revision requires team review.

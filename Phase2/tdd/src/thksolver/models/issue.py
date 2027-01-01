@@ -12,7 +12,7 @@ class PhotoAttachment:
     content_type: str
     size_bytes: int
     storage_key: str
-    exif_stripped: bool = True
+    exif_stripped: bool = False
 
 
 @dataclass(frozen=True)

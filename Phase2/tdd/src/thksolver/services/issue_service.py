@@ -2,6 +2,7 @@
 from datetime import datetime, timezone
 from typing import Dict, FrozenSet, List, Optional
 import uuid
+import logging
 
 from thksolver.models.enums import IssueCategory, IssuePriority, IssueStatus, UserRole
 from thksolver.models.exceptions import (
@@ -20,6 +21,9 @@ from thksolver.models.user import User
 from thksolver.repositories.base import IssueRepository, UserRepository
 from thksolver.services.notification import NotificationService
 from thksolver.services.validation import IssueValidator
+
+
+logger = logging.getLogger(__name__)
 
 
 class IssueService:
@@ -163,6 +167,30 @@ class IssueService:
             raise AuthorizationError("Only active Student/Staff may view their own reports.")
         return self._issue_repo.list_by_reporter(actor.user_id)
 
+    def get_open_issues(self, actor_id: str) -> List[Issue]:
+        """Return the OPEN triage queue to active Facilities Office staff."""
+        actor = self._get_user_or_raise(actor_id)
+        if not actor.can_assign_issue():
+            raise AuthorizationError("Only active Facilities Office staff may view open issues.")
+        issues = [issue for issue in self._issue_repo.list_all()
+                  if issue.status == IssueStatus.OPEN]
+        return self._ordered_queue(issues)
+
+    def get_technician_queue(self, actor_id: str) -> List[Issue]:
+        """Return only the logged-in active technician's unfinished assignments."""
+        actor = self._get_user_or_raise(actor_id)
+        if not actor.can_update_assigned_issue():
+            raise AuthorizationError("Only active Technicians may view their assigned queue.")
+        issues = [issue for issue in self._issue_repo.list_by_technician(actor.user_id)
+                  if issue.status in (IssueStatus.ASSIGNED, IssueStatus.IN_PROGRESS)]
+        return self._ordered_queue(issues)
+
+    @staticmethod
+    def _ordered_queue(issues: List[Issue]) -> List[Issue]:
+        return sorted(issues, key=lambda issue: (
+            issue.priority != IssuePriority.CRITICAL, issue.created_at, issue.issue_id
+        ))
+
     def get_issue_for_user(self, issue_id: str, actor_id: str) -> Issue:
         actor = self._get_user_or_raise(actor_id)
         issue = self._get_issue_or_raise(issue_id)
@@ -275,10 +303,19 @@ class IssueService:
         )
 
     def _notify(self, recipient_id: str, subject: str, body: str, issue_id: str) -> None:
-        if self._notifier is not None:
+        if self._notifier is None:
+            return
+        try:
             self._notifier.notify(
                 recipient_id=recipient_id,
                 subject=subject,
                 body=body,
                 issue_id=issue_id,
+            )
+        except Exception as exc:
+            # Delivery is best-effort after the issue and its history have committed.
+            # Do not expose recipient, message contents or transport credentials.
+            logger.warning(
+                "Notification delivery failed for issue %s (%s)",
+                issue_id, type(exc).__name__
             )

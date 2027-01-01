@@ -1,0 +1,162 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0
+rootdir: /tmp/thk_review2/Phase2/tdd
+configfile: pytest.ini
+plugins: cov-7.1.0, anyio-4.14.2
+collected 7 items
+
+tests/test_followup_review.py FFFFFF.                                    [100%]
+
+=================================== FAILURES ===================================
+________________ test_assignment_survives_notification_failure _________________
+
+issue_repo = <thksolver.repositories.in_memory.InMemoryIssueRepository object at 0x7f5b104f9850>
+user_repo = <thksolver.repositories.in_memory.InMemoryUserRepository object at 0x7f5b104f82f0>
+caplog = <_pytest.logging.LogCaptureFixture object at 0x7f5b104fcec0>
+
+    def test_assignment_survives_notification_failure(issue_repo, user_repo, caplog):
+        service = IssueService(issue_repo, user_repo, FailingNotificationService())
+        issue = service.create_issue("USR-STU-01", "Room B204", "Projector is broken.")
+        with caplog.at_level(logging.WARNING):
+>           assigned = service.assign_issue(issue.issue_id, "USR-FAC-01", "USR-TECH-01")
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_followup_review.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/thksolver/services/issue_service.py:108: in assign_issue
+    self._notify(
+src/thksolver/services/issue_service.py:279: in _notify
+    self._notifier.notify(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <test_followup_review.FailingNotificationService object at 0x7f5b104fb770>
+recipient_id = 'USR-TECH-01', subject = 'New issue assigned: THK-C74EEF74'
+body = 'Location: Room B204 (NORMAL)', issue_id = 'THK-C74EEF74'
+
+    def notify(self, recipient_id, subject, body, issue_id):
+>       raise smtplib.SMTPException("Simulated transport failure")
+E       smtplib.SMTPException: Simulated transport failure
+
+tests/test_followup_review.py:18: SMTPException
+_______________ test_status_update_survives_notification_failure _______________
+
+issue_repo = <thksolver.repositories.in_memory.InMemoryIssueRepository object at 0x7f5b104fe090>
+user_repo = <thksolver.repositories.in_memory.InMemoryUserRepository object at 0x7f5b104fe0f0>
+caplog = <_pytest.logging.LogCaptureFixture object at 0x7f5b104fe810>
+
+    def test_status_update_survives_notification_failure(issue_repo, user_repo, caplog):
+        service = IssueService(issue_repo, user_repo, FailingNotificationService())
+        issue = service.create_issue("USR-STU-01", "Room B204", "Projector is broken.")
+>       service.assign_issue(issue.issue_id, "USR-FAC-01", "USR-TECH-01")
+
+tests/test_followup_review.py:36: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/thksolver/services/issue_service.py:108: in assign_issue
+    self._notify(
+src/thksolver/services/issue_service.py:279: in _notify
+    self._notifier.notify(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <test_followup_review.FailingNotificationService object at 0x7f5b104fdd30>
+recipient_id = 'USR-TECH-01', subject = 'New issue assigned: THK-A9785802'
+body = 'Location: Room B204 (NORMAL)', issue_id = 'THK-A9785802'
+
+    def notify(self, recipient_id, subject, body, issue_id):
+>       raise smtplib.SMTPException("Simulated transport failure")
+E       smtplib.SMTPException: Simulated transport failure
+
+tests/test_followup_review.py:18: SMTPException
+__________________ test_unverified_photo_is_rejected[missing] __________________
+
+issue_service = <thksolver.services.issue_service.IssueService object at 0x7f5b104fff50>
+issue_repo = <thksolver.repositories.in_memory.InMemoryIssueRepository object at 0x7f5b104ffda0>
+flag = {}
+
+    @pytest.mark.parametrize("flag", [{}, {"exif_stripped": "true"}], ids=["missing", "not-boolean"])
+    def test_unverified_photo_is_rejected(issue_service, issue_repo, flag):
+        photo = PhotoAttachment("test.jpg", "image/jpeg", 3000, "demo/test.jpg", **flag)
+>       with pytest.raises(ValidationError, match="EXIF"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValidationError
+
+tests/test_followup_review.py:49: Failed
+________________ test_unverified_photo_is_rejected[not-boolean] ________________
+
+issue_service = <thksolver.services.issue_service.IssueService object at 0x7f5b105011f0>
+issue_repo = <thksolver.repositories.in_memory.InMemoryIssueRepository object at 0x7f5b10500aa0>
+flag = {'exif_stripped': 'true'}
+
+    @pytest.mark.parametrize("flag", [{}, {"exif_stripped": "true"}], ids=["missing", "not-boolean"])
+    def test_unverified_photo_is_rejected(issue_service, issue_repo, flag):
+        photo = PhotoAttachment("test.jpg", "image/jpeg", 3000, "demo/test.jpg", **flag)
+>       with pytest.raises(ValidationError, match="EXIF"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValidationError
+
+tests/test_followup_review.py:49: Failed
+____________________________ test_queues_in_memory _____________________________
+
+user_repo = <thksolver.repositories.in_memory.InMemoryUserRepository object at 0x7f5b10503d10>
+
+    def test_queues_in_memory(user_repo):
+>       assert_queues(IssueService(InMemoryIssueRepository(), user_repo), user_repo)
+
+tests/test_followup_review.py:80: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+service = <thksolver.services.issue_service.IssueService object at 0x7f5b10500ad0>
+user_repo = <thksolver.repositories.in_memory.InMemoryUserRepository object at 0x7f5b10503d10>
+
+    def assert_queues(service, user_repo):
+        first = service.create_issue("USR-STU-01", "Room B204", "Projector is broken.")
+        critical = service.create_issue("USR-STU-02", "Room E201", "Exposed electrical wire.", IssueCategory.SAFETY_HAZARD)
+        other = service.create_issue("USR-STU-01", "Room B205", "Second broken projector.")
+        service.assign_issue(other.issue_id, "USR-FAC-01", "USR-TECH-02")
+>       assert [i.issue_id for i in service.get_open_issues("USR-FAC-01")] == [critical.issue_id, first.issue_id]
+                                    ^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'IssueService' object has no attribute 'get_open_issues'. Did you mean: 'get_my_issues'?
+
+tests/test_followup_review.py:59: AttributeError
+______________________________ test_queues_sqlite ______________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-0/test_queues_sqlite0')
+user_repo = <thksolver.repositories.in_memory.InMemoryUserRepository object at 0x7f5b10503ef0>
+
+    def test_queues_sqlite(tmp_path, user_repo):
+        repo = SQLiteIssueRepository(str(tmp_path / "queues.db"))
+        try:
+>           assert_queues(IssueService(repo, user_repo), user_repo)
+
+tests/test_followup_review.py:86: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+service = <thksolver.services.issue_service.IssueService object at 0x7f5b10503d70>
+user_repo = <thksolver.repositories.in_memory.InMemoryUserRepository object at 0x7f5b10503ef0>
+
+    def assert_queues(service, user_repo):
+        first = service.create_issue("USR-STU-01", "Room B204", "Projector is broken.")
+        critical = service.create_issue("USR-STU-02", "Room E201", "Exposed electrical wire.", IssueCategory.SAFETY_HAZARD)
+        other = service.create_issue("USR-STU-01", "Room B205", "Second broken projector.")
+        service.assign_issue(other.issue_id, "USR-FAC-01", "USR-TECH-02")
+>       assert [i.issue_id for i in service.get_open_issues("USR-FAC-01")] == [critical.issue_id, first.issue_id]
+                                    ^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'IssueService' object has no attribute 'get_open_issues'. Did you mean: 'get_my_issues'?
+
+tests/test_followup_review.py:59: AttributeError
+=============================== warnings summary ===============================
+../../../../opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14
+  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_followup_review.py::test_assignment_survives_notification_failure
+FAILED tests/test_followup_review.py::test_status_update_survives_notification_failure
+FAILED tests/test_followup_review.py::test_unverified_photo_is_rejected[missing]
+FAILED tests/test_followup_review.py::test_unverified_photo_is_rejected[not-boolean]
+FAILED tests/test_followup_review.py::test_queues_in_memory - AttributeError:...
+FAILED tests/test_followup_review.py::test_queues_sqlite - AttributeError: 'I...
+==================== 6 failed, 1 passed, 1 warning in 0.14s ====================
