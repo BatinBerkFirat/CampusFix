@@ -13,7 +13,7 @@
 | --- | --- |
 | `report.pdf` | Complete Phase 1 academic report (within the 15-page ceiling), covering Scope & Stakeholders (1 page), Incremental Process Model & Iteration Plan, Numbered Functional/Non-Functional Requirements (`F1–F6`, `N1–N4`, `F7`) with Structured Specification of the riskiest function, 5-Check Requirements Validation, 8-Risk Register, 5 System Models, Main-Flow Wireframe Prototype & 3-Role External Evaluation, Team Contributions, References, and AI Disclosure. |
 | `prototype/` | Phase 1 low/mid-fidelity interactive HTML5 wireframe prototype (`index.html`) of the main issue-reporting flow plus exported PNG screen captures (`screens/p1_screen1..4.png`) and brand logo assets (`assets/`). |
-| `diagrams/` | Vector `.svg` and editable Mermaid `.mmd` source files for all 5 Phase 1 models: Context Model, Use Case Diagram, Sequence Diagram, Domain Class Diagram, and Issue Lifecycle State Diagram. |
+| `diagrams/` | Vector `.svg` and editable Draw.io `.drawio` source files for all 5 Phase 1 models: Context Model, Use Case Diagram, Sequence Diagram, Domain Class Diagram, and Issue Lifecycle State Diagram. |
 
 ---
 

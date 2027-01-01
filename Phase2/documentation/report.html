@@ -251,7 +251,7 @@
       </div>
 
       <div class="cover-abstract">
-        <strong>Executive Summary:</strong> This Phase 2 report advances the <strong>ThkSolver</strong> system from Phase 1 requirements and low-fidelity prototypes into a verified four-layer architecture, object-oriented design, WCAG 2.1 AA accessible user interface with optional live camera capture, test plan, executable Test-Driven Development (TDD) core, formal quality inspection, Privacy-by-Design controls, and maintenance/configuration management plan. Built in Python 3.11 with <code>pytest</code> and the Repository Pattern, the safety-critical issue lifecycle was developed across four documented Red-Green-Refactor cycles achieving <strong>24/24 passing automated tests</strong> and <strong>94.4% statement coverage</strong> across <code>src/thksolver/</code>.
+        <strong>Executive Summary:</strong> This Phase 2 report advances the <strong>ThkSolver</strong> system from Phase 1 requirements and low-fidelity prototypes into a verified four-layer architecture, object-oriented design, WCAG 2.1 AA accessible user interface with optional live camera capture, test plan, executable Test-Driven Development (TDD) core, formal quality inspection, Privacy-by-Design controls, and maintenance/configuration management plan. Built in Python 3.11 with <code>pytest</code> and the Repository Pattern, the safety-critical issue lifecycle was developed across four documented Red-Green-Refactor cycles achieving <strong>29/29 passing automated tests</strong> and <strong>98% statement coverage</strong> across <code>src/thksolver/</code>.
       </div>
 
       <h2>Team Members &amp; Section Ownership</h2>
@@ -262,7 +262,7 @@
         <tbody>
           <tr><td><strong>Batın Berk Fırat</strong></td><td><code>220444047</code></td><td>Section 1 (Layered Architecture, NFR &amp; Component Decisions), Section 2 (Class Mapping, SOLID &amp; Repository Pattern), Section 6 (Checklist Inspection, Quality &amp; Privacy by Design), Section 7 (Maintenance, CM &amp; Rollback)</td></tr>
           <tr><td><strong>Zeynep Bahar Arık</strong></td><td><code>220444080</code></td><td>Section 3 (Accessible UI Prototype, Live Camera Capture, RBAC, WCAG AA Evidence &amp; 1-Page Help)</td></tr>
-          <tr><td><strong>Zeynep Naz Yüksel</strong></td><td><code>220444021</code></td><td>Section 5 (Python TDD Core, 24 pytest Tests &amp; 94.4% Coverage, SQLite Repo), Section 4.1 (Test Levels)</td></tr>
+          <tr><td><strong>Zeynep Naz Yüksel</strong></td><td><code>220444021</code></td><td>Section 5 (Python TDD Core, 29 pytest Tests &amp; 98% Coverage, SQLite Repo), Section 4.1 (Test Levels)</td></tr>
           <tr><td><strong>Pınar Çilek</strong></td><td><code>230444081</code></td><td>System &amp; Architecture Diagrams (C4 L1–L3, UML Design Class, State Machine &amp; Change Control Workflow), Section 4.2–4.3 (Test Cases &amp; RTM)</td></tr>
         </tbody>
       </table>
@@ -275,7 +275,7 @@
         <div><strong>Deliverable:</strong> Phase 2 Report &amp; Supporting ZIP (60 pts)</div>
         <div><strong>Development Model:</strong> Incremental Development</div>
         <div><strong>Architecture / Pattern:</strong> Layered Architecture / Repository Pattern</div>
-        <div><strong>Implementation Stack:</strong> Python 3.11.7, pytest 7.4.0 (94.4% cov.), SQLite, HTML5</div>
+        <div><strong>Implementation Stack:</strong> Python 3.11+; verification: Python 3.12, pytest (98% cov.), SQLite, HTML5</div>
         <div><strong>Baseline Version &amp; Date:</strong> v2.3.0-phase2 — December 2026</div>
       </div>
     </div>
@@ -299,18 +299,18 @@
     </table>
 
     <h1 class="sec-title" style="margin-top:7px;">0. Phase 1 Requirements Baseline &amp; Change Log <span class="owner-pill">Responsible: All Members</span></h1>
-    <p style="margin-bottom:4px;">Phase 2 starts directly from the Phase 1 requirements baseline for our four user roles (<strong>Student/Staff</strong>, <strong>Facilities Office Staff</strong>, <strong>Technician</strong>, and <strong>Department Administrator</strong>). Table 1 lists the baseline requirements; Table 2 records the controlled refinements introduced during Phase 2 design and their engineering justifications.</p>
+    <p style="margin-bottom:4px;">Phase 2 starts directly from the Phase 1 requirements baseline for our four user roles (<strong>Student/Staff</strong>, <strong>Facilities Office Staff</strong>, <strong>Technician</strong>, and <strong>Department Administrator</strong>). Table 1 lists the in-scope baseline requirements (F7 QR scanning remains COULD and deferred); Table 2 records the controlled refinements introduced during Phase 2 design and their engineering justifications.</p>
 
     <table class="compact" style="margin:2px 0 4px;">
       <thead>
         <tr><th style="width:7%">ID</th><th style="width:10%">Priority</th><th style="width:46%">Requirement Statement (Phase 1 Baseline)</th><th style="width:37%">Measurable Acceptance Criterion</th></tr>
       </thead>
       <tbody>
-        <tr><td><strong>F1</strong></td><td><span class="tag-must">MUST</span></td><td>Users (Student/Staff) can submit a facility issue with a location and description.</td><td>Valid input generates unique ID (<code>THK-*</code>), status <code>OPEN</code>; blank location/description rejected.</td></tr>
+        <tr><td><strong>F1</strong></td><td><span class="tag-must">MUST</span></td><td>Users (Student/Staff) can submit a facility issue with a location and description.</td><td>Valid input generates unique ID (<code>THK-*</code>), status <code>OPEN</code>; blank location or description shorter than 10 characters rejected.</td></tr>
         <tr><td><strong>F2</strong></td><td><span class="tag-should">SHOULD</span></td><td>Users can attach an optional photo when reporting an issue.</td><td>Optional live camera or fallback JPEG/PNG/WebP &le; 5 MB accepted with EXIF stripped; unsupported types rejected.</td></tr>
         <tr><td><strong>F3</strong></td><td><span class="tag-must">MUST</span></td><td>Reporters can view their own submitted reports and current lifecycle status.</td><td>Query returns only the logged-in reporter's issues with current status and timeline.</td></tr>
         <tr><td><strong>F4</strong></td><td><span class="tag-must">MUST</span></td><td>Facilities Office staff can assign open issues to active technicians.</td><td>Only Facilities Staff may assign; target must be active Technician; status &rarr; <code>ASSIGNED</code>.</td></tr>
-        <tr><td><strong>F5</strong></td><td><span class="tag-must">MUST</span></td><td>Assigned technicians can update issue statuses through completion.</td><td>Valid transitions <code>ASSIGNED &rarr; IN_PROGRESS &rarr; CLOSED</code> only by assigned technician; resolution note required to close.</td></tr>
+        <tr><td><strong>F5</strong></td><td><span class="tag-must">MUST</span></td><td>Assigned technicians can update issue statuses through completion.</td><td>Valid transitions <code>ASSIGNED &rarr; IN_PROGRESS &rarr; CLOSED</code> only by assigned technician; trimmed resolution note ≥ 5 characters required to close.</td></tr>
         <tr><td><strong>F6</strong></td><td><span class="tag-must">MUST</span></td><td>Department administrators can view department issue statistics and repair times.</td><td>Returns accurate status counts and mean resolution hours filtered by department.</td></tr>
         <tr><td><strong>N1</strong></td><td><span class="tag-must">MUST</span></td><td>Role-Based Access Control (RBAC) must restrict actions and private records.</td><td>100% of unauthorized cross-role or cross-reporter requests raise <code>AuthorizationError</code>.</td></tr>
         <tr><td><strong>N2</strong></td><td><span class="tag-must">MUST</span></td><td>Issue submission must respond within 2 seconds under defined test conditions.</td><td>Measured submission latency &lt; 2.0 s against local SQLite repository (single-user test).</td></tr>
@@ -345,14 +345,14 @@
         <tr><th style="width:20%">Layer</th><th style="width:36%">Core ThkSolver Components</th><th style="width:44%">Responsibilities</th></tr>
       </thead>
       <tbody>
-        <tr><td><strong>1. Presentation Layer</strong></td><td>Accessible Web UI (HTML5/CSS3/JS), <code>IssueController</code>, <code>AuthMiddleware</code></td><td>Renders role-specific screens and live camera/fallback forms, authenticates OIDC tokens, and maps HTTP requests/responses to domain calls.</td></tr>
+        <tr><td><strong>1. Presentation Layer</strong></td><td>Accessible Web UI (HTML5/CSS3/JS), <code>IssueController</code>, <code>AuthMiddleware</code></td><td>Renders role-specific screens and live camera/fallback forms, would authenticate OIDC tokens, and maps HTTP requests/responses to domain calls.</td></tr>
         <tr><td><strong>2. Business Logic Layer</strong></td><td><code>IssueService</code>, <code>IssueValidator</code>, <code>NotificationService</code>, Domain Entities</td><td>Enforces all domain rules: input/photo/EXIF validation, safety-hazard priority escalation, RBAC guards, allowed state transitions, audit history logging, and department statistics.</td></tr>
         <tr><td><strong>3. Data Access Layer</strong></td><td><code>IssueRepository</code>, <code>UserRepository</code>, <code>InMemoryIssueRepository</code>, <code>SQLiteIssueRepository</code></td><td>Abstracts persistence behind Python ABC interfaces so storage engines can be swapped for testing or production scaling without modifying business logic.</td></tr>
         <tr><td><strong>4. Database Layer</strong></td><td>SQLite (prototype/tests) / PostgreSQL (production), Object Photo Store</td><td>Provides durable, ACID-compliant relational storage for users, issues, technicians, and status history, plus encrypted object storage for EXIF-stripped photos.</td></tr>
       </tbody>
     </table>
 
-    <p><strong>Why Layered Architecture Fits ThkSolver:</strong> First, it aligns naturally with our <strong>four-person team</strong> and <strong>Incremental Development</strong> model: Zeynep Bahar Arık iterates on Presentation screens and WCAG accessibility while Zeynep Naz Yüksel implements Business Logic and SQLite tests, Batın Berk Fırat governs architecture, SOLID/Repository design, quality, and maintenance/CM plans, and Pınar Çilek authors and synchronizes all C4/UML diagrams, Test Cases, and RTM in parallel with minimal merge conflicts. Second, isolating Business Logic from the Database Layer makes automated unit testing fast and deterministic (18 unit tests run in 0.06 s against <code>InMemoryIssueRepository</code>). Third, campus maintenance workflows are transactional request-response operations rather than high-throughput event streams, so a modular layered monolith avoids unnecessary distributed complexity.</p>
+    <p><strong>Why Layered Architecture Fits ThkSolver:</strong> First, it aligns naturally with our <strong>four-person team</strong> and <strong>Incremental Development</strong> model: Zeynep Bahar Arık iterates on Presentation screens and WCAG accessibility while Zeynep Naz Yüksel implements Business Logic and SQLite tests, Batın Berk Fırat governs architecture, SOLID/Repository design, quality, and maintenance/CM plans, and Pınar Çilek authors and synchronizes all C4/UML diagrams, Test Cases, and RTM in parallel with minimal merge conflicts. Second, isolating Business Logic from the Database Layer makes automated unit testing fast and deterministic (24 unit tests run with no disk I/O against <code>InMemoryIssueRepository</code>). Third, campus maintenance workflows are transactional request-response operations rather than high-throughput event streams, so a modular layered monolith avoids unnecessary distributed complexity.</p>
 
     <h2>1.2 C4 Level 1 — System Context Diagram</h2>
     <figure>
@@ -366,7 +366,7 @@
   <!-- ==================== PAGE 4: C4 CONTAINER + CRITICAL NFRs ==================== -->
   <section>
     <h2>1.3 C4 Level 2 — Container Diagram</h2>
-    <p>Figure 2 zooms inside the ThkSolver boundary to show the four deployable containers and their communication protocols. Browser traffic terminates at the Web Application (Presentation Layer), which exchanges JSON payloads over HTTPS with the Python Core Application. The Core Application executes all RBAC and workflow rules before committing records transactionally to the Relational Database or writing sanitized images to the Photo Media Store.</p>
+    <p>Figure 2 zooms inside the ThkSolver boundary to show the four logical containers (the photo store is a ThkSolver-managed logical bucket hosted by external Campus Object Storage) and their communication protocols. Browser traffic terminates at the Web Application (Presentation Layer), which exchanges JSON payloads over HTTPS with the Python Core Application. The Core Application executes all RBAC and workflow rules before committing records transactionally to the Relational Database or writing sanitized images to the Photo Media Store.</p>
 
     <figure>
       <img class="diagram-svg" style=" object-fit:contain;" src="../diagrams/c4_level2_container.svg" alt="c4 level2 container">
@@ -378,8 +378,8 @@
     <p>Each critical non-functional requirement from Phase 1 is supported directly by one focused architectural decision:</p>
     <div class="callout">
       <ul style="margin:0;">
-        <li><strong>N1 (Role-Based Access Control):</strong> Separating authentication in <code>AuthMiddleware</code> (Presentation boundary) from centralized role/ownership guards inside <code>IssueService</code> (Business Logic Layer) guarantees that every API request passes defense-in-depth authorization before touching data.</li>
-        <li><strong>N2 (Response Time &lt; 2 Seconds):</strong> Keeping validation, state checks, and relational writes inside a single lightweight Python Core Application container with indexed SQL lookups eliminates cross-service network hops and keeps submission latency well below two seconds.</li>
+        <li><strong>N1 (Role-Based Access Control):</strong> Separating authentication in <code>AuthMiddleware</code> (Presentation boundary) from centralized role/ownership guards inside <code>IssueService</code> (Business Logic Layer) is designed so each future API request passes defense-in-depth authorization before touching data.</li>
+        <li><strong>N2 (Response Time &lt; 2 Seconds):</strong> Keeping validation, state checks, and relational writes inside a single lightweight Python Core Application container with local SQL lookups eliminates cross-service network hops and keeps submission latency well below two seconds.</li>
         <li><strong>N3 (Accessibility &amp; Usability):</strong> Isolating the Web Application as a dedicated Presentation container allows semantic HTML5, WCAG 2.1 AA contrast tokens, ARIA live regions, and keyboard workflows to evolve independently without risking backend business rules.</li>
         <li><strong>N4 (No Partial Saves / Atomicity):</strong> Running <code>IssueValidator</code> synchronously in the Business Logic Layer before invoking transactional <code>save()</code> calls in the Data Access Layer ensures that invalid requests or SQL rollbacks never leave half-written issues in the database.</li>
       </ul>
@@ -403,9 +403,9 @@
         <tr><th style="width:24%">Component Boundary in Fig. 3</th><th style="width:20%">Linked NFR / SOLID</th><th style="width:56%">Concrete Engineering Decision &amp; Verification Impact</th></tr>
       </thead>
       <tbody>
-        <tr><td><strong>No Bypass:</strong> <code>IssueController</code> &rarr; <code>IssueService</code> only (never to Repositories)</td><td><strong>N1 (Security / RBAC)</strong>, Strict Layering</td><td>Prevents API endpoints from running unguarded SQL reads/writes; guarantees every request passes <code>AuthMiddleware</code> + <code>IssueService</code> role/ownership checks before touching persisted data.</td></tr>
+        <tr><td><strong>Intended No Bypass:</strong> <code>IssueController</code> &rarr; <code>IssueService</code> only (never to Repositories)</td><td><strong>N1 (Security / RBAC)</strong>, Strict Layering</td><td>Prevents API endpoints from running unguarded SQL reads/writes; is designed to ensure future requests passes <code>AuthMiddleware</code> + <code>IssueService</code> role/ownership checks before touching persisted data.</td></tr>
         <tr><td><strong>Pre-Save Gate:</strong> <code>IssueService</code> &rarr; <code>IssueValidator</code> before <code>save()</code></td><td><strong>N4 (Atomicity)</strong>, <strong>SOLID SRP</strong></td><td>Separates input, photo MIME/size, EXIF-stripped, and resolution-note checks from orchestration; invalid inputs raise <code>ValidationError</code> before any database transaction starts, guaranteeing zero partial saves.</td></tr>
-        <tr><td><strong>Abstract Ports:</strong> <code>&lt;&lt;interface&gt;&gt; IssueRepository</code> &amp; <code>NotificationService</code></td><td><strong>SOLID DIP &amp; OCP</strong>, Maintainability</td><td>Inverts dependency direction so <code>IssueService</code> never imports SQLite or SMTP drivers; enables 0.06 s unit tests with <code>InMemoryIssueRepository</code> and seamless swap to <code>SQLiteIssueRepository</code> or future PostgreSQL/SMS adapters.</td></tr>
+        <tr><td><strong>Abstract Ports:</strong> <code>&lt;&lt;interface&gt;&gt; IssueRepository</code> &amp; <code>NotificationService</code></td><td><strong>SOLID DIP &amp; OCP</strong>, Maintainability</td><td>Inverts dependency direction so <code>IssueService</code> never imports SQLite or SMTP drivers; enables fast unit tests with <code>InMemoryIssueRepository</code> and seamless swap to <code>SQLiteIssueRepository</code> or future PostgreSQL/SMS adapters.</td></tr>
         <tr><td><strong>Domain Purity:</strong> Shared <code>Issue</code>, <code>User</code>, <code>StatusHistoryEntry</code> models</td><td><strong>Traceability &amp; Portability</strong></td><td>Domain dataclasses carry zero framework or SQL dependencies, ensuring consistent state, audit timestamps, and role predicates across presentation, testing, and persistence layers.</td></tr>
       </tbody>
     </table>
@@ -416,7 +416,7 @@
     <h1 class="sec-title">2. Software Design &amp; Design Pattern <span class="owner-pill">Responsible: Batın B. Fırat (Design) &amp; Pınar Çilek (UML Diagram)</span></h1>
 
     <h2>2.1 Design Class Diagram of the Main Flow</h2>
-    <p>Figure 4 presents the UML design class diagram for the main ThkSolver flow (issue submission, assignment, technician status updates, and reporting). Consistent with the C4 Container and Component diagrams, <strong>every class is explicitly placed inside one container and one architectural layer</strong>. Two interfaces where change is likely are highlighted with <code>&lt;&lt;interface&gt;&gt; [Change Likely]</code>: <code>IssueRepository</code> (storage migration from In-Memory/SQLite to campus PostgreSQL) and <code>NotificationService</code> (channel evolution from Email/SMTP to SMS or campus push alerts).</p>
+    <p>Figure 4 presents the intended UML design class diagram for the main ThkSolver flow (issue submission, assignment, technician status updates, and reporting). Consistent with the C4 Container and Component diagrams, <strong>every class is explicitly placed inside one container and one architectural layer</strong>. Two interfaces where change is likely are highlighted with <code>&lt;&lt;interface&gt;&gt; [Change Likely]</code>: <code>IssueRepository</code> (storage migration from In-Memory/SQLite to campus PostgreSQL) and <code>NotificationService</code> (channel evolution from Email/SMTP to SMS or campus push alerts).</p>
 
     <figure>
       <img class="diagram-svg" style=" object-fit:contain;" src="../diagrams/uml_class_diagram.svg" alt="uml class diagram">
@@ -480,7 +480,7 @@
     </table>
 
     <div class="callout callout-ok">
-      <strong>Engineering Trade-off Note (Why Honest ISP Analysis Matters):</strong> Blindly fragmenting interfaces in a small domain increases indirection without benefit. By keeping <code>IssueRepository</code> cohesive (6 methods) while strictly separating <code>UserRepository</code> and <code>NotificationService</code>, ThkSolver maintains high readability and zero unused method dependencies across current callers.
+      <strong>Engineering Trade-off Note (Why Honest ISP Analysis Matters):</strong> Blindly fragmenting interfaces in a small domain increases indirection without benefit. By keeping <code>IssueRepository</code> cohesive (6 methods) while strictly separating <code>UserRepository</code> and <code>NotificationService</code>, ThkSolver maintains high readability and a cohesive interface for current callers.
     </div>
 
     <h2>2.4 Design Pattern — Repository Pattern</h2>
@@ -493,7 +493,7 @@
     <h3>2.4.2 How the Repository Pattern Solves the Problem</h3>
     <p>The <strong>Repository Pattern</strong> introduces an abstract collection-like interface (<code>IssueRepository</code>) between the Business Logic Layer and the Database Layer. <code>IssueService</code> interacts only with domain objects (<code>Issue</code>) through <code>save()</code>, <code>get_by_id()</code>, <code>list_by_reporter()</code>, and <code>list_all()</code>, remaining completely unaware of whether records live in a Python dictionary, a SQLite file, or a remote PostgreSQL server.</p>
     <ul>
-      <li><strong>Testability:</strong> Unit tests inject <code>InMemoryIssueRepository</code>, executing all 18 TDD unit tests in under 0.06 seconds with zero disk I/O.</li>
+      <li><strong>Testability:</strong> Unit tests inject <code>InMemoryIssueRepository</code>, executing all 24 unit tests with zero disk I/O.</li>
       <li><strong>Swapability &amp; Maintainability:</strong> Integration tests inject <code>SQLiteIssueRepository</code> into the exact same <code>IssueService</code> class—proving storage technology can evolve independently without risking regressions in RBAC or workflow rules.</li>
       <li><strong>Centralized Atomicity (N4):</strong> Transaction handling (<code>with self._conn:</code>) is encapsulated inside <code>SQLiteIssueRepository.save()</code>, preventing partial writes across the system.</li>
     </ul>
@@ -540,7 +540,7 @@ class IssueService:
 
     <h3>2.4.4 Architectural Trade-offs of the Repository Pattern</h3>
     <ul>
-      <li><strong>Advantages Realized:</strong> Eliminates SQL leakage in business logic, accelerates TDD feedback loops (18 unit tests in 0.06 s), centralizes ACID transaction boundaries (N4), and protects the codebase against database migration churn.</li>
+      <li><strong>Advantages Realized:</strong> Eliminates SQL leakage in business logic, accelerates TDD feedback loops (24 unit tests without disk I/O), centralizes ACID transaction boundaries (N4), and protects the codebase against database migration churn.</li>
       <li><strong>Trade-offs Acknowledged:</strong> Adds an extra abstraction layer and mapping code (e.g., <code>_row_to_issue()</code> in <code>SQLiteIssueRepository</code>). For ThkSolver, this modest overhead is justified because persistence is explicitly identified as a high-likelihood change boundary between prototype and campus deployment.</li>
     </ul>
   </section>
@@ -567,7 +567,7 @@ class IssueService:
       </div>
       <div class="screen-card">
         <img src="../prototype/screens/screen4_facilities_assign.png" alt="Facilities Office Dashboard" />
-        <div class="screen-cap">Figure 8. Facilities Office Dashboard (CRITICAL Triage &amp; Active Technician Assignment)</div>
+        <div class="screen-cap">Figure 8. Facilities Office Dashboard (non-OPEN assignments locked)</div>
       </div>
       <div class="screen-card">
         <img src="../prototype/screens/screen5_technician_queue.png" alt="Technician Work Queue" />
@@ -575,7 +575,7 @@ class IssueService:
       </div>
       <div class="screen-card">
         <img src="../prototype/screens/screen6_admin_reports.png" alt="Department Administrator Reports" />
-        <div class="screen-cap">Figure 10. Department Administrator Dashboard (Aggregated KPIs, Category Breakdown &amp; Lifecycle Status)</div>
+        <div class="screen-cap">Figure 10. Department Administrator Dashboard (restricted to own department)</div>
       </div>
     </div>
 
@@ -594,7 +594,7 @@ class IssueService:
     </table>
 
     <h2>3.3 Interactive Prototype Accessibility Evidence (WCAG 2.1 AA — N3)</h2>
-    <p>Rather than treating accessibility as a theoretical checklist, every basic WCAG 2.1 AA requirement is directly coded and verifiable inside <code>prototype/index.html</code>:</p>
+    <p>Rather than treating accessibility as a theoretical checklist, basic WCAG 2.1 AA requirement is targeted by implementation and needs a full audit inside <code>prototype/index.html</code>:</p>
 
     <table>
       <thead>
@@ -665,7 +665,7 @@ class IssueService:
 
         <h2>6. Viewing Department Reports (Department Admin)</h2>
         <ol>
-          <li>Open <strong>Admin Reports</strong> from the sidebar and select a <strong>Department</strong> from the filter dropdown to review open, active, and closed issue counts alongside mean repair times.</li>
+          <li>Open <strong>Admin Reports</strong> from the sidebar and view your assigned <strong>Department</strong> to review open, active, and closed issue counts alongside mean repair times.</li>
           <li>Inspect the <strong>Issues by Category</strong> bar chart and <strong>Lifecycle Status Breakdown</strong>, or click <strong>Export CSV Summary</strong> for an anonymized summary (zero reporter PII).</li>
         </ol>
 
@@ -688,39 +688,39 @@ class IssueService:
     <h1 class="sec-title">4. Software Testing <span class="owner-pill">Responsible: Zeynep Naz Yüksel &amp; Pınar Çilek</span></h1>
 
     <h2>4.1 Testing Objectives, Test Levels &amp; Measured Coverage</h2>
-    <p>The ThkSolver test strategy verifies functional workflows (F1–F6), security and atomicity constraints (N1, N4), and latency/accessibility targets (N2, N3). Automated execution via <code>tdd/run_tests_with_coverage.py</code> (and equivalent <code>pytest --cov=thksolver</code>) achieved <strong>24/24 passing tests</strong> and <strong>94.4% statement coverage</strong> across <code>src/thksolver/</code> (100% on <code>validation.py</code>, domain models, enums, exceptions, repository abstractions, and notification port; 96% on <code>issue_service.py</code>).</p>
+    <p>The ThkSolver test strategy verifies functional workflows (F1–F6), security and atomicity constraints (N1, N4), and latency/accessibility targets (N2, N3). Automated execution via <code>tdd/run_tests_with_coverage.py</code> (and equivalent <code>pytest --cov=thksolver</code>) achieved <strong>29/29 passing tests</strong> and <strong>98% statement coverage</strong> across <code>src/thksolver/</code> (100% on <code>validation.py</code>, domain models, enums, exceptions, repository abstractions, and notification port; 98% on <code>issue_service.py</code>).</p>
     <table>
       <thead>
         <tr><th style="width:15%">Test Level</th><th style="width:43%">What It Verifies in ThkSolver</th><th style="width:22%">Tools / Coverage</th><th style="width:20%">Execution Status</th></tr>
       </thead>
       <tbody>
-        <tr><td><strong>Unit Testing</strong></td><td>Domain rules in <code>IssueService</code>, <code>IssueValidator</code>, and <code>User</code> role predicates using isolated <code>InMemoryIssueRepository</code>.</td><td><code>pytest</code> (20 tests; 100% validator, 96% service cov.)</td><td><span class="tag-pass">Executed — 20/20 PASS</span></td></tr>
-        <tr><td><strong>Integration Testing</strong></td><td><code>IssueService</code> + <code>SQLiteIssueRepository</code> contract parity, DB persistence across reconnects, and N2 submission latency (&lt; 2 s).</td><td><code>pytest</code> + SQLite (4 tests; 94.4% total cov.)</td><td><span class="tag-pass">Executed — 4/4 PASS</span></td></tr>
-        <tr><td><strong>System Testing</strong></td><td>End-to-end browser &rarr; REST API &rarr; DB workflow, OIDC login redirect, server-side EXIF stripping, and WCAG AA screen-reader audit.</td><td>Staging E2E + Axe/NVDA</td><td><span class="tag-plan">Planned (Staging)</span></td></tr>
+        <tr><td><strong>Unit Testing</strong></td><td>Domain rules in <code>IssueService</code>, <code>IssueValidator</code>, and <code>User</code> role predicates using isolated <code>InMemoryIssueRepository</code>.</td><td><code>pytest</code> (24 tests; 100% validator, 98% service cov.)</td><td><span class="tag-pass">Executed — 24/24 PASS</span></td></tr>
+        <tr><td><strong>Integration Testing</strong></td><td><code>IssueService</code> + <code>SQLiteIssueRepository</code> contract parity, DB persistence across reconnects, and N2 submission latency (&lt; 2 s).</td><td><code>pytest</code> + SQLite (5 tests; 98% total cov.)</td><td><span class="tag-pass">Executed — 5/5 PASS</span></td></tr>
+        <tr><td><strong>System Testing</strong></td><td>End-to-end browser &rarr; REST API &rarr; DB workflow, OIDC login redirect, server-side EXIF verification and storage (planned), and WCAG AA screen-reader audit.</td><td>Staging E2E + Axe/NVDA</td><td><span class="tag-plan">Planned (Staging)</span></td></tr>
         <tr><td><strong>Acceptance Testing</strong></td><td>Campus stakeholders (Student, Facilities Staff, Technician, Admin) validating live camera/fallback reporting and triage tasks.</td><td>Structured UAT checklist</td><td><span class="tag-plan">Planned (Pre-Release)</span></td></tr>
       </tbody>
     </table>
 
     <h2>4.2 Test Cases Specification &amp; Honest Execution Results</h2>
-    <p>Table 4 documents twelve positive and negative test cases. Only tests genuinely executed via <code>pytest</code> are marked <strong>PASS</strong>; system/UI tests awaiting staging deployment are honestly marked <strong>Planned</strong>.</p>
+    <p>Table 4 documents twelve grouped positive and negative test cases, including review regressions. Only tests genuinely executed via <code>pytest</code> are marked <strong>PASS</strong>; system/UI tests awaiting staging deployment are honestly marked <strong>Planned</strong>.</p>
 
     <table>
       <thead>
         <tr><th style="width:7%">ID</th><th style="width:7%">Req</th><th style="width:20%">Test Description</th><th style="width:17%">Preconditions</th><th style="width:21%">Expected Result</th><th style="width:18%">Actual Result</th><th style="width:10%">Status</th></tr>
       </thead>
       <tbody>
-        <tr><td><strong>TC-01</strong></td><td>F1</td><td>Valid issue submission with unique ID</td><td>Active student <code>USR-STU-01</code> exists</td><td>Issue created, unique <code>THK-*</code> ID, status <code>OPEN</code>, saved in repo</td><td>Unique IDs generated, status <code>OPEN</code>, repo count = 2</td><td><span class="tag-pass">PASS</span></td></tr>
+        <tr><td><strong>TC-01</strong></td><td>F1, N1</td><td>Valid Student/Staff submission; other roles blocked</td><td>Active student <code>USR-STU-01</code> exists</td><td>Issue created, unique <code>THK-*</code> ID, status <code>OPEN</code>, saved in repo</td><td>Unique IDs, OPEN; non-reporters denied</td><td><span class="tag-pass">PASS</span></td></tr>
         <tr><td><strong>TC-02</strong></td><td>F1, N4</td><td>Reject submission without location</td><td>Active student; empty repo</td><td>Raises <code>ValidationError("Location")</code>; repo count stays 0</td><td><code>ValidationError</code> raised; repo count verified 0</td><td><span class="tag-pass">PASS</span></td></tr>
         <tr><td><strong>TC-03</strong></td><td>F1, N4</td><td>Reject submission with blank description</td><td>Active student; empty repo</td><td>Raises <code>ValidationError("Description")</code>; repo count stays 0</td><td><code>ValidationError</code> raised; repo count verified 0</td><td><span class="tag-pass">PASS</span></td></tr>
         <tr><td><strong>TC-04</strong></td><td>F2</td><td>Valid optional JPEG photo (&le;5MB, EXIF stripped) &amp; reject invalid <code>.exe</code></td><td>Active student</td><td>Valid JPEG attached; oversized/non-image/unstripped EXIF raises <code>ValidationError</code></td><td>Both positive &amp; negative assertions passed</td><td><span class="tag-pass">PASS</span></td></tr>
         <tr><td><strong>TC-05</strong></td><td>F3, N1</td><td>View personal reports only</td><td>Issues from <code>USR-STU-01</code> &amp; <code>USR-STU-02</code> exist</td><td><code>get_my_issues</code> returns only reporter's own issues</td><td>Returned exactly <code>USR-STU-01</code>'s issue ID</td><td><span class="tag-pass">PASS</span></td></tr>
-        <tr><td><strong>TC-06</strong></td><td>F3, N1</td><td>Block unauthorized report access</td><td><code>USR-STU-02</code> owns <code>issue_b</code></td><td><code>USR-STU-01</code> reading <code>issue_b</code> raises <code>AuthorizationError</code></td><td><code>AuthorizationError</code> raised as expected</td><td><span class="tag-pass">PASS</span></td></tr>
-        <tr><td><strong>TC-07</strong></td><td>F4, N1</td><td>Facilities assigns active tech; block student &amp; inactive tech</td><td><code>OPEN</code> issue; Facilities, Student, Active &amp; Inactive Techs</td><td>Facilities &rarr; <code>ASSIGNED</code> + notification; Student raises <code>AuthorizationError</code>; Inactive raises <code>InvalidAssigneeError</code></td><td>All 3 assignment tests passed in pytest</td><td><span class="tag-pass">PASS</span></td></tr>
+        <tr><td><strong>TC-06</strong></td><td>F3, N1</td><td>Block cross-reporter and admin detail access</td><td><code>USR-STU-02</code> owns <code>issue_b</code></td><td><code>USR-STU-01</code> reading <code>issue_b</code> raises <code>AuthorizationError</code>; admins cannot view details</td><td><code>AuthorizationError</code> raised for both cases</td><td><span class="tag-pass">PASS</span></td></tr>
+        <tr><td><strong>TC-07</strong></td><td>F4, N1</td><td>Assign OPEN only; block unauthorized, inactive &amp; reassignment</td><td><code>OPEN</code> issue; Facilities, Student, Active &amp; Inactive Techs</td><td>Facilities &rarr; <code>ASSIGNED</code> + notification; Student raises <code>AuthorizationError</code>; Inactive raises <code>InvalidAssigneeError</code>; non-OPEN rejected</td><td>Assignment + non-OPEN regression passed</td><td><span class="tag-pass">PASS</span></td></tr>
         <tr><td><strong>TC-08</strong></td><td>F5</td><td>Assigned tech updates <code>ASSIGNED &rarr; IN_PROGRESS &rarr; CLOSED</code></td><td>Issue assigned to <code>USR-TECH-01</code></td><td>Valid transitions succeed; closure requires resolution note &amp; notifies reporter</td><td>Lifecycle &amp; history (4 entries) passed</td><td><span class="tag-pass">PASS</span></td></tr>
         <tr><td><strong>TC-09</strong></td><td>F5, N1</td><td>Reject invalid status jump &amp; unassigned tech update</td><td>Issue in <code>ASSIGNED</code> or <code>CLOSED</code></td><td><code>ASSIGNED &rarr; CLOSED</code> &amp; <code>CLOSED &rarr; IN_PROGRESS</code> raise <code>InvalidStateTransitionError</code>; wrong tech raises <code>AuthorizationError</code></td><td>All negative transition &amp; ownership tests passed</td><td><span class="tag-pass">PASS</span></td></tr>
-        <tr><td><strong>TC-10</strong></td><td>F6, N1</td><td>Admin views dept. stats; non-admin blocked</td><td>1 Open + 1 Closed issue in CENG</td><td>Admin gets total=2, OPEN=1, CLOSED=1, avg hrs; Student raises <code>AuthorizationError</code></td><td>Stats accuracy &amp; RBAC guard tests passed</td><td><span class="tag-pass">PASS</span></td></tr>
-        <tr><td><strong>TC-11</strong></td><td>N2, N4</td><td>SQLite reconnect persistence &amp; latency &lt; 2.0 s</td><td>Fresh SQLite DB in <code>tmp_path</code></td><td>Persists valid issue across reconnect; ignores failed save; elapsed &lt; 2.0 s</td><td>Passed (SQLite suite &lt; 0.3 s; 94.4% total cov.)</td><td><span class="tag-pass">PASS</span></td></tr>
-        <tr><td><strong>TC-12</strong></td><td>N3</td><td>WCAG 2.1 AA keyboard, ARIA &amp; camera-fallback walkthrough</td><td>Deployed web UI + NVDA / mobile &amp; desktop</td><td>Zero contrast errors, keyboard Tab/Enter flow, live camera &amp; fallback file upload work</td><td>HTML/ARIA/contrast verified; full NVDA staging audit pending</td><td><span class="tag-plan">Planned</span></td></tr>
+        <tr><td><strong>TC-10</strong></td><td>F6, N1</td><td>Own-department stats only; block cross-department and non-admin</td><td>1 Open + 1 Closed issue in CENG</td><td>Admin gets total=2, OPEN=1, CLOSED=1, avg hrs; Student raises <code>AuthorizationError</code></td><td>Stats, default scope and foreign-department rejection passed</td><td><span class="tag-pass">PASS</span></td></tr>
+        <tr><td><strong>TC-11</strong></td><td>N2, N4</td><td>SQLite persistence, rollback &amp; latency &lt; 2.0 s</td><td>SQLite DB and failing INSERT trigger</td><td>Persists valid issue across reconnect; failed INSERT rolls back without partial row; elapsed &lt; 2.0 s</td><td>Passed; SQLite latency assertion &lt; 2 s.</td><td><span class="tag-pass">PASS</span></td></tr>
+        <tr><td><strong>TC-12</strong></td><td>N3</td><td>WCAG 2.1 AA keyboard, ARIA &amp; camera-fallback walkthrough</td><td>Deployed web UI + NVDA / mobile &amp; desktop</td><td>Zero contrast errors, keyboard Tab/Enter flow, live camera &amp; fallback file upload work</td><td>Browser upload/role checks passed; camera/device &amp; NVDA audit pending</td><td><span class="tag-plan">Planned</span></td></tr>
       </tbody>
     </table>
 
@@ -732,16 +732,16 @@ class IssueService:
         <tr><th style="width:6%">Req.</th><th style="width:9%">Priority</th><th style="width:25%">Design Components</th><th style="width:14%">Test Cases</th><th style="width:15%">Test Level(s)</th><th style="width:31%">Verification Result / Planned Evidence</th></tr>
       </thead>
       <tbody>
-        <tr><td><strong>F1</strong></td><td><span class="tag-must">MUST</span></td><td><code>IssueService.create_issue</code>, <code>IssueValidator</code>, <code>Issue</code></td><td>TC-01, TC-02, TC-03</td><td>Unit, Integration</td><td><span class="tag-pass">Executed PASS</span> — Cycle 1 unit tests (96% service cov.)</td></tr>
-        <tr><td><strong>F2</strong></td><td><span class="tag-should">SHOULD</span></td><td><code>PhotoAttachment</code>, <code>IssueValidator.validate_photo</code>, <code>#btn-live-cam</code> / <code>#f-photo</code></td><td>TC-04, TC-12</td><td>Unit, System</td><td><span class="tag-pass">Executed PASS</span> (Unit MIME/size/EXIF checks); Device camera UAT <span class="tag-plan">Planned</span></td></tr>
-        <tr><td><strong>F3</strong></td><td><span class="tag-must">MUST</span></td><td><code>IssueService.get_my_issues</code>, <code>IssueRepository.list_by_reporter</code></td><td>TC-05, TC-06</td><td>Unit, Integration</td><td><span class="tag-pass">Executed PASS</span> — Cycle 4 unit tests + My Reports prototype</td></tr>
-        <tr><td><strong>F4</strong></td><td><span class="tag-must">MUST</span></td><td><code>IssueService.assign_issue</code>, <code>FacilitiesStaff</code>, <code>NotificationService</code></td><td>TC-07</td><td>Unit, Integration</td><td><span class="tag-pass">Executed PASS</span> — Cycle 2 unit tests (4 tests) + SQLite integration</td></tr>
+        <tr><td><strong>F1</strong></td><td><span class="tag-must">MUST</span></td><td><code>IssueService.create_issue</code>, <code>IssueValidator</code>, <code>Issue</code></td><td>TC-01, TC-02, TC-03</td><td>Unit, Integration</td><td><span class="tag-pass">Executed PASS</span> — Unit tests + non-reporter regression</td></tr>
+        <tr><td><strong>F2</strong></td><td><span class="tag-should">SHOULD</span></td><td><code>PhotoAttachment</code>, <code>IssueValidator.validate_photo</code>, <code>#btn-live-cam</code> / <code>#f-photo</code></td><td>TC-04, TC-12</td><td>Unit, System</td><td><span class="tag-pass">Executed PASS</span> (Unit MIME/size/EXIF checks); Browser JPEG re-encoding checked; device camera UAT <span class="tag-plan">Planned</span></td></tr>
+        <tr><td><strong>F3</strong></td><td><span class="tag-must">MUST</span></td><td><code>IssueService.get_my_issues</code>, <code>IssueRepository.list_by_reporter</code></td><td>TC-05, TC-06</td><td>Unit, Integration</td><td><span class="tag-pass">Executed PASS</span> — Unit tests + own-report and admin-detail regressions</td></tr>
+        <tr><td><strong>F4</strong></td><td><span class="tag-must">MUST</span></td><td><code>IssueService.assign_issue</code>, <code>FacilitiesStaff</code>, <code>NotificationService</code></td><td>TC-07</td><td>Unit, Integration</td><td><span class="tag-pass">Executed PASS</span> — Assignment tests + non-OPEN regression + SQLite</td></tr>
         <tr><td><strong>F5</strong></td><td><span class="tag-must">MUST</span></td><td><code>IssueService.update_status</code>, <code>ALLOWED_TECHNICIAN_TRANSITIONS</code></td><td>TC-08, TC-09</td><td>Unit, Integration</td><td><span class="tag-pass">Executed PASS</span> — Cycle 3 unit tests (5 tests) + SQLite integration</td></tr>
-        <tr><td><strong>F6</strong></td><td><span class="tag-must">MUST</span></td><td><code>IssueService.get_department_statistics</code>, <code>DepartmentStatistics</code></td><td>TC-10</td><td>Unit, Integration</td><td><span class="tag-pass">Executed PASS</span> — Cycle 4 stats tests + SQLite integration</td></tr>
-        <tr><td><strong>N1</strong></td><td><span class="tag-must">MUST</span></td><td><code>User</code> predicates, <code>IssueService._can_view_issue</code>, <code>AuthMiddleware</code></td><td>TC-05, TC-06, TC-07, TC-09, TC-10</td><td>Unit, System</td><td><span class="tag-pass">Executed PASS</span> (Service RBAC unit tests); OIDC pen-test <span class="tag-plan">Planned</span></td></tr>
-        <tr><td><strong>N2</strong></td><td><span class="tag-must">MUST</span></td><td>Layered Python Core + indexed <code>SQLiteIssueRepository</code></td><td>TC-11</td><td>Integration, System</td><td><span class="tag-pass">Executed PASS</span> (&lt; 2.0 s SQLite latency); load test <span class="tag-plan">Planned</span></td></tr>
+        <tr><td><strong>F6</strong></td><td><span class="tag-must">MUST</span></td><td><code>IssueService.get_department_statistics</code>, <code>DepartmentStatistics</code></td><td>TC-10</td><td>Unit, Integration</td><td><span class="tag-pass">Executed PASS</span> — Stats tests + cross-department regression + SQLite</td></tr>
+        <tr><td><strong>N1</strong></td><td><span class="tag-must">MUST</span></td><td><code>User</code> predicates, <code>IssueService._can_view_issue</code>, <code>AuthMiddleware</code></td><td>TC-01, TC-05, TC-06, TC-07, TC-09, TC-10</td><td>Unit, System</td><td><span class="tag-pass">Executed PASS</span> (Service RBAC unit tests); OIDC pen-test <span class="tag-plan">Planned</span></td></tr>
+        <tr><td><strong>N2</strong></td><td><span class="tag-must">MUST</span></td><td>Layered Python Core + local <code>SQLiteIssueRepository</code></td><td>TC-11</td><td>Integration, System</td><td><span class="tag-pass">Executed PASS</span> (&lt; 2.0 s SQLite latency); load test <span class="tag-plan">Planned</span></td></tr>
         <tr><td><strong>N3</strong></td><td><span class="tag-must">MUST</span></td><td><code>prototype/index.html</code> (WCAG AA tokens, ARIA, <code>tabindex</code>)</td><td>TC-12</td><td>System, Acceptance</td><td><span class="tag-plan">Planned</span> — Contrast math &amp; ARIA/keyboard coded; staging NVDA UAT planned</td></tr>
-        <tr><td><strong>N4</strong></td><td><span class="tag-must">MUST</span></td><td>Pre-save <code>IssueValidator</code> + transactional <code>SQLiteIssueRepository.save</code></td><td>TC-02, TC-03, TC-04, TC-11</td><td>Unit, Integration</td><td><span class="tag-pass">Executed PASS</span> — Verified <code>repo.count() == 0</code> on errors &amp; DB reconnect</td></tr>
+        <tr><td><strong>N4</strong></td><td><span class="tag-must">MUST</span></td><td>Pre-save <code>IssueValidator</code> + transactional <code>SQLiteIssueRepository.save</code></td><td>TC-02, TC-03, TC-04, TC-11</td><td>Unit, Integration</td><td><span class="tag-pass">Executed PASS</span> — Validation rejects invalid rows; failing INSERT rolls back and existing row persists</td></tr>
       </tbody>
     </table>
   </section>
@@ -758,93 +758,72 @@ class IssueService:
 
       <figcaption>Figure 11. Issue Lifecycle State Machine enforced by TDD inside <code>IssueService</code> (mapped to F4, F5, N1, and OCP).</figcaption>
     </figure>
-    <p><strong>State Machine Engineering Link:</strong> Every solid arrow in Figure 11 is guarded by an explicit role/ownership check (<code>can_assign_issue()</code> for Facilities Staff; <code>assigned_technician_id == actor.user_id</code> for Technicians), while the blocked red dashed paths (skipping <code>OPEN/ASSIGNED &rarr; CLOSED</code> or reopening <code>CLOSED</code>) are enforced via the declarative <code>ALLOWED_TECHNICIAN_TRANSITIONS</code> dictionary—upholding <strong>OCP</strong> and guaranteeing no safety hazard can be silently closed without a &ge; 5-character resolution note.</p>
-
-    <h2>5.2 Documented Red-Green-Refactor Cycles (Genuine Execution Evidence)</h2>
-    <p>All four cycles were executed live on Python 3.11.7 and <code>pytest 7.4.0</code> inside <code>tdd/</code> (complete logs in <code>tdd/tdd_cycles_evidence.txt</code>).</p>
-
-    <h3>Cycle 1 — Issue Creation, Validation, Safety Escalation &amp; Zero Partial Saves (F1, F2, N4)</h3>
-    <pre># Cycle 1 Test (written first):
-def test_create_issue_rejects_empty_location_without_partial_save(issue_service, issue_repo):
-    with pytest.raises(ValidationError, match=&quot;Location&quot;):
-        issue_service.create_issue(&quot;USR-STU-01&quot;, &quot;   &quot;, &quot;Projector bulb burnt out.&quot;)
-    assert issue_repo.count() == 0
-
-# Real RED Output:
-FAILED test_create_issue_rejects_empty_location_without_partial_save
-E   NotImplementedError: Cycle 1: create_issue not implemented yet
-============================== 6 failed in 0.15s ==============================
-# GREEN -&gt; 6 passed in 0.02s | REFACTOR (extracted IssueValidator for SRP) -&gt; 6 passed in 0.03s</pre>
-    <p><strong>Refactor:</strong> Extracted inline location/description/photo/EXIF checks from <code>create_issue()</code> into a dedicated <code>IssueValidator</code> class (<code>services/validation.py</code>) to uphold <strong>SRP</strong> while all 6 tests stayed green.</p>
-
-    <h3>Cycle 2 — Role-Based Issue Assignment &amp; Technician Eligibility (F4, N1)</h3>
-    <pre># Cycle 2 Test (written first):
-def test_assignment_rejects_non_technician_or_inactive_technician(issue_service):
-    issue = issue_service.create_issue(&quot;USR-STU-01&quot;, &quot;Auditorium&quot;, &quot;Microphone jack hums.&quot;)
-    with pytest.raises(InvalidAssigneeError, match=&quot;active Technician&quot;):
-        issue_service.assign_issue(issue.issue_id, &quot;USR-FAC-01&quot;, &quot;USR-TECH-INACTIVE&quot;)
-
-# Real RED Output:  ========================= 4 failed, 6 passed in 0.16s =========================
-# GREEN -&gt; 10 passed in 0.04s | REFACTOR (extracted _validate_active_technician, _append_history) -&gt; 10 passed in 0.02s</pre>
-    <p><strong>Refactor:</strong> Extracted entity lookup, active-technician eligibility, audit-history recording, and notification helpers (<code>_get_issue_or_raise</code>, <code>_validate_active_technician</code>, <code>_append_history</code>, <code>_notify</code>), eliminating duplication before Cycle 3.</p>
-
-    <h3>Cycle 3 — Controlled Lifecycle Transitions, Ownership &amp; Mandatory Resolution Notes (F5, N1)</h3>
-    <pre># Cycle 3 Test (written first):
-def test_closing_issue_requires_non_empty_resolution_note(issue_service):
-    issue = issue_service.create_issue(&quot;USR-STU-01&quot;, &quot;Physics Lab P202&quot;, &quot;Gas valve stiff and leaking.&quot;, IssueCategory.SAFETY_HAZARD)
-    issue_service.assign_issue(issue.issue_id, &quot;USR-FAC-01&quot;, &quot;USR-TECH-01&quot;)
-    issue_service.update_status(issue.issue_id, &quot;USR-TECH-01&quot;, IssueStatus.IN_PROGRESS)
-    with pytest.raises(ValidationError, match=&quot;resolution note&quot;):
-        issue_service.update_status(issue.issue_id, &quot;USR-TECH-01&quot;, IssueStatus.CLOSED, resolution_note=&quot;  &quot;)
-
-# Real RED Output:  ======================== 5 failed, 10 passed in 0.20s =========================
-# GREEN (if/elif checks) -&gt; 15 passed in 0.04s
-# REFACTOR (declarative ALLOWED_TECHNICIAN_TRANSITIONS map for OCP) -&gt; 15 passed in 0.05s</pre>
-    <p><strong>Refactor:</strong> Replaced hard-coded <code>if/elif</code> branches with the declarative <code>ALLOWED_TECHNICIAN_TRANSITIONS</code> map and <code>_assert_valid_transition()</code> helper to uphold <strong>OCP</strong> and match Figure 11 exactly.</p>
-
-    <h3>Cycle 4 — Privacy-Scoped Access, Admin Statistics &amp; SQLite Repository Proof (F3, F6, N1, N2)</h3>
-    <pre># Cycle 4 Test (written first):
-def test_reporter_can_view_only_their_own_reports_and_cannot_access_others(issue_service):
-    issue_a = issue_service.create_issue(&quot;USR-STU-01&quot;, &quot;Eng B104&quot;, &quot;Whiteboard tray detached.&quot;)
-    issue_b = issue_service.create_issue(&quot;USR-STU-02&quot;, &quot;Elec E201&quot;, &quot;Bench outlet has no power.&quot;)
-    assert [i.issue_id for i in issue_service.get_my_issues(&quot;USR-STU-01&quot;)] == [issue_a.issue_id]
-    with pytest.raises(AuthorizationError, match=&quot;not authorized&quot;):
-        issue_service.get_issue_for_user(issue_b.issue_id, &quot;USR-STU-01&quot;)
-
-# Real RED Output:  ======================== 3 failed, 15 passed in 0.22s =========================
-# GREEN -&gt; 18 passed in 0.06s | REFACTOR + EXIF/Boundary Tests + SQLite Integration -&gt; 24 passed (94.4% coverage)</pre>
-
-    <h2>5.3 Final Verbatim Test &amp; Code Coverage Execution Output</h2>
-    <p>Running the single-command test and coverage runner (<code>python run_tests_with_coverage.py</code> or <code>pytest --cov=thksolver --cov-report=term-missing</code>; see <code>tdd/README.txt</code>) produced <strong>24/24 passed</strong> and <strong>94.4% statement coverage</strong> (full verbatim output archived in <code>tdd/final_test_output.txt</code>):</p>
-    <pre>============================= test session starts =============================
-collected 24 items (20 unit tests in test_tdd_issue_lifecycle.py + 4 integration tests)
-... [24/24 PASSED — full line-by-line log in tdd/final_test_output.txt] ...
-============================= 24 passed in 1.40s ==============================
-
----------- coverage: thksolver (stdlib trace, term-missing) ----------
-Name                                          Stmts   Miss   Cover   Missing
-------------------------------------------------------------------------------
-src/thksolver/__init__.py                         1      0    100%   
-src/thksolver/models/__init__.py                  6      0    100%   
-src/thksolver/models/enums.py                    25      0    100%   
-src/thksolver/models/exceptions.py               13      0    100%   
-src/thksolver/models/issue.py                    42      0    100%   
-src/thksolver/models/user.py                     32      0    100%   
-src/thksolver/repositories/__init__.py            5      0    100%   
-src/thksolver/repositories/base.py               25      0    100%   
-src/thksolver/repositories/in_memory.py          45      5     89%   32-35, 40
-src/thksolver/repositories/sqlite_repo.py       126     20     84%   52-58, 121-125, 128-132, 136-138
-src/thksolver/services/__init__.py                5      0    100%   
-src/thksolver/services/issue_service.py         190      8     96%   55, 92, 164, 194, 206, 208, 210, 226
-src/thksolver/services/notification.py           25      0    100%   
-src/thksolver/services/validation.py             48      0    100%   
-------------------------------------------------------------------------------
-TOTAL                                           588     33   94.4%</pre>
-    <p><strong>Coverage Analysis:</strong> <code>validation.py</code> (including EXIF rejection and max-length bounds), all domain models, repository ABCs, and <code>notification.py</code> reach <strong>100% coverage</strong>; the remaining 33/588 uncovered lines are secondary <code>list_by_technician</code> queries and optional <code>None</code>-department SQL branches—confirming 100% of core safety, RBAC, EXIF, and state-transition paths are exercised.</p>
-
+    <p><strong>State Machine Engineering Link:</strong> Assignment requires Facilities Staff, an active Technician and OPEN status. Technicians may advance only their own assigned ticket. The rejection note explicitly blocks skipped states, reopening and reassignment; these rules are exercised by the regression tests.</p>
+    <h2>5.2 Documented Red–Green–Refactor Cycles</h2>
+    <p>The original four cycles are retained in <code>tdd/tdd_cycles_evidence.txt</code> as the historical record. The review added three independently executed cycles, with actual failing tests, Green implementations and refactoring below. Complete source: <code>tests/test_regression_review.py</code>; original RED log and cycle-specific GREEN/REFACTOR outputs in <code>tdd/review_*.txt</code>.</p>
+    <h3>Review Cycle 1 — Prevent non-OPEN assignment (F4, N1)</h3>
+    <pre>RED — test_assignment_requires_open_status
+with pytest.raises(InvalidStateTransitionError):
+    issue_service.assign_issue(issue.issue_id, "USR-FAC-01", "USR-TECH-02")
+# Test runs once after ASSIGNED and once after IN_PROGRESS.
+# Initial implementation accepted reassignment; test FAILED.
+GREEN — in assign_issue:
+if issue.status != IssueStatus.OPEN:
+    raise InvalidStateTransitionError("Only OPEN issues may be assigned.")</pre>
+    <p><strong>Refactor:</strong> Extracted <code>_assert_open_for_assignment(status)</code> and reused it from <code>assign_issue()</code>. GREEN: 1 passed; REFACTOR: 1 passed.</p>
+    <h3>Review Cycle 2 — Restrict departmental statistics (F6, N1)</h3>
+    <pre>RED — test_admin_statistics_are_scoped_to_own_department
+assert issue_service.get_department_statistics("USR-ADM-01").total_issues == 1
+with pytest.raises(AuthorizationError):
+    issue_service.get_department_statistics("USR-ADM-01", "Electrical Engineering")
+# Initially returned both departments; FAILED.
+GREEN — in get_department_statistics:
+if department is not None and department != actor.department:
+    raise AuthorizationError("Administrators may view only their own department.")
+department = actor.department</pre>
+    <p><strong>Refactor:</strong> Extracted <code>_statistics_department(actor, requested)</code> to apply the policy before repository access. GREEN: 1 passed; REFACTOR: 1 passed.</p>
+  </section>
+  <section class="page-break">
+    <h3>Review Cycle 3 — Private reports and reporter role (F1, F3, N1)</h3>
+    <pre>RED — test_admin_cannot_access_private_issue_details
+with pytest.raises(AuthorizationError):
+    issue_service.get_issue_for_user(issue.issue_id, "USR-ADM-01")
+RED — test_non_reporter_cannot_create_issue
+with pytest.raises(AuthorizationError):
+    issue_service.create_issue(actor, "Room B204", "Projector is broken.")
+# Both tests FAILED before correction.
+GREEN — User.can_report_issue:
+return self.is_active and self.role == UserRole.STUDENT_STAFF
+# In _can_view_issue: deny ADMINISTRATOR; permit Facilities Staff.
+# In get_my_issues: require actor.can_report_issue().</pre>
+    <p><strong>Refactor:</strong> Consolidated the reporter fallback into <code>return actor.can_report_issue() and issue.reporter_id == actor.user_id</code>, removing the separate admin branch. GREEN: 2 passed; REFACTOR: 2 passed.</p>
+    <p><strong>Additional N4 regression:</strong> <code>test_sqlite_write_failure_rolls_back</code> creates an SQLite trigger that aborts an INSERT, verifies the error, reconnects and checks that the existing issue remains and no additional row was saved. Passed before and after the fixes.</p>
+    <h2>5.3 Final Test and Coverage Output</h2>
+    <p>Executed the actual suite using <code>python -m pytest --cov=thksolver --cov-report=term-missing -v</code> (Python 3.12, pytest 9.2). The full unedited execution output is in <code>tdd/final_test_output.txt</code>. The final coverage tool is coverage.py via pytest-cov; historical stdlib-trace numbers are not directly comparable.</p>
+<pre>collected 29 items (24 unit + 5 integration)
+Name                                        Stmts   Miss  Cover   Missing
+-------------------------------------------------------------------------
+src/thksolver/__init__.py                       0      0   100%
+src/thksolver/models/__init__.py                5      0   100%
+src/thksolver/models/enums.py                  24      0   100%
+src/thksolver/models/exceptions.py              6      0   100%
+src/thksolver/models/issue.py                  41      0   100%
+src/thksolver/models/user.py                   31      0   100%
+src/thksolver/repositories/__init__.py          4      0   100%
+src/thksolver/repositories/base.py             22      0   100%
+src/thksolver/repositories/in_memory.py        33      2    94%   32, 40
+src/thksolver/repositories/sqlite_repo.py      50      5    90%   121-125, 128-132, 136
+src/thksolver/services/__init__.py              4      0   100%
+src/thksolver/services/issue_service.py       134      3    98%   212, 216, 237
+src/thksolver/services/notification.py         17      0   100%
+src/thksolver/services/validation.py           42      0   100%
+-------------------------------------------------------------------------
+TOTAL                                         413     10    98%
+======================== 29 passed, 1 warning in 0.38s =========================</pre>
+<p><strong>Coverage scope:</strong> 98% statement coverage is not proof of complete behavior or security. Separate Chromium checks passed for EXIF removal, OPEN-only assignment and own-department dashboards (browser_review_output.txt). The browser prototype retains only the sanitized preview and mock filename; no real upload is performed. Physical camera, full accessibility audit, API/OIDC and real storage remain planned.</p>
     <div class="callout callout-warn">
       <h3 style="margin-top:0;">5.4 Remaining Risk After All Tests Pass</h3>
-      <p style="margin-bottom:0;">Even with 24/24 tests passing at 94.4% statement coverage, a critical <strong>concurrency and authentication-boundary risk</strong> remains: our TDD suite tests single-threaded calls where <code>actor_id</code> is passed directly into <code>IssueService</code>. In production, <strong>(a) Race Conditions</strong> — two Facilities Office staff assigning the same <code>OPEN</code> issue simultaneously across web workers could overwrite each other unless database-level optimistic locking (version column / <code>WHERE status = 'OPEN'</code>) is enforced; and <strong>(b) Forged Identity Claims</strong> — if <code>AuthMiddleware</code> fails to cryptographically verify OIDC JWT signatures before forwarding <code>actor_id</code>, service-level RBAC can be bypassed. Mitigation requires PostgreSQL concurrency integration tests and OIDC middleware security testing before release.</p>
+      <p style="margin-bottom:0;">Even with 29/29 tests passing at 98% statement coverage, a critical <strong>concurrency and authentication-boundary risk</strong> remains: our TDD suite tests single-threaded calls where <code>actor_id</code> is passed directly into <code>IssueService</code>. In production, <strong>(a) Race Conditions</strong> — two Facilities Office staff assigning the same <code>OPEN</code> issue simultaneously across web workers could overwrite each other unless database-level optimistic locking (version column / <code>WHERE status = 'OPEN'</code>) is enforced; and <strong>(b) Forged Identity Claims</strong> — if <code>AuthMiddleware</code> fails to cryptographically verify OIDC JWT signatures before forwarding <code>actor_id</code>, service-level RBAC can be bypassed. Mitigation requires PostgreSQL concurrency integration tests and OIDC middleware security testing before release.</p>
     </div>
   </section>
 
@@ -866,7 +845,7 @@ TOTAL                                           588     33   94.4%</pre>
         <tr><td>4</td><td>Are inheritance relationships and association multiplicities accurate?</td><td>Pass</td><td>Verified <code>User</code> subclasses and <code>1..*</code> / <code>0..1</code> multiplicities on <code>Issue</code>.</td></tr>
         <tr><td>5</td><td>Does the design enforce photo privacy (EXIF stripping) from N1/ethics analysis?</td><td><strong>Defect</strong></td><td><em>Defect D3:</em> Draft <code>PhotoAttachment</code> lacked an EXIF flag. <strong>Fixed:</strong> Added <code>exif_stripped: bool</code> and enforced validation in <code>IssueValidator.validate_photo()</code>.</td></tr>
         <tr><td>6</td><td>Does the class model capture technician closure accountability (F5)?</td><td><strong>Defect</strong></td><td><em>Defect D4:</em> Draft <code>Issue</code> lacked <code>resolution_note</code> and <code>closed_at</code>, blocking F6 repair-time stats. <strong>Fixed:</strong> Added both fields plus <code>StatusHistoryEntry</code>.</td></tr>
-        <tr><td>7</td><td>Do method names in the class diagram match the actual Python TDD codebase?</td><td>Pass</td><td>Cross-checked every method signature in Figure 4 against <code>tdd/src/thksolver/</code>.</td></tr>
+        <tr><td>7</td><td>Do method names in the class diagram match the actual Python TDD codebase?</td><td>Pass</td><td>Core methods checked against <code>tdd/src/thksolver/</code>; REST controller/middleware are planned design classes.</td></tr>
         <tr><td>8</td><td>Is every Phase 1 MUST requirement supported by at least one class method?</td><td>Pass</td><td>Confirmed 100% F1–F6 and N1–N4 traceability (Table 5).</td></tr>
       </tbody>
     </table>
@@ -874,14 +853,14 @@ TOTAL                                           588     33   94.4%</pre>
     <h2 style="margin:6px 0 3px;">6.2 Software Quality Attributes in ThkSolver</h2>
     <div class="two-col" style="font-size:8.2pt;">
       <ul style="margin:1px 0 4px;">
-        <li><strong>Correctness:</strong> Declarative transition maps, role predicates, and 24 pytest tests (94.4% coverage; 100% on <code>validation.py</code>).</li>
+        <li><strong>Correctness:</strong> Declarative transition maps, role predicates, and 29 pytest tests (98% coverage; 100% on <code>validation.py</code>).</li>
         <li><strong>Reliability:</strong> Pre-save <code>IssueValidator</code> + SQLite transactions guarantee zero partial saves (N4).</li>
         <li><strong>Maintainability:</strong> 4-layer separation, SRP, and Repository Pattern isolate DB &amp; UI changes.</li>
       </ul>
       <ul style="margin:1px 0 4px;">
         <li><strong>Usability:</strong> WCAG 2.1 AA contrast, keyboard/ARIA support, live camera + fallback, 1-page help (N3).</li>
-        <li><strong>Security:</strong> University SSO (zero local passwords), RBAC guards, and MIME/size upload allowlists (N1).</li>
-        <li><strong>Performance:</strong> Lightweight layered Python core + indexed lookups keep latency &lt; 2 s (N2).</li>
+        <li><strong>Security:</strong> Planned University SSO (zero local passwords), implemented core RBAC guards, and MIME/size upload allowlists (N1).</li>
+        <li><strong>Performance:</strong> Lightweight layered Python core + local lookups keep measured test latency &lt; 2 s (N2).</li>
       </ul>
     </div>
 
@@ -892,7 +871,7 @@ TOTAL                                           588     33   94.4%</pre>
         <tr><th style="width:23%">Ethical / Privacy Risk</th><th style="width:39%">Architectural &amp; Design Safeguard</th><th style="width:38%">Enforcing ThkSolver Component</th></tr>
       </thead>
       <tbody>
-        <tr><td><strong>EXIF &amp; GPS Location Leakage in Live / Uploaded Photos</strong></td><td>Live <code>getUserMedia</code> captures re-encode via HTML5 <code>&lt;canvas&gt;</code> (stripping EXIF headers) and immediately stop all webcam tracks (<code>track.stop()</code>); backend rejects any attachment lacking <code>exif_stripped=True</code>.</td><td><code>prototype/index.html</code> (<code>openLiveCamera</code>, <code>snapLiveCamera</code>, <code>closeLiveCamera</code>) + <code>IssueValidator.validate_photo()</code></td></tr>
+        <tr><td><strong>EXIF &amp; GPS Location Leakage in Live / Uploaded Photos</strong></td><td>Live and uploaded images re-encode via HTML5 <code>&lt;canvas&gt;</code> (stripping EXIF headers) and immediately stop all webcam tracks (<code>track.stop()</code>); backend validates the metadata flag, not image bytes; server-side verification is planned.</td><td><code>prototype/index.html</code> (<code>openLiveCamera</code>, <code>snapLiveCamera</code>, <code>handlePhotoFile</code>, <code>closeLiveCamera</code>) + <code>IssueValidator.validate_photo()</code></td></tr>
         <tr><td><strong>Bystander Faces &amp; Sensitive Classroom Content</strong></td><td>UI displays an explicit framing warning before live camera activation (frame only equipment, avoid faces/IDs); photo step remains optional; Media Store ingestion boundary supports optional face-blurring pre-processing, short-lived signed URLs (Facilities Staff &amp; assigned Technician only), and 90-day post-closure auto-deletion.</td><td>Report Issue UI (<code>#photo-privacy-note</code>) + C4 Container <strong>Photo Media Store</strong> access-control &amp; retention policy</td></tr>
         <tr><td><strong>Reporter Identity &amp; Admin Report Security (RBAC)</strong></td><td>Strict UI + service-layer RBAC isolation: Students access only <em>Report an Issue</em> &amp; <em>My Reports</em> (never peer reports or ops queues); only authenticated Department Administrators access <em>Admin Reports (Maintenance Analytics)</em>, which returns anonymized counts/averages without reporter emails.</td><td><code>prototype/index.html</code> (<code>authenticate</code>, <code>switchView</code> RBAC guard) + <code>IssueService._can_view_issue()</code> + <code>DepartmentStatistics</code></td></tr>
         <tr><td><strong>Zero Real Credentials &amp; Safety Accountability</strong></td><td>Production delegates login to University OIDC/SSO (zero stored passwords); prototype uses exclusively synthetic mock demo accounts (no real personal data or passwords). Immutable <code>StatusHistoryEntry</code> + resolution notes prevent silent hazard closure.</td><td><code>AuthMiddleware</code> (OIDC) + <code>DEMO_ACCOUNTS</code> (mock only) + <code>IssueService.update_status()</code></td></tr>
@@ -921,7 +900,7 @@ TOTAL                                           588     33   94.4%</pre>
     </table>
 
     <h2>7.2 Configuration Items (CIs), Baseline &amp; Version Scheme</h2>
-    <p>Project artifacts are versioned in Git/GitHub using <strong>Semantic Versioning (<code>MAJOR.MINOR.PATCH</code>)</strong> with signed baseline tags: <strong><code>v1.0.0-phase1</code></strong> (Phase 1 Baseline) and <strong><code>v2.3.0-phase2</code></strong> (Phase 2 Design, TDD, Coverage, Live Camera &amp; RBAC Baseline).</p>
+    <p>Git/GitHub uses Semantic Versioning (<code>MAJOR.MINOR.PATCH</code>). Proposed Phase 1 baseline: <code>v1.0.0-phase1</code>; the existing <code>v2.3.0-phase2</code> tag points to the historical baseline, not this revision. After peer approval, create a new annotated <code>v2.3.1-phase2</code> tag on the reviewed commit; signing and branch protection are planned controls.</p>
 
     <table>
       <thead>
@@ -929,7 +908,7 @@ TOTAL                                           588     33   94.4%</pre>
       </thead>
       <tbody>
         <tr><td><strong>CI-01</strong></td><td>Phase 2 Technical Report</td><td><code>report.pdf</code></td><td>PDF</td><td>All Members</td></tr>
-        <tr><td><strong>CI-02</strong></td><td>C4 &amp; UML Diagrams</td><td><code>diagrams/*.svg, *.mmd</code></td><td>SVG / Mermaid</td><td>Pınar Çilek</td></tr>
+        <tr><td><strong>CI-02</strong></td><td>C4 &amp; UML Diagrams</td><td><code>diagrams/*.svg, *.drawio</code></td><td>SVG / Draw.io</td><td>Pınar Çilek</td></tr>
         <tr><td><strong>CI-03</strong></td><td>Core Python Source Code</td><td><code>tdd/src/thksolver/**/*.py</code></td><td>Python 3.11</td><td>Zeynep Naz Yüksel</td></tr>
         <tr><td><strong>CI-04</strong></td><td>Test Suite, Coverage &amp; Logs</td><td><code>tdd/tests/*.py</code>, <code>final_test_output.txt</code></td><td>pytest / TXT</td><td>Zeynep N. Yüksel &amp; Pınar Çilek</td></tr>
         <tr><td><strong>CI-05</strong></td><td>Interactive UI Prototype</td><td><code>prototype/index.html</code>, <code>screens/*.png</code></td><td>HTML / PNG</td><td>Zeynep Bahar Arık</td></tr>
@@ -944,8 +923,8 @@ TOTAL                                           588     33   94.4%</pre>
     </figure>
 
     <ul>
-      <li><strong>Workflow-to-Decision Mapping (Figure 12):</strong> (1) <em>Traceability:</em> Every change starts as a GitHub Issue referencing affected CI IDs (<code>CI-01..CI-05</code>); (2) <em>Risk Control:</em> Owner writes an Impact Analysis covering requirements, RBAC/privacy, and tests; (3) <em>Governance:</em> Team acts as Change Control Board (CCB), requiring &ge; 2 member approvals; (4) <em>Automated Quality Gate:</em> Short-lived branches (<code>feat/*</code>, <code>fix/*</code>) merge into <code>develop</code> only via Pull Request after peer review and passing 24/24 <code>pytest</code> + coverage CI checks; (5) <em>Baseline Freeze:</em> Releases merge to protected <code>main</code> with an annotated SemVer tag.</li>
-      <li><strong>Release Rollback Trigger &amp; 5-Step Procedure (Red Dashed Path in Fig. 12):</strong> Triggered immediately if smoke tests fail, critical RBAC/data-loss errors appear, or submission latency exceeds 2 s (N2). <strong>Steps:</strong> (1) enable maintenance banner to pause writes; (2) execute <code>git revert -m 1 &lt;merge-sha&gt;</code> on <code>main</code> (preserving immutable audit history) and redeploy the last verified green SemVer tag; (3) if a DB schema migration ran, restore the pre-release DB snapshot or run the tested downward migration; (4) run the single-command <code>pytest</code> smoke suite; and (5) open a Corrective Change Request for root-cause analysis.</li>
+      <li><strong>Workflow-to-Decision Mapping (Figure 12):</strong> (1) <em>Traceability:</em> Every change starts as a GitHub Issue referencing affected CI IDs (<code>CI-01..CI-05</code>); (2) <em>Risk Control:</em> Owner writes an Impact Analysis covering requirements, RBAC/privacy, and tests; (3) <em>Governance:</em> Team acts as Change Control Board (CCB), requiring &ge; 2 member approvals; (4) <em>Automated Quality Gate:</em> Short-lived branches (<code>feat/*</code>, <code>fix/*</code>) merge into <code>develop</code> only via Pull Request after peer review and passing 29/29 <code>pytest</code> + coverage CI checks; (5) <em>Baseline Freeze:</em> Releases merge to protected <code>main</code> with an annotated SemVer tag.</li>
+      <li><strong>Release Rollback Trigger &amp; 5-Step Procedure (Rollback Path in Fig. 12):</strong> Triggered immediately if smoke tests fail, critical RBAC/data-loss errors appear, or submission latency exceeds 2 s (N2). <strong>Steps:</strong> (1) enable maintenance banner to pause writes; (2) execute <code>git revert -m 1 &lt;merge-sha&gt;</code> on <code>main</code> (preserving immutable audit history) and redeploy the last verified green SemVer tag; (3) if a DB schema migration ran, restore the pre-release DB snapshot or run the tested downward migration; (4) run the single-command <code>pytest</code> smoke suite; and (5) open a Corrective Change Request for root-cause analysis.</li>
     </ul>
   </section>
 
@@ -962,7 +941,7 @@ TOTAL                                           588     33   94.4%</pre>
       <tbody>
         <tr><td><strong>Batın Berk Fırat</strong><br/><code>220444047</code></td><td>Section 1 (Scope &amp; stakeholders), Section 2 (Process model justification &amp; iteration plan), Section 5 (Risk register drafting).</td><td>Section 1 (Layered Architecture, NFR &amp; Component decisions), Section 2 (Class mapping, SOLID analysis, Repository Pattern), Section 6 (Checklist inspection, Quality &amp; Privacy by Design), Section 7 (Maintenance, CM &amp; Rollback).</td></tr>
         <tr><td><strong>Zeynep Bahar Arık</strong><br/><code>220444080</code></td><td>Section 3 (Functional &amp; non-functional requirements, structured specification, assumptions &amp; constraints), Section 4 (5-check requirements validation).</td><td>Section 3 (Accessible WCAG AA HTML5 prototype, live camera + fallback, RBAC login, WCAG evidence &amp; 1-page Help).</td></tr>
-        <tr><td><strong>Zeynep Naz Yüksel</strong><br/><code>220444021</code></td><td>Section 7 (Phase 1 wireframe UI prototype, external 3-role usability evaluation, revision log).</td><td>Section 5 (Python TDD core across 4 Red-Green-Refactor cycles, 24 pytest tests, 94.4% coverage, SQLite repo), Section 4.1 (Test levels).</td></tr>
+        <tr><td><strong>Zeynep Naz Yüksel</strong><br/><code>220444021</code></td><td>Section 7 (Phase 1 wireframe UI prototype, external 3-role usability evaluation, revision log).</td><td>Section 5 (Python TDD core across 4 Red-Green-Refactor cycles, 29 pytest tests, 98% coverage, SQLite repo), Section 4.1 (Test levels).</td></tr>
         <tr><td><strong>Pınar Çilek</strong><br/><code>230444081</code></td><td>Section 6 (System models &amp; diagrams: Context, Use Case, Sequence, Issue Lifecycle State &amp; Domain Class).</td><td>System &amp; architecture diagrams (C4 Levels 1–3, UML Design Class Diagram, Issue State Machine, Change Control Workflow), Section 4.2–4.3 (Test Cases TC-01–TC-12 &amp; RTM).</td></tr>
       </tbody>
     </table>
@@ -971,7 +950,7 @@ TOTAL                                           588     33   94.4%</pre>
     <p>In line with our Incremental Development model and Git Change Control workflow (Section 7.3), no single artifact entered the <code>v2.3.0-phase2</code> baseline without peer verification across layers:</p>
     <ul>
       <li><strong>Architecture &harr; Diagrams &amp; Design Alignment:</strong> Batın Berk Fırat, Zeynep Bahar Arık, and Pınar Çilek jointly inspected Figure 4 against Figures 1–3 using the 8-item checklist (Section 6.1), eliminating a layer-skipping arrow and adding <code>exif_stripped</code>, <code>closed_at</code>, and <code>resolution_note</code> before implementation froze.</li>
-      <li><strong>Design &harr; Code &amp; Test Parity:</strong> Zeynep Naz Yüksel, Zeynep Bahar Arık, and Pınar Çilek verified that every Python class, ABC signature, and exception in <code>tdd/src/thksolver/</code> matched Figure 4, Figure 11, and the RTM (Table 5), then executed all 24 automated unit/integration tests (94.4% statement coverage).</li>
+      <li><strong>Design &harr; Code &amp; Test Parity:</strong> Zeynep Naz Yüksel, Zeynep Bahar Arık, and Pınar Çilek reviewed core class and workflow alignment against Figure 4, Figure 11, and the RTM (Table 5). The post-review suite now contains 29 passing automated unit/integration tests (98% statement coverage).</li>
       <li><strong>UI Prototype &harr; Requirements Traceability:</strong> Zeynep Bahar Arık and Batın Berk Fırat audited WCAG 2.1 AA contrast ratios, keyboard navigation, PC/mobile <code>getUserMedia</code> camera fallback, and 4-role RBAC isolation against F1–F6 and N1–N4 before generating the final archive.</li>
     </ul>
     <div class="callout callout-ok">
@@ -986,7 +965,7 @@ TOTAL                                           588     33   94.4%</pre>
 
     <h2>What Worked Well</h2>
     <ul>
-      <li><strong>Abstract Interfaces &amp; TDD Accelerated Confidence:</strong> Isolating <code>IssueRepository</code> and <code>NotificationService</code> behind Python ABCs enabled all 20 unit tests to run in 0.06 seconds with zero database setup, while the exact same <code>IssueService</code> passed SQLite persistence tests unchanged (24/24 passed, 94.4% coverage).</li>
+      <li><strong>Abstract Interfaces &amp; TDD Accelerated Confidence:</strong> Isolating <code>IssueRepository</code> and <code>NotificationService</code> behind Python ABCs enabled all 24 unit tests to run with zero database setup, while the exact same <code>IssueService</code> passed SQLite persistence tests unchanged (29/29 passed, 98% coverage).</li>
       <li><strong>Formal Checklist Inspections Caught Real Defects:</strong> Informal proofreading missed four concrete design defects in our early class diagram—missing <code>exif_stripped</code>, <code>closed_at</code>, and <code>resolution_note</code> fields plus a controller-to-repository shortcut. Applying a structured 8-point checklist (Section 6.1) caught all four before coding locked them in.</li>
       <li><strong>Privacy-by-Design Forced Better Architecture:</strong> Treating photo EXIF stripping, RBAC screen isolation, and anonymized department analytics as architectural constraints—rather than late UI banners—resulted in cleaner separation of concerns and verifiable safeguards in both <code>IssueValidator</code> and <code>prototype/index.html</code>.</li>
     </ul>
@@ -1006,7 +985,7 @@ TOTAL                                           588     33   94.4%</pre>
         <tr><th style="width:8%">Risk ID</th><th style="width:24%">Open Risk Description</th><th style="width:13%">Likelihood / Impact</th><th style="width:37%">Current Status &amp; Next Mitigation Step</th><th style="width:18%">Owner</th></tr>
       </thead>
       <tbody>
-        <tr><td><strong>R-01</strong></td><td>Concurrent assignment race condition when two Facilities staff assign the same <code>OPEN</code> ticket simultaneously across web workers.</td><td>Medium / High</td><td><strong>Open:</strong> Single-threaded TDD suite passes (94.4% cov.), but optimistic DB locking (<code>version</code> column / <code>WHERE status='OPEN'</code>) is required in PostgreSQL integration.</td><td>Zeynep Naz Yüksel</td></tr>
+        <tr><td><strong>R-01</strong></td><td>Concurrent assignment race condition when two Facilities staff assign the same <code>OPEN</code> ticket simultaneously across web workers.</td><td>Medium / High</td><td><strong>Open:</strong> Single-threaded TDD suite passes (98% cov.), but optimistic DB locking (<code>version</code> column / <code>WHERE status='OPEN'</code>) is required in PostgreSQL integration.</td><td>Zeynep Naz Yüksel</td></tr>
         <tr><td><strong>R-02</strong></td><td>OIDC SSO middleware misconfiguration or token replay bypassing service-level RBAC guards.</td><td>Low / Critical</td><td><strong>Open:</strong> <code>IssueService</code> guards are unit-tested, but real University SSO JWT signature verification needs staging penetration testing.</td><td>Batın Berk Fırat</td></tr>
         <tr><td><strong>R-03</strong></td><td>Bystander faces or sensitive classroom text visible inside live-captured photos even after EXIF/GPS stripping.</td><td>Medium / High</td><td><strong>Partially Mitigated:</strong> Live framing warning, EXIF strip, signed URLs &amp; 90-day purge are designed; automated face-blurring hook remains Phase 3 work.</td><td>Zeynep Bahar Arık</td></tr>
         <tr><td><strong>R-04</strong></td><td>Low adoption by maintenance technicians on mobile devices in campus basements with weak Wi-Fi.</td><td>Medium / Medium</td><td><strong>Open:</strong> Responsive mobile UI + live camera capture are built, but offline queue caching (PWA service worker) is deferred beyond Phase 2.</td><td>Pınar Çilek</td></tr>
@@ -1031,7 +1010,7 @@ TOTAL                                           588     33   94.4%</pre>
     </ol>
 
     <h2>External &amp; Borrowed Assets</h2>
-    <p>No third-party templates, external icon packs, proprietary UI kits, or external code libraries were copied into this submission. The ThkSolver brand logo (<code>prototype/assets/thksolver_logo_full.png</code> and monogram variants) is a project-specific team asset; all diagrams (SVG and Mermaid sources), the interactive HTML5/CSS3 UI prototype, and the Python/<code>pytest</code> TDD codebase were created specifically for ThkSolver using standard Python 3.11 library modules and <code>pytest</code>.</p>
+    <p>No third-party templates, external icon packs, proprietary UI kits, or external code libraries were copied into this submission. The ThkSolver brand logo (<code>prototype/assets/thksolver_logo_full.png</code> and monogram variants) is a project-specific team asset; all diagrams (SVG and Draw.io sources), the interactive HTML5/CSS3 UI prototype, and the Python/<code>pytest</code> TDD codebase were created specifically for ThkSolver using standard Python 3.11 library modules and <code>pytest</code>.</p>
 
     <h2>AI Tool Usage Disclosure (Per University Policy)</h2>
     <div class="callout">
@@ -1049,9 +1028,9 @@ TOTAL                                           588     33   94.4%</pre>
       </thead>
       <tbody>
         <tr><td><code>report.pdf</code></td><td>This complete Phase 2 academic report (20 pages, within the 20-page maximum).</td></tr>
-        <tr><td><code>prototype/index.html</code> &amp; <code>screens/</code></td><td>Interactive WCAG 2.1 AA HTML5 prototype (6 RBAC-isolated screens including live PC/mobile camera capture + desktop fallback and Department Admin Maintenance Reports) plus 6 exported PNG captures.</td></tr>
-        <tr><td><code>diagrams/</code></td><td>Vector SVG and matching editable Mermaid (<code>.mmd</code>) source files for all 6 diagrams (C4 Levels 1–3, UML Class Diagram, State Machine, and Change Control Workflow).</td></tr>
-        <tr><td><code>tdd/</code></td><td>Runnable Python 3.11 source (<code>src/thksolver/</code>), 24 <code>pytest</code> tests (<code>tests/</code>), single-command test+coverage runner (<code>run_tests_with_coverage.py</code>), <code>requirements.txt</code>, real RED/GREEN/REFACTOR log (<code>tdd_cycles_evidence.txt</code>), verbatim test &amp; 94.4% coverage output (<code>final_test_output.txt</code>), and <code>README.txt</code>.</td></tr>
+        <tr><td><code>prototype/index.html</code> &amp; <code>screens/</code></td><td>Interactive WCAG 2.1 AA HTML5 prototype (6 RBAC-isolated screens including live PC/mobile camera capture + desktop fallback and Department Admin Maintenance Reports) plus 6 exported PNG captures (Facilities and Admin refreshed after review).</td></tr>
+        <tr><td><code>diagrams/</code></td><td>Vector SVG and matching editable Draw.io (<code>.drawio</code>) source files for all 6 diagrams (C4 Levels 1–3, UML Class Diagram, State Machine, and Change Control Workflow).</td></tr>
+        <tr><td><code>tdd/</code></td><td>Runnable Python 3.11+ source (<code>src/thksolver/</code>), 29 <code>pytest</code> tests (<code>tests/</code>), single-command test+coverage runner (<code>run_tests_with_coverage.py</code>), <code>requirements.txt</code>, historical RED/GREEN/REFACTOR log, review cycle outputs (<code>tdd_cycles_evidence.txt</code>), verbatim 29-test &amp; 98% pytest-cov output (<code>final_test_output.txt</code>), and <code>README.txt</code>.</td></tr>
         <tr><td><code>README.md</code></td><td>Top-level setup, testing, and local prototype guide for the 4-student team.</td></tr>
       </tbody>
     </table>

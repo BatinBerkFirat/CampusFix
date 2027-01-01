@@ -1,0 +1,108 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="thk-c4-component" name="C4 Level 3 - Component Diagram">
+    <mxGraphModel dx="1565" dy="1385" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1130" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" connectable="0" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=21;fontStyle=1;fontColor=#000000;fontFamily=Helvetica;" value="ThkSolver — C4 Level 3 Component Diagram" vertex="1">
+          <mxGeometry height="40" width="1520" x="40" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="l1" connectable="0" parent="1" style="rounded=0;html=1;whiteSpace=wrap;fillColor=none;strokeColor=#000000;strokeWidth=1.1;dashed=1;dashPattern=6 4;align=left;verticalAlign=top;spacingLeft=12;spacingTop=9;fontSize=15;fontStyle=1;fontColor=#000000;fontFamily=Helvetica;" value="Layer 1 — Presentation / API Boundary" vertex="1">
+          <mxGeometry height="160" width="1510" x="45" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="l2" connectable="0" parent="1" style="rounded=0;html=1;whiteSpace=wrap;fillColor=none;strokeColor=#000000;strokeWidth=1.1;dashed=1;dashPattern=6 4;align=left;verticalAlign=top;spacingLeft=12;spacingTop=9;fontSize=15;fontStyle=1;fontColor=#000000;fontFamily=Helvetica;" value="Layer 2 — Business Logic Layer" vertex="1">
+          <mxGeometry height="265" width="1510" x="45" y="285" as="geometry" />
+        </mxCell>
+        <mxCell id="l3" connectable="0" parent="1" style="rounded=0;html=1;whiteSpace=wrap;fillColor=none;strokeColor=#000000;strokeWidth=1.1;dashed=1;dashPattern=6 4;align=left;verticalAlign=top;spacingLeft=12;spacingTop=9;fontSize=15;fontStyle=1;fontColor=#000000;fontFamily=Helvetica;" value="Layer 3 — Data Access Layer (Repository Pattern)" vertex="1">
+          <mxGeometry height="300" width="1510" x="45" y="590" as="geometry" />
+        </mxCell>
+        <mxCell id="l4" connectable="0" parent="1" style="rounded=0;html=1;whiteSpace=wrap;fillColor=none;strokeColor=#000000;strokeWidth=1.1;dashed=1;dashPattern=6 4;align=left;verticalAlign=top;spacingLeft=12;spacingTop=9;fontSize=15;fontStyle=1;fontColor=#000000;fontFamily=Helvetica;" value="Layer 4 — Database &amp;amp; External Infrastructure" vertex="1">
+          <mxGeometry height="165" width="1510" x="45" y="930" as="geometry" />
+        </mxCell>
+        <mxCell id="ctrl" parent="1" style="rounded=0;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=7;fontColor=#000000;strokeColor=#000000;strokeWidth=1.2;fillColor=#FFFFFF;fontSize=15;fontFamily=Helvetica;" value="&lt;b&gt;IssueController&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;REST endpoints, DTO parsing,&lt;br&gt;HTTP status mapping&lt;/span&gt;" vertex="1">
+          <mxGeometry height="85" width="380" x="135" y="135" as="geometry" />
+        </mxCell>
+        <mxCell id="auth" parent="1" style="rounded=0;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=7;fontColor=#000000;strokeColor=#000000;strokeWidth=1.2;fillColor=#FFFFFF;fontSize=15;fontFamily=Helvetica;" value="&lt;b&gt;AuthMiddleware&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;OIDC token verification and&lt;br&gt;current-user extraction&lt;/span&gt;" vertex="1">
+          <mxGeometry height="85" width="390" x="655" y="135" as="geometry" />
+        </mxCell>
+        <mxCell id="service" parent="1" style="rounded=0;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=7;fontColor=#000000;strokeColor=#000000;strokeWidth=1.2;fillColor=#FFFFFF;fontSize=15;fontFamily=Helvetica;" value="&lt;b&gt;IssueService&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;create_issue, assign_issue, update_status,&lt;br&gt;get_my_issues, get_department_statistics&lt;br&gt;RBAC and allowed status transitions&lt;/span&gt;" vertex="1">
+          <mxGeometry height="125" width="380" x="135" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="validator" parent="1" style="rounded=0;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=7;fontColor=#000000;strokeColor=#000000;strokeWidth=1.2;fillColor=#FFFFFF;fontSize=15;fontFamily=Helvetica;" value="&lt;b&gt;IssueValidator&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;Location, description, photo MIME / size,&lt;br&gt;EXIF checks and resolution notes&lt;/span&gt;" vertex="1">
+          <mxGeometry height="125" width="390" x="655" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="notification" parent="1" style="rounded=0;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=7;fontColor=#000000;strokeColor=#000000;strokeWidth=1.2;fillColor=#FFFFFF;fontSize=15;fontFamily=Helvetica;" value="&lt;span style=&quot;font-size:12px&quot;&gt;&amp;lt;&amp;lt;interface&amp;gt;&amp;gt;&lt;/span&gt;&lt;br&gt;&lt;b&gt;NotificationService&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;notify&lt;br&gt;SMTPNotifier /&lt;br&gt;InMemoryNotificationService&lt;/span&gt;" vertex="1">
+          <mxGeometry height="125" width="300" x="1175" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="irepo" parent="1" style="rounded=0;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=7;fontColor=#000000;strokeColor=#000000;strokeWidth=1.2;fillColor=#FFFFFF;fontSize=15;fontFamily=Helvetica;" value="&lt;span style=&quot;font-size:12px&quot;&gt;&amp;lt;&amp;lt;interface&amp;gt;&amp;gt;&lt;/span&gt;&lt;br&gt;&lt;b&gt;IssueRepository&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;save, get_by_id, list_by_reporter, list_all&lt;/span&gt;" vertex="1">
+          <mxGeometry height="90" width="380" x="135" y="650" as="geometry" />
+        </mxCell>
+        <mxCell id="urepo" parent="1" style="rounded=0;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=7;fontColor=#000000;strokeColor=#000000;strokeWidth=1.2;fillColor=#FFFFFF;fontSize=15;fontFamily=Helvetica;" value="&lt;span style=&quot;font-size:12px&quot;&gt;&amp;lt;&amp;lt;interface&amp;gt;&amp;gt;&lt;/span&gt;&lt;br&gt;&lt;b&gt;UserRepository&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;save, get_by_id&lt;/span&gt;" vertex="1">
+          <mxGeometry height="90" width="390" x="655" y="650" as="geometry" />
+        </mxCell>
+        <mxCell id="sqlite" parent="1" style="rounded=0;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=7;fontColor=#000000;strokeColor=#000000;strokeWidth=1.2;fillColor=#FFFFFF;fontSize=15;fontFamily=Helvetica;" value="&lt;b&gt;SQLiteIssueRepository&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;Transactional SQLite / DB-API persistence&lt;/span&gt;" vertex="1">
+          <mxGeometry height="85" width="380" x="135" y="785" as="geometry" />
+        </mxCell>
+        <mxCell id="db" parent="1" style="rounded=0;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=7;fontColor=#000000;strokeColor=#000000;strokeWidth=1.2;fillColor=#FFFFFF;fontSize=15;fontFamily=Helvetica;shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=14;" value="&lt;b&gt;Relational Database&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;Users, Issues, Status History&lt;/span&gt;" vertex="1">
+          <mxGeometry height="80" width="380" x="135" y="980" as="geometry" />
+        </mxCell>
+        <mxCell id="ext" parent="1" style="rounded=0;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=7;fontColor=#000000;strokeColor=#000000;strokeWidth=1.2;fillColor=#FFFFFF;fontSize=15;fontFamily=Helvetica;" value="&lt;b&gt;External Infrastructure&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;University SSO, Campus SMTP,&lt;br&gt;Campus Photo Storage&lt;/span&gt;" vertex="1">
+          <mxGeometry height="80" width="300" x="1175" y="980" as="geometry" />
+        </mxCell>
+        <mxCell id="auth_ctrl" edge="1" parent="1" source="auth" style="html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=classic;endFill=1;endSize=8;rounded=0;edgeStyle=none;labelBackgroundColor=#FFFFFF;fontColor=#000000;fontSize=13;align=center;verticalAlign=middle;fontFamily=Helvetica;dashed=1;dashPattern=5 4;exitX=0;exitY=0.5;exitPerimeter=1;entryX=1;entryY=0.5;entryPerimeter=1;" target="ctrl" value="Pass user context">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ctrl_service" edge="1" parent="1" source="ctrl" style="html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=classic;endFill=1;endSize=8;rounded=0;edgeStyle=none;labelBackgroundColor=#FFFFFF;fontColor=#000000;fontSize=13;align=center;verticalAlign=middle;fontFamily=Helvetica;exitX=0.5;exitY=1;exitPerimeter=1;entryX=0.5;entryY=0;entryPerimeter=1;" target="service" value="Calls service">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="52" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="svc_validator" edge="1" parent="1" source="service" style="html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=classic;endFill=1;endSize=8;rounded=0;edgeStyle=none;labelBackgroundColor=#FFFFFF;fontColor=#000000;fontSize=13;align=center;verticalAlign=middle;fontFamily=Helvetica;exitX=1;exitY=0.55;exitPerimeter=1;entryX=0;entryY=0.55;entryPerimeter=1;" target="validator" value="Validates input">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="svc_notification" edge="1" parent="1" source="service" style="html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=classic;endFill=1;endSize=8;rounded=0;edgeStyle=none;labelBackgroundColor=#FFFFFF;fontColor=#000000;fontSize=13;align=center;verticalAlign=middle;fontFamily=Helvetica;dashed=1;dashPattern=5 4;exitX=0.82;exitY=0;exitPerimeter=1;entryX=0.5;entryY=0;entryPerimeter=1;" target="notification" value="Uses notification interface">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-10" as="offset" />
+            <Array as="points">
+              <mxPoint x="446.6" y="340" />
+              <mxPoint x="1325" y="340" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="svc_irepo" edge="1" parent="1" source="service" style="html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=classic;endFill=1;endSize=8;rounded=0;edgeStyle=none;labelBackgroundColor=#FFFFFF;fontColor=#000000;fontSize=13;align=center;verticalAlign=middle;fontFamily=Helvetica;exitX=0.5;exitY=1;exitPerimeter=1;entryX=0.5;entryY=0;entryPerimeter=1;" target="irepo" value="Reads / saves issues">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="77" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="svc_urepo" edge="1" parent="1" source="service" style="html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=classic;endFill=1;endSize=8;rounded=0;edgeStyle=none;labelBackgroundColor=#FFFFFF;fontColor=#000000;fontSize=13;align=center;verticalAlign=middle;fontFamily=Helvetica;exitX=0.83;exitY=1;exitPerimeter=1;entryX=0.5;entryY=0;entryPerimeter=1;" target="urepo" value="Looks up users / roles">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-10" as="offset" />
+            <Array as="points">
+              <mxPoint x="450.4" y="570" />
+              <mxPoint x="850" y="570" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sqlite_irepo" edge="1" parent="1" source="sqlite" style="html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=classic;endFill=1;endSize=8;rounded=0;edgeStyle=none;labelBackgroundColor=#FFFFFF;fontColor=#000000;fontSize=13;align=center;verticalAlign=middle;fontFamily=Helvetica;dashed=1;dashPattern=5 4;exitX=0.5;exitY=0;exitPerimeter=1;entryX=0.5;entryY=1;entryPerimeter=1;" target="irepo" value="Implements">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="52" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sqlite_db" edge="1" parent="1" source="sqlite" style="html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=classic;endFill=1;endSize=8;rounded=0;edgeStyle=none;labelBackgroundColor=#FFFFFF;fontColor=#000000;fontSize=13;align=center;verticalAlign=middle;fontFamily=Helvetica;exitX=0.5;exitY=1;exitPerimeter=1;entryX=0.5;entryY=0;entryPerimeter=1;" target="db" value="SQL / DB-API">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="55" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="notif_ext" edge="1" parent="1" source="notification" style="html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=classic;endFill=1;endSize=8;rounded=0;edgeStyle=none;labelBackgroundColor=#FFFFFF;fontColor=#000000;fontSize=13;align=center;verticalAlign=middle;fontFamily=Helvetica;dashed=1;dashPattern=5 4;exitX=0.5;exitY=1;exitPerimeter=1;entryX=0.5;entryY=0;entryPerimeter=1;" target="ext" value="Sends email (SMTP)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="85" as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -372,7 +372,7 @@
         <tr><th>Action &amp; Business Rules</th><td>
           <ol style="margin:1px 0 1px;">
             <li>Resolve <code>actor_id</code> and <code>issue_id</code>; reject with <code>EntityNotFoundError</code> if either does not exist.</li>
-            <li><strong>Assignment Path (F4):</strong> Verify actor role is active <code>FACILITIES_STAFF</code>; verify issue is not already <code>CLOSED</code>; verify <code>technician_id</code> belongs to an <strong>active</strong> <code>TECHNICIAN</code>; set <code>status = ASSIGNED</code> and record history.</li>
+            <li><strong>Assignment Path (F4):</strong> Verify actor role is active <code>FACILITIES_STAFF</code>; verify issue is <code>OPEN</code>; verify <code>technician_id</code> belongs to an <strong>active</strong> <code>TECHNICIAN</code>; set <code>status = ASSIGNED</code> and record history.</li>
             <li><strong>Status Update Path (F5):</strong> Verify actor role is active <code>TECHNICIAN</code> <strong>and</strong> <code>issue.assigned_technician_id == actor_id</code>; verify <code>(current_status, target_status)</code> is in allowed set <code>{(ASSIGNED, IN_PROGRESS), (IN_PROGRESS, CLOSED)}</code>; reject skipped states or reopening <code>CLOSED</code>.</li>
             <li><strong>Closure Guard (Safety):</strong> When <code>target_status == CLOSED</code>, require trimmed <code>resolution_note</code> length &ge; 5 characters and stamp <code>closed_at = UTC now</code>.</li>
             <li>Commit updated issue and history atomically; dispatch notification only after commit succeeds.</li>
@@ -573,7 +573,7 @@
   <!-- ==================== PAGE 8: SECTION 6.1 CONTEXT MODEL ==================== -->
   <section class="page-break">
     <h1 class="sec-title">6. System Models <span class="owner-pill">Responsible: Pınar Çilek</span></h1>
-    <p>To capture both structural and behavioral perspectives consistently with Requirements <code>F1–F6</code> and <code>N1–N4</code>, we developed five models (vector <code>.svg</code> and editable Mermaid <code>.mmd</code> sources archived in <code>diagrams/</code>): Context Model, Use Case Diagram, Sequence Diagram, Domain Class Diagram, and Issue Lifecycle State Diagram.</p>
+    <p>To capture both structural and behavioral perspectives consistently with Requirements <code>F1–F6</code> and <code>N1–N4</code>, we developed five models (vector <code>.svg</code> and editable Draw.io <code>.drawio</code> sources archived in <code>diagrams/</code>): Context Model, Use Case Diagram, Sequence Diagram, Domain Class Diagram, and Issue Lifecycle State Diagram.</p>
 
     <h2>6.1 Context Model (<code>diagrams/context_model.svg</code>)</h2>
     <figure>
@@ -614,19 +614,21 @@
   <section class="page-break">
     <h2>6.3 Sequence Diagram — Main End-to-End Flow (<code>diagrams/sequence_report_issue.svg</code>)</h2>
     <figure>
-      <img class="diagram-svg" style="max-height:84mm; object-fit:contain;" src="../diagrams/sequence_report_issue.svg" alt="sequence report issue">
+      <img class="diagram-svg" style="max-height:226mm; object-fit:contain;" src="../diagrams/sequence_report_issue.svg" alt="sequence report issue">
 
       <figcaption>Figure 3. UML Sequence Diagram tracing a facility issue from submission and atomic validation through technician assignment and verified closure.</figcaption>
     </figure>
     <p><strong>Behavioral Alignment:</strong> Figure 3 demonstrates how synchronous pre-save validation enforces <code>N4</code> (no partial records) before committing an <code>OPEN</code> ticket and returning a tracking ID within two seconds (<code>N2</code>). Downstream, Facilities Office assignment (<code>F4</code>) and Technician updates (<code>F5</code>) pass through centralized workflow guards before persisting history and notifying stakeholders.</p>
 
+    </section>
+  <section class="page-break">
     <h2>6.4 Issue Lifecycle State Diagram (<code>diagrams/issue_state_diagram.svg</code>)</h2>
     <figure>
-      <img class="diagram-svg" style="max-height:46mm; object-fit:contain;" src="../diagrams/issue_state_diagram.svg" alt="issue state diagram">
+      <img class="diagram-svg" style="max-height:112mm; object-fit:contain;" src="../diagrams/issue_state_diagram.svg" alt="issue state diagram">
 
       <figcaption>Figure 4. Phase 1 State Diagram defining valid sequential issue states and explicitly disallowed transitions (F1, F4, F5, N1).</figcaption>
     </figure>
-    <p><strong>Lifecycle Integrity Link:</strong> Every issue follows a strict forward lifecycle (<code>OPEN &rarr; ASSIGNED &rarr; IN_PROGRESS &rarr; CLOSED</code>). Red dashed paths explicitly ban skipping directly from <code>OPEN</code> or <code>ASSIGNED</code> to <code>CLOSED</code> and prohibit unauthorized role updates—visualizing the structured specification in Section 3.3.</p>
+    <p><strong>Lifecycle Integrity Link:</strong> Every issue follows a strict forward lifecycle (<code>OPEN &rarr; ASSIGNED &rarr; IN_PROGRESS &rarr; CLOSED</code>). The rejection note explicitly lists forbidden shortcuts, reassignment and reopening; role and ownership guards are shown alongside the permitted states.</p>
   </section>
 
   <!-- ==================== PAGE 11: SECTION 6.4 DOMAIN CLASS DIAGRAM ==================== -->
@@ -761,7 +763,7 @@
     </ol>
 
     <h2>8.3 External &amp; Borrowed Assets</h2>
-    <p>No third-party report templates, copyrighted icon sets, or external UI frameworks were copied into this submission. The ThkSolver logo (<code>prototype/assets/thksolver_logo_full.png</code> and monogram variants) is a project-specific team asset; all five diagrams (<code>.svg</code> and <code>.mmd</code>) and the interactive Phase 1 wireframe prototype (<code>prototype/index.html</code>) were authored specifically for ThkSolver.</p>
+    <p>No third-party report templates, copyrighted icon sets, or external UI frameworks were copied into this submission. The ThkSolver logo (<code>prototype/assets/thksolver_logo_full.png</code> and monogram variants) is a project-specific team asset; all five diagrams (<code>.svg</code> and <code>.drawio</code>) and the interactive Phase 1 wireframe prototype (<code>prototype/index.html</code>) were authored specifically for ThkSolver.</p>
 
     <h2>8.4 AI Tool Usage Disclosure (Per University Policy)</h2>
     <div class="callout">
@@ -778,9 +780,9 @@
         <tr><th style="width:28%">Archive Path</th><th style="width:72%">Contents &amp; Compliance Mapping (CENG 497 Section 4 &amp; Section 6)</th></tr>
       </thead>
       <tbody>
-        <tr><td><code>report.pdf</code></td><td>This complete Phase 1 academic report (14 pages, strictly within the 15-page maximum).</td></tr>
+        <tr><td><code>report.pdf</code></td><td>This complete Phase 1 academic report (15 pages, within the 15-page maximum).</td></tr>
         <tr><td><code>prototype/index.html</code> &amp; <code>screens/</code></td><td>Interactive Phase 1 low/mid-fidelity wireframe prototype of the main reporting flow plus 4 exported PNG captures and logo assets.</td></tr>
-        <tr><td><code>diagrams/</code></td><td>Vector SVG and editable Mermaid (<code>.mmd</code>) source files for all 5 models: Context, Use Case, Sequence, Domain Class, and State diagrams.</td></tr>
+        <tr><td><code>diagrams/</code></td><td>Vector SVG and editable Draw.io (<code>.drawio</code>) source files for all 5 models: Context, Use Case, Sequence, Domain Class, and State diagrams.</td></tr>
         <tr><td><code>README.md</code></td><td>Phase 1 deliverable overview, wireframe preview instructions, and team responsibility summary.</td></tr>
       </tbody>
     </table>

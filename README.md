@@ -4,7 +4,7 @@
 **Team Name:** `ThkSolver`  
 **Project Topic:** Campus Facility Issue Reporting & Tracking System  
 **Development Model:** Incremental Development  
-**Baseline Tags:** `v1.0.0-phase1` (Phase 1) · `v2.3.0-phase2` (Phase 2)
+**Version scheme:** Proposed Phase 1 baseline `v1.0.0-phase1`; existing historical tag `v2.3.0-phase2`; proposed review release `v2.3.1-phase2` after approval.
 
 ---
 
@@ -14,7 +14,7 @@
 | --- | --- | --- | --- |
 | **Batın Berk Fırat** | `220444047` | Scope & Stakeholders, Process Model & Iteration Plan, Risk Register | Software Architecture (Layered Arch, NFR & Component Decisions), Software Design (SOLID & Repository Pattern), Checklist Inspection, Quality & Privacy by Design, Maintenance, CM & Rollback |
 | **Zeynep Bahar Arık** | `220444080` | Requirements (`F1–F7`, `N1–N4`), Structured Spec, Assumptions & Constraints, 5-Check Validation | WCAG AA Final Prototype (Live Camera, RBAC), Accessibility Evidence & 1-Page User Help |
-| **Zeynep Naz Yüksel** | `220444021` | Phase 1 Wireframe Prototype, External Usability Evaluation & Revisions | Python TDD Core (4 Cycles, 24 Tests, 94.4% Coverage), SQLite Repo, Test Levels |
+| **Zeynep Naz Yüksel** | `220444021` | Phase 1 Wireframe Prototype, External Usability Evaluation & Revisions | Python TDD Core (4 historical + 3 review cycles, 29 Tests, 98% Coverage), SQLite Repo, Test Levels |
 | **Pınar Çilek** | `230444081` | System Models & Diagrams (Context, Use Case, Sequence, State & Domain Class) | System & Architecture Diagrams (C4 L1–L3, UML Class, State Machine & Change Control Workflow), Test Cases & RTM |
 
 ---
@@ -23,8 +23,8 @@
 
 | Path | Description |
 | --- | --- |
-| `ThkSolver_Phase1.zip` | Ready-to-upload Teams submission archive for **Phase 1 (40 pts)**: `report.pdf` (≤ 15 pages), `prototype/` (Phase 1 wireframe + PNG captures), `diagrams/` (5 `.svg` + 5 `.mmd`), and `README.md`. |
-| `ThkSolver_Phase2.zip` | Ready-to-upload Teams submission archive for **Phase 2 (60 pts)**: `report.pdf` (20 pages), `prototype/` (final WCAG AA interactive portal + 6 PNGs), `diagrams/` (6 `.svg` + 6 `.mmd`), `tdd/` (Python 3.11 + 24 pytest tests + 94.4% coverage + `README.txt`), and `README.md`. |
+| `ThkSolver_Phase1.zip` | Ready-to-upload Teams submission archive for **Phase 1 (40 pts)**: `report.pdf` (≤ 15 pages), `prototype/` (Phase 1 wireframe + PNG captures), `diagrams/` (5 `.svg` + 5 `.drawio`), and `README.md`. |
+| `ThkSolver_Phase2.zip` | Ready-to-upload Teams submission archive for **Phase 2 (60 pts)**: `report.pdf` (20 pages), `prototype/` (final WCAG AA interactive portal + 6 PNGs), `diagrams/` (6 `.svg` + 6 `.drawio`), `tdd/` (Python 3.11 + 29 pytest tests + 98% coverage + `README.txt`), and `README.md`. |
 | `Phase1/` | Full working directory for Phase 1 deliverables. |
 | `Phase2/` | Full working directory for Phase 2 deliverables. |
 
@@ -35,9 +35,9 @@
 ### Run Phase 2 Automated TDD & Coverage Suite
 ```bash
 cd Phase2/tdd
-python run_tests_with_coverage.py
+python -m pytest --cov=thksolver --cov-report=term-missing -v
 ```
-Expected result: **24 passed** and **94.4% statement coverage** across `src/thksolver/`.
+Expected result: **29 passed** and **98% statement coverage** across `src/thksolver/`.
 
 ### Preview Interactive Prototypes Locally
 ```bash

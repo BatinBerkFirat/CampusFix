@@ -1005,10 +1005,8 @@
             </div>
             <div class="inline-ctl">
               <label for="admin-dept" style="font-weight:700; font-size:0.88rem;">Department:</label>
-              <select id="admin-dept" aria-label="Filter analytics by department" onchange="renderAll()">
-                <option value="ALL">All Campus Departments</option>
+              <select id="admin-dept" aria-label="Your assigned department" disabled>
                 <option value="Computer Engineering" selected>Computer Engineering</option>
-                <option value="Electrical Engineering">Electrical Engineering</option>
               </select>
               <button type="button" class="btn btn-secondary btn-sm" aria-label="Export aggregated maintenance summary" onclick="exportAdminSummary()">Export CSV Summary</button>
             </div>
@@ -1241,6 +1239,8 @@
     let selectedFacIssueId = "THK-91F3D204";
     let myFilter = "ALL";
     let stagedPhotoName = null;
+    let photoGeneration = 0;
+    let photoPending = false;
     let camStream = null;
 
     function statusBadge(st) {
@@ -1431,6 +1431,8 @@
     }
 
     function clearStagedPhoto() {
+      photoGeneration++;
+      photoPending = false;
       closeLiveCamera();
       stagedPhotoName = null;
       document.getElementById("f-photo").value = "";
@@ -1523,6 +1525,14 @@
       canvas.height = video.videoHeight || 480;
       canvas.getContext("2d").drawImage(video, 0, 0, canvas.width, canvas.height);
       const dataUrl = canvas.toDataURL("image/jpeg", 0.85);
+      if (Math.floor(dataUrl.split(",")[1].length * 3 / 4) > 5 * 1024 * 1024) {
+        clearStagedPhoto();
+        document.getElementById("report-alert").className = "alert alert-err show";
+        document.getElementById("report-alert").textContent = "Captured image exceeds 5 MB. Retake or submit without a photo.";
+        return;
+      }
+      photoGeneration++;
+      photoPending = false;
       closeLiveCamera();
 
       stagedPhotoName = "live_capture_clean.jpg";
@@ -1538,38 +1548,63 @@
       document.getElementById("btn-remove-photo").style.display = "inline-flex";
     }
 
-    function handlePhotoFile(file, sourceLabel) {
-      const alertBox = document.getElementById("report-alert");
+    // Decode pixels and encode a new JPEG, rather than retaining the original
+    // file bytes (which may contain EXIF/GPS or other metadata).
+    async function handlePhotoFile(file, sourceLabel) {
       if (!file) return;
-      const allowed = ["image/jpeg", "image/png", "image/webp"];
-      if (!allowed.includes(file.type)) {
+      clearStagedPhoto();
+      const generation = photoGeneration;
+      const alertBox = document.getElementById("report-alert");
+      const reject = message => {
+        if (generation !== photoGeneration) return;
+        clearStagedPhoto();
         alertBox.className = "alert alert-err show";
-        alertBox.innerHTML = '<span>Validation Error: Photo must be JPEG, PNG, or WebP. Unsupported file rejected.</span>';
-        stagedPhotoName = null;
-        return;
-      }
-      if (file.size > 5 * 1024 * 1024) {
-        alertBox.className = "alert alert-err show";
-        alertBox.innerHTML = '<span>Validation Error: Photo size exceeds the 5 MB limit.</span>';
-        stagedPhotoName = null;
-        return;
-      }
-      closeLiveCamera();
-      stagedPhotoName = file.name;
-      document.getElementById("file-label").textContent = file.name;
-      document.getElementById("file-sub").textContent = `${(file.size / 1024).toFixed(0)} KB • Validated & ready for upload`;
-      const sp = document.getElementById("source-pill");
-      sp.textContent = sourceLabel;
-      sp.style.display = "inline-flex";
-      document.getElementById("exif-pill").style.display = "inline-flex";
-      document.getElementById("btn-live-cam").style.display = "none";
-      document.getElementById("btn-retake").style.display = "inline-flex";
-      document.getElementById("btn-remove-photo").style.display = "inline-flex";
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        document.getElementById("photo-thumb").innerHTML = `<img src="${ev.target.result}" alt="Attached facility photo preview" />`;
+        alertBox.textContent = message;
       };
-      reader.readAsDataURL(file);
+      if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+        reject("Validation Error: Photo must be JPEG, PNG, or WebP.");
+        return;
+      }
+      if (file.size <= 0 || file.size > 5 * 1024 * 1024) {
+        reject("Validation Error: Photo size must be between 1 byte and 5 MB.");
+        return;
+      }
+      photoPending = true;
+      try {
+        const bitmap = await createImageBitmap(file);
+        const canvas = document.createElement("canvas");
+        const scale = Math.min(1, 2400 / Math.max(bitmap.width, bitmap.height));
+        canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+        canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+        canvas.getContext("2d").drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+        bitmap.close();
+        const clean = await new Promise(resolve => canvas.toBlob(resolve, "image/jpeg", 0.85));
+        if (generation !== photoGeneration) return;
+        if (!clean || clean.size > 5 * 1024 * 1024) {
+          reject("Validation Error: Clean image could not be encoded within 5 MB.");
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = () => {
+          if (generation !== photoGeneration) return;
+          photoPending = false;
+          stagedPhotoName = "attachment_clean.jpg";
+          document.getElementById("file-label").textContent = stagedPhotoName;
+          document.getElementById("file-sub").textContent = (clean.size / 1024).toFixed(0) + " KB • Re-encoded JPEG";
+          document.getElementById("photo-thumb").innerHTML = `<img src="${reader.result}" alt="Sanitized facility photo preview" />`;
+          const sp = document.getElementById("source-pill");
+          sp.textContent = sourceLabel;
+          sp.style.display = "inline-flex";
+          document.getElementById("exif-pill").style.display = "inline-flex";
+          document.getElementById("btn-live-cam").style.display = "none";
+          document.getElementById("btn-retake").style.display = "inline-flex";
+          document.getElementById("btn-remove-photo").style.display = "inline-flex";
+        };
+        reader.onerror = () => reject("Could not read the sanitized image.");
+        reader.readAsDataURL(clean);
+      } catch (_) {
+        reject("Validation Error: Image could not be decoded.");
+      }
     }
 
     document.getElementById("f-camera-mobile").addEventListener("change", (e) => handlePhotoFile(e.target.files[0], "📷 Mobile Camera"));
@@ -1593,6 +1628,11 @@
       const cat = catEl ? catEl.value : "OTHER";
       const alertBox = document.getElementById("report-alert");
 
+      if (photoPending) {
+        alertBox.className = "alert alert-err show";
+        alertBox.textContent = "Please wait for the photo to finish processing.";
+        return;
+      }
       if (!loc) {
         alertBox.className = "alert alert-err show";
         alertBox.innerHTML = '<span>Validation Error: Location must not be empty. Zero partial records saved (N4).</span>';
@@ -1654,7 +1694,7 @@
       if (!currentUser || currentUser.role !== "FACILITIES_STAFF") return;
       const sel = document.getElementById("sel-" + issueId);
       const item = issues.find(i => i.id === issueId);
-      if (!item || !sel) return;
+      if (!item || !sel || item.status !== "OPEN" || !["USR-TECH-01", "USR-TECH-02"].includes(sel.value)) return;
       item.tech = sel.value;
       item.status = "ASSIGNED";
       item.history.push({ time: "2026-12-25 Just now", status: "ASSIGNED", text: `Assigned by Facilities Coordinator to ${sel.value}.` });
@@ -1668,7 +1708,7 @@
       if (!currentUser || currentUser.role !== "TECHNICIAN") return;
       const item = issues.find(i => i.id === issueId && i.tech === currentUser.userId);
       const box = document.getElementById("tech-alert");
-      if (!item) return;
+      if (!item || !((item.status === "ASSIGNED" && nextStatus === "IN_PROGRESS") || (item.status === "IN_PROGRESS" && nextStatus === "CLOSED"))) return;
       if (nextStatus === "CLOSED") {
         const noteEl = document.getElementById("note-" + issueId);
         const note = noteEl ? noteEl.value.trim() : "";
@@ -1693,7 +1733,7 @@
     function exportAdminSummary() {
       if (!currentUser || currentUser.role !== "ADMINISTRATOR") return;
       const box = document.getElementById("admin-alert");
-      const dept = document.getElementById("admin-dept").value;
+      const dept = currentUser.department;
       box.className = "alert alert-ok show";
       box.innerHTML = `<span>Generated anonymized maintenance summary for <strong>${dept}</strong> (zero reporter PII included).</span>`;
     }
@@ -1766,7 +1806,7 @@
             <td>${priorityBadge(i.priority)}</td>
             <td>${statusBadge(i.status)}</td>
             <td onclick="event.stopPropagation()">
-              ${i.status === "CLOSED" ? '<span class="hint">Resolved &amp; locked</span>' : `
+              ${i.status !== "OPEN" ? '<span class="hint">Assignment locked</span>' : `
               <div class="inline-ctl">
                 <label for="sel-${i.id}" class="sr-only">Assign technician for ${i.id}</label>
                 <select id="sel-${i.id}">
@@ -1811,8 +1851,10 @@
 
       // 4. Department Administrator View (Anonymized Aggregated Metrics Only)
       if (currentUser.role === "ADMINISTRATOR") {
-        const dept = document.getElementById("admin-dept")?.value || "Computer Engineering";
-        const admList = dept === "ALL" ? issues : issues.filter(i => i.department === dept);
+        const dept = currentUser.department;
+        const selector = document.getElementById("admin-dept");
+        selector.replaceChildren(new Option(dept, dept));
+        const admList = issues.filter(i => i.department === dept);
         const cntOpen = admList.filter(i => i.status === "OPEN").length;
         const cntAssg = admList.filter(i => i.status === "ASSIGNED").length;
         const cntProg = admList.filter(i => i.status === "IN_PROGRESS").length;

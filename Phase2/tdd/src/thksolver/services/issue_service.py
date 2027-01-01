@@ -52,7 +52,7 @@ class IssueService:
     ) -> Issue:
         reporter = self._get_user_or_raise(reporter_id)
         if not reporter.can_report_issue():
-            raise AuthorizationError("Inactive accounts cannot submit issues.")
+            raise AuthorizationError("Only active Student/Staff accounts can submit issues.")
 
         cleaned_location = IssueValidator.validate_location(location)
         cleaned_description = IssueValidator.validate_description(description)
@@ -88,8 +88,7 @@ class IssueService:
             raise AuthorizationError("Only Facilities Office staff can assign issues.")
 
         issue = self._get_issue_or_raise(issue_id)
-        if issue.status == IssueStatus.CLOSED:
-            raise InvalidStateTransitionError("Cannot assign an already closed issue.")
+        self._assert_open_for_assignment(issue.status)
 
         assignee = self._validate_active_technician(technician_id)
         now = datetime.now(timezone.utc)
@@ -160,8 +159,8 @@ class IssueService:
 
     def get_my_issues(self, actor_id: str) -> List[Issue]:
         actor = self._get_user_or_raise(actor_id)
-        if not actor.is_active:
-            raise AuthorizationError("Inactive accounts cannot view issues.")
+        if not actor.can_report_issue():
+            raise AuthorizationError("Only active Student/Staff may view their own reports.")
         return self._issue_repo.list_by_reporter(actor.user_id)
 
     def get_issue_for_user(self, issue_id: str, actor_id: str) -> Issue:
@@ -178,6 +177,7 @@ class IssueService:
         if not actor.can_view_statistics():
             raise AuthorizationError("Only Administrators may view department statistics.")
 
+        department = self._statistics_department(actor, department)
         issues = self._issue_repo.list_all(department=department)
         counts: Dict[str, int] = {status.value: 0 for status in IssueStatus}
         resolution_hours: List[float] = []
@@ -201,14 +201,25 @@ class IssueService:
         )
 
     @staticmethod
+    def _statistics_department(actor: User, requested: Optional[str]) -> str:
+        if requested is not None and requested != actor.department:
+            raise AuthorizationError("Administrators may view only their own department.")
+        return actor.department
+
+    @staticmethod
     def _can_view_issue(actor: User, issue: Issue) -> bool:
         if not actor.is_active:
             return False
-        if actor.role in (UserRole.FACILITIES_STAFF, UserRole.ADMINISTRATOR):
+        if actor.role == UserRole.FACILITIES_STAFF:
             return True
         if actor.role == UserRole.TECHNICIAN:
             return issue.assigned_technician_id == actor.user_id
-        return issue.reporter_id == actor.user_id
+        return actor.can_report_issue() and issue.reporter_id == actor.user_id
+
+    @staticmethod
+    def _assert_open_for_assignment(status: IssueStatus) -> None:
+        if status != IssueStatus.OPEN:
+            raise InvalidStateTransitionError("Only OPEN issues may be assigned.")
 
     @classmethod
     def _assert_valid_transition(

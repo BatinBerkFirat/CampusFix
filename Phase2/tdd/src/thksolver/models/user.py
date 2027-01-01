@@ -14,7 +14,7 @@ class User:
     is_active: bool = True
 
     def can_report_issue(self) -> bool:
-        return self.is_active
+        return self.is_active and self.role == UserRole.STUDENT_STAFF
 
     def can_assign_issue(self) -> bool:
         return self.is_active and self.role == UserRole.FACILITIES_STAFF

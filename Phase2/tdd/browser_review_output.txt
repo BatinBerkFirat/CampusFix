@@ -1,0 +1,4 @@
+PASS: real uploaded JPEG decoded and re-encoded without EXIF metadata
+PASS: non-OPEN assignment is blocked even if a select is injected
+PASS: OPEN issue can be assigned to an active technician
+PASS: department dashboard locked to current department

@@ -4,7 +4,7 @@
 **Project:** ThkSolver — Campus Facility Issue Reporting & Tracking System  
 **Architecture / Design Pattern:** Layered Architecture / Repository Pattern  
 **Implementation Stack:** Python 3.11, `pytest`, SQLite, Accessible HTML5/CSS3  
-**Baseline Tag:** `v2.3.0-phase2`
+**Historical Baseline Tag:** `v2.3.0-phase2` (review tag proposed after approval)
 
 ---
 
@@ -13,8 +13,8 @@
 | Path | Description |
 | --- | --- |
 | `report.pdf` | Complete 20-page academic Phase 2 report (within the 20-page ceiling), covering C4 Levels 1–3, UML Class Diagram, SOLID analysis, Repository Pattern, final RBAC UI screens, 1-page User Help Guide, Test Plan & RTM, 4-cycle TDD evidence, Checklist Document Inspection, Privacy by Design, Maintenance/CM/Rollback plan, Team Contributions, 1-page Reflection & Open Risks, References, and AI Disclosure. |
-| `tdd/` | Runnable Python 3.11 source (`src/thksolver/`), 24 automated unit & SQLite integration tests (`tests/`), verbatim final test output (`final_test_output.txt`), genuine RED→GREEN→REFACTOR execution logs (`tdd_cycles_evidence.txt`), and `README.txt` with exact execution commands. |
-| `diagrams/` | Vector `.svg` and editable Mermaid `.mmd` source files for C4 Context, C4 Container, C4 Component, UML Design Class Diagram, Issue State Machine, and Change Control / Git Workflow. |
+| `tdd/` | Runnable Python 3.11 source (`src/thksolver/`), 29 automated unit & SQLite integration tests (`tests/`), verbatim final test output (`final_test_output.txt`), genuine RED→GREEN→REFACTOR execution logs (`tdd_cycles_evidence.txt`), and `README.txt` with exact execution commands. |
+| `diagrams/` | Vector `.svg` and editable Draw.io `.drawio` source files for C4 Context, C4 Container, C4 Component, UML Design Class Diagram, Issue State Machine, and Change Control / Git Workflow. |
 | `prototype/` | Interactive WCAG 2.1 AA HTML5/CSS3 prototype (`index.html`) covering all 6 RBAC-isolated screens (including live PC/mobile camera capture, desktop fallback, and Department Admin Maintenance Reports) plus exported PNG captures (`screens/*.png`). |
 
 ---
@@ -23,7 +23,7 @@
 
 ```bash
 cd tdd
-python run_tests_with_coverage.py
+python -m pytest --cov=thksolver --cov-report=term-missing -v
 ```
 
 Or with `pytest-cov` inside a virtual environment (see `tdd/README.txt`):
@@ -32,7 +32,7 @@ Or with `pytest-cov` inside a virtual environment (see `tdd/README.txt`):
 pytest -v --no-header --cov=thksolver --cov-report=term-missing
 ```
 
-Expected result: **24 passed** (20 TDD lifecycle & boundary unit tests + 4 SQLite/In-Memory integration tests) and **94.4% statement coverage** across `src/thksolver/` (100% on `validation.py`).
+Expected result: **29 passed** (24 TDD lifecycle and review & boundary unit tests + 5 SQLite/In-Memory integration tests) and **98% statement coverage** across `src/thksolver/` (100% on `validation.py`).
 
 ---
 
@@ -56,7 +56,7 @@ Then open: **http://localhost:8000/prototype/index.html**
 | --- | --- | --- |
 | Batın Berk Fırat | 220444047 | Section 1 (Layered Architecture, NFR & Component Decisions), Section 2 (Class Mapping, SOLID & Repository Pattern), Section 6 (Checklist Inspection, Quality & Privacy by Design), Section 7 (Maintenance, CM & Rollback) |
 | Zeynep Bahar Arık | 220444080 | Section 3 (Accessible UI Prototype, Live Camera Capture, RBAC, WCAG AA Evidence & 1-Page Help) |
-| Zeynep Naz Yüksel | 220444021 | Section 5 (Python TDD Core, 24 pytest Tests & 94.4% Coverage, SQLite Repo), Section 4.1 (Test Levels) |
+| Zeynep Naz Yüksel | 220444021 | Section 5 (Python TDD Core, 29 pytest Tests & 98% Coverage, SQLite Repo), Section 4.1 (Test Levels) |
 | Pınar Çilek | 230444081 | System & Architecture Diagrams (C4 L1–L3, UML Class Diagram, Issue State Machine, Change Control Workflow), Section 4.2–4.3 (Test Cases & RTM) |
 
 ---

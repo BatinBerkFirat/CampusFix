@@ -1,49 +1,70 @@
-============================= test session starts =============================
-collecting ... collected 24 items
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python
+cachedir: .pytest_cache
+rootdir: /tmp/thk_fix/Phase2/tdd
+configfile: pytest.ini
+testpaths: tests
+plugins: cov-7.1.0, anyio-4.14.2
+collecting ... collected 29 items
 
-tests/test_repository_integration.py::test_full_issue_lifecycle_behaves_identically_across_repository_backends[in_memory] PASSED [  4%]
-tests/test_repository_integration.py::test_full_issue_lifecycle_behaves_identically_across_repository_backends[sqlite] PASSED [  8%]
-tests/test_repository_integration.py::test_sqlite_repository_persists_data_across_reconnections_and_avoids_partial_saves PASSED [ 12%]
-tests/test_repository_integration.py::test_issue_submission_completes_within_two_seconds_under_sqlite_test_conditions PASSED [ 16%]
-tests/test_tdd_issue_lifecycle.py::test_create_issue_with_valid_data_generates_unique_id_and_open_status PASSED [ 20%]
-tests/test_tdd_issue_lifecycle.py::test_create_issue_with_valid_optional_photo PASSED [ 25%]
-tests/test_tdd_issue_lifecycle.py::test_create_issue_rejects_empty_location_without_partial_save PASSED [ 29%]
-tests/test_tdd_issue_lifecycle.py::test_create_issue_rejects_short_or_empty_description_without_partial_save PASSED [ 33%]
-tests/test_tdd_issue_lifecycle.py::test_create_issue_rejects_invalid_photo_type_or_oversized_file PASSED [ 37%]
-tests/test_tdd_issue_lifecycle.py::test_create_issue_rejects_oversized_photo_and_unstripped_exif_metadata PASSED [ 41%]
-tests/test_tdd_issue_lifecycle.py::test_create_issue_rejects_overlong_location_or_description_without_partial_save PASSED [ 45%]
-tests/test_tdd_issue_lifecycle.py::test_safety_hazard_category_automatically_sets_critical_priority PASSED [ 50%]
-tests/test_tdd_issue_lifecycle.py::test_facilities_staff_can_assign_open_issue_to_active_technician PASSED [ 54%]
-tests/test_tdd_issue_lifecycle.py::test_student_cannot_assign_issue PASSED [ 58%]
-tests/test_tdd_issue_lifecycle.py::test_assignment_rejects_non_technician_or_inactive_technician PASSED [ 62%]
-tests/test_tdd_issue_lifecycle.py::test_assign_nonexistent_issue_raises_not_found PASSED [ 66%]
-tests/test_tdd_issue_lifecycle.py::test_assigned_technician_follows_valid_lifecycle_to_closed PASSED [ 70%]
-tests/test_tdd_issue_lifecycle.py::test_cannot_skip_directly_from_assigned_or_open_to_closed PASSED [ 75%]
-tests/test_tdd_issue_lifecycle.py::test_unassigned_technician_or_student_cannot_update_status PASSED [ 79%]
-tests/test_tdd_issue_lifecycle.py::test_closing_issue_requires_non_empty_resolution_note PASSED [ 83%]
-tests/test_tdd_issue_lifecycle.py::test_closed_issue_cannot_transition_back_to_in_progress PASSED [ 87%]
-tests/test_tdd_issue_lifecycle.py::test_reporter_can_view_only_their_own_reports_and_cannot_access_others PASSED [ 91%]
-tests/test_tdd_issue_lifecycle.py::test_administrator_can_view_department_statistics PASSED [ 95%]
+tests/test_regression_review.py::test_assignment_requires_open_status PASSED [  3%]
+tests/test_regression_review.py::test_admin_statistics_are_scoped_to_own_department PASSED [  6%]
+tests/test_regression_review.py::test_admin_cannot_access_private_issue_details PASSED [ 10%]
+tests/test_regression_review.py::test_non_reporter_cannot_create_issue PASSED [ 13%]
+tests/test_regression_review.py::test_sqlite_write_failure_rolls_back PASSED [ 17%]
+tests/test_repository_integration.py::test_full_issue_lifecycle_behaves_identically_across_repository_backends[in_memory] PASSED [ 20%]
+tests/test_repository_integration.py::test_full_issue_lifecycle_behaves_identically_across_repository_backends[sqlite] PASSED [ 24%]
+tests/test_repository_integration.py::test_sqlite_repository_persists_data_across_reconnections_and_avoids_partial_saves PASSED [ 27%]
+tests/test_repository_integration.py::test_issue_submission_completes_within_two_seconds_under_sqlite_test_conditions PASSED [ 31%]
+tests/test_tdd_issue_lifecycle.py::test_create_issue_with_valid_data_generates_unique_id_and_open_status PASSED [ 34%]
+tests/test_tdd_issue_lifecycle.py::test_create_issue_with_valid_optional_photo PASSED [ 37%]
+tests/test_tdd_issue_lifecycle.py::test_create_issue_rejects_empty_location_without_partial_save PASSED [ 41%]
+tests/test_tdd_issue_lifecycle.py::test_create_issue_rejects_short_or_empty_description_without_partial_save PASSED [ 44%]
+tests/test_tdd_issue_lifecycle.py::test_create_issue_rejects_invalid_photo_type_or_oversized_file PASSED [ 48%]
+tests/test_tdd_issue_lifecycle.py::test_create_issue_rejects_oversized_photo_and_unstripped_exif_metadata PASSED [ 51%]
+tests/test_tdd_issue_lifecycle.py::test_create_issue_rejects_overlong_location_or_description_without_partial_save PASSED [ 55%]
+tests/test_tdd_issue_lifecycle.py::test_safety_hazard_category_automatically_sets_critical_priority PASSED [ 58%]
+tests/test_tdd_issue_lifecycle.py::test_facilities_staff_can_assign_open_issue_to_active_technician PASSED [ 62%]
+tests/test_tdd_issue_lifecycle.py::test_student_cannot_assign_issue PASSED [ 65%]
+tests/test_tdd_issue_lifecycle.py::test_assignment_rejects_non_technician_or_inactive_technician PASSED [ 68%]
+tests/test_tdd_issue_lifecycle.py::test_assign_nonexistent_issue_raises_not_found PASSED [ 72%]
+tests/test_tdd_issue_lifecycle.py::test_assigned_technician_follows_valid_lifecycle_to_closed PASSED [ 75%]
+tests/test_tdd_issue_lifecycle.py::test_cannot_skip_directly_from_assigned_or_open_to_closed PASSED [ 79%]
+tests/test_tdd_issue_lifecycle.py::test_unassigned_technician_or_student_cannot_update_status PASSED [ 82%]
+tests/test_tdd_issue_lifecycle.py::test_closing_issue_requires_non_empty_resolution_note PASSED [ 86%]
+tests/test_tdd_issue_lifecycle.py::test_closed_issue_cannot_transition_back_to_in_progress PASSED [ 89%]
+tests/test_tdd_issue_lifecycle.py::test_reporter_can_view_only_their_own_reports_and_cannot_access_others PASSED [ 93%]
+tests/test_tdd_issue_lifecycle.py::test_administrator_can_view_department_statistics PASSED [ 96%]
 tests/test_tdd_issue_lifecycle.py::test_non_administrator_cannot_view_department_statistics PASSED [100%]
 
-============================= 24 passed in 1.40s ==============================
+=============================== warnings summary ===============================
+../../../../opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14
+  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
 
----------- coverage: thksolver (stdlib trace, term-missing) ----------
-Name                                          Stmts   Miss   Cover   Missing
-------------------------------------------------------------------------------
-src/thksolver/__init__.py                         1      0    100%   
-src/thksolver/models/__init__.py                  6      0    100%   
-src/thksolver/models/enums.py                    25      0    100%   
-src/thksolver/models/exceptions.py               13      0    100%   
-src/thksolver/models/issue.py                    42      0    100%   
-src/thksolver/models/user.py                     32      0    100%   
-src/thksolver/repositories/__init__.py            5      0    100%   
-src/thksolver/repositories/base.py               25      0    100%   
-src/thksolver/repositories/in_memory.py          45      5     89%   32-35, 40
-src/thksolver/repositories/sqlite_repo.py       126     20     84%   52-58, 121-125, 128-132, 136-138
-src/thksolver/services/__init__.py                5      0    100%   
-src/thksolver/services/issue_service.py         190      8     96%   55, 92, 164, 194, 206, 208, 210, 226
-src/thksolver/services/notification.py           25      0    100%   
-src/thksolver/services/validation.py             48      0    100%   
-------------------------------------------------------------------------------
-TOTAL                                           588     33   94.4%
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.16-final-0 _______________
+
+Name                                        Stmts   Miss  Cover   Missing
+-------------------------------------------------------------------------
+src/thksolver/__init__.py                       0      0   100%
+src/thksolver/models/__init__.py                5      0   100%
+src/thksolver/models/enums.py                  24      0   100%
+src/thksolver/models/exceptions.py              6      0   100%
+src/thksolver/models/issue.py                  41      0   100%
+src/thksolver/models/user.py                   31      0   100%
+src/thksolver/repositories/__init__.py          4      0   100%
+src/thksolver/repositories/base.py             22      0   100%
+src/thksolver/repositories/in_memory.py        33      2    94%   32, 40
+src/thksolver/repositories/sqlite_repo.py      50      5    90%   121-125, 128-132, 136
+src/thksolver/services/__init__.py              4      0   100%
+src/thksolver/services/issue_service.py       134      3    98%   212, 216, 237
+src/thksolver/services/notification.py         17      0   100%
+src/thksolver/services/validation.py           42      0   100%
+-------------------------------------------------------------------------
+TOTAL                                         413     10    98%
+======================== 29 passed, 1 warning in 0.38s =========================

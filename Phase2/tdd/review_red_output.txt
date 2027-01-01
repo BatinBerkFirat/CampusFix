@@ -1,0 +1,65 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0
+rootdir: /tmp/thk_fix/Phase2/tdd
+configfile: pytest.ini
+plugins: cov-7.1.0, anyio-4.14.2
+collected 5 items
+
+tests/test_regression_review.py FFFF.                                    [100%]
+
+=================================== FAILURES ===================================
+_____________________ test_assignment_requires_open_status _____________________
+
+issue_service = <thksolver.services.issue_service.IssueService object at 0x7f25454ff5f0>
+
+    def test_assignment_requires_open_status(issue_service):
+        issue = issue_service.create_issue("USR-STU-01", "Room B204", "Projector is broken.")
+        issue_service.assign_issue(issue.issue_id, "USR-FAC-01", "USR-TECH-01")
+>       with pytest.raises(InvalidStateTransitionError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE InvalidStateTransitionError
+
+tests/test_regression_review.py:14: Failed
+______________ test_admin_statistics_are_scoped_to_own_department ______________
+
+issue_service = <thksolver.services.issue_service.IssueService object at 0x7f25454fdd00>
+
+    def test_admin_statistics_are_scoped_to_own_department(issue_service):
+        issue_service.create_issue("USR-STU-01", "Room B204", "Projector is broken.")
+        issue_service.create_issue("USR-STU-02", "Room E201", "Projector is broken.")
+>       assert issue_service.get_department_statistics("USR-ADM-01").total_issues == 1
+E       AssertionError: assert 2 == 1
+E        +  where 2 = DepartmentStatistics(department=None, total_issues=2, counts_by_status={'OPEN': 2, 'ASSIGNED': 0, 'IN_PROGRESS': 0, 'CLOSED': 0}, average_resolution_hours=None).total_issues
+E        +    where DepartmentStatistics(department=None, total_issues=2, counts_by_status={'OPEN': 2, 'ASSIGNED': 0, 'IN_PROGRESS': 0, 'CLOSED': 0}, average_resolution_hours=None) = get_department_statistics('USR-ADM-01')
+E        +      where get_department_statistics = <thksolver.services.issue_service.IssueService object at 0x7f25454fdd00>.get_department_statistics
+
+tests/test_regression_review.py:27: AssertionError
+________________ test_admin_cannot_access_private_issue_details ________________
+
+issue_service = <thksolver.services.issue_service.IssueService object at 0x7f2545501fa0>
+
+    def test_admin_cannot_access_private_issue_details(issue_service):
+        for reporter in ("USR-STU-01", "USR-STU-02"):
+            issue = issue_service.create_issue(reporter, "Room B204", "Projector is broken.")
+>           with pytest.raises(AuthorizationError):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           Failed: DID NOT RAISE AuthorizationError
+
+tests/test_regression_review.py:34: Failed
+____________________ test_non_reporter_cannot_create_issue _____________________
+
+issue_service = <thksolver.services.issue_service.IssueService object at 0x7f2545503170>
+
+    def test_non_reporter_cannot_create_issue(issue_service):
+        for actor in ("USR-FAC-01", "USR-TECH-01", "USR-ADM-01"):
+>           with pytest.raises(AuthorizationError):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           Failed: DID NOT RAISE AuthorizationError
+
+tests/test_regression_review.py:41: Failed
+=========================== short test summary info ============================
+FAILED tests/test_regression_review.py::test_assignment_requires_open_status
+FAILED tests/test_regression_review.py::test_admin_statistics_are_scoped_to_own_department
+FAILED tests/test_regression_review.py::test_admin_cannot_access_private_issue_details
+FAILED tests/test_regression_review.py::test_non_reporter_cannot_create_issue
+==================== 4 failed, 1 passed, 1 warning in 0.06s ====================

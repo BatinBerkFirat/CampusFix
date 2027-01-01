@@ -35,15 +35,15 @@ with statement coverage in a single command:
     pytest -v --no-header --cov=thksolver --cov-report=term-missing
 
   Option B (zero extra coverage plugin required — uses Python stdlib trace):
-    python run_tests_with_coverage.py
+    python -m pytest --cov=thksolver --cov-report=term-missing -v
 
   Option C (tests only, without coverage):
     pytest -v --no-header
 
 4. Expected Output
 ------------------
-- 24 passed (20 TDD lifecycle unit tests + 4 Repository Pattern integration tests)
-- 94.4% total statement coverage across `src/thksolver/` (100% on validation,
+- 29 passed (24 TDD lifecycle and review unit tests + 5 Repository Pattern integration tests)
+- 98% total statement coverage across `src/thksolver/` (100% on validation,
   models, exceptions, repository ABCs, and notification port; archived verbatim
   in `final_test_output.txt`)
 
@@ -54,7 +54,7 @@ tdd/
   requirements.txt                     # pytest & pytest-cov dependencies
   run_tests_with_coverage.py           # Offline-capable single-command test + coverage runner
   README.txt                           # This guide
-  final_test_output.txt                # Verbatim 24/24 test + 94.4% coverage output
+  final_test_output.txt                # Verbatim 29/29 test + 98% coverage output
   tdd_cycles_evidence.txt              # Real RED -> GREEN -> REFACTOR outputs (Cycles 1-4)
   src/thksolver/
     models/                            # Domain entities, enums, and exceptions
@@ -64,3 +64,15 @@ tdd/
     conftest.py                        # Shared synthetic role fixtures (zero personal data)
     test_tdd_issue_lifecycle.py        # 20 unit tests developed across 4 TDD cycles + EXIF/boundary checks
     test_repository_integration.py     # 4 integration & N2 latency tests (InMemory + SQLite)
+
+REVIEW EVIDENCE
+- 29 tests: 24 unit cases and 5 integration cases; 98% statement coverage
+  (coverage.py, rounded). Historical 24-test result is retained in
+  baseline_final_test_output.txt; its original trace metric is not comparable.
+- review_red_output.txt: four tests initially failed, one passed.
+- review_cycle{1,2,3}_{green,refactor}.txt: real focused execution logs.
+- browser_review.py and browser_review_output.txt: optional Chromium
+  regression checks for photo re-encoding, assignment and department isolation.
+  Install playwright and Pillow separately; run playwright install chromium,
+  then python browser_review.py (or set CHROMIUM_PATH).
+- Full deployment, real device camera and screen-reader evaluation remain planned.
