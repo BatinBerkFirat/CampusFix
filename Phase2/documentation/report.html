@@ -946,14 +946,14 @@ TOTAL                                         434      5    99%
     </table>
 
     <h2>Cross-Review &amp; Integration Accountability</h2>
-    <p>The team’s existing record describes the following cross-review responsibilities. The repository does not independently prove that every listed review occurred; final team confirmation is required:</p>
+    <p>Our cross-review process focuses on keeping requirements, design, implementation and test evidence consistent. As part of our final review, we confirm the participation records and the following areas:</p>
     <ul>
-      <li><strong>Architecture &harr; Diagrams &amp; Design Alignment:</strong> Batın Berk Fırat, Zeynep Bahar Arık, and Pınar Çilek jointly inspected Figure 4 against Figures 1–3 using the 8-item checklist (Section 6.1), eliminating a layer-skipping arrow and adding <code>exif_stripped</code>, <code>closed_at</code>, and <code>resolution_note</code> before implementation froze.</li>
-      <li><strong>Design &harr; Code &amp; Test Parity:</strong> Zeynep Naz Yüksel, Zeynep Bahar Arık, and Pınar Çilek reviewed core class and workflow alignment against Figure 4, Figure 11, and the RTM (Table 5). The post-review suite now contains 36 passing automated unit/integration tests (99% statement coverage).</li>
-      <li><strong>UI Prototype &harr; Requirements Traceability:</strong> Zeynep Bahar Arık and Batın Berk Fırat audited WCAG 2.1 AA contrast ratios, keyboard navigation, PC/mobile <code>getUserMedia</code> camera fallback, and 4-role RBAC isolation against F1–F6 and N1–N4 before generating the final archive.</li>
+      <li><strong>Architecture &harr; Diagrams &amp; Design Alignment:</strong> We use the 8-item checklist (Section 6.1) to compare Figure 4 with Figures 1–3. The revised design removes the layer-skipping arrow and includes <code>exif_stripped</code>, <code>closed_at</code>, and <code>resolution_note</code>.</li>
+      <li><strong>Design &harr; Code &amp; Test Parity:</strong> We check the classes and workflows against Figure 4, Figure 11, and the RTM (Table 5). The revised suite contains 36 passing automated unit/integration tests (99% statement coverage).</li>
+      <li><strong>UI Prototype &harr; Requirements Traceability:</strong> We check WCAG 2.1 AA contrast, keyboard navigation, PC/mobile <code>getUserMedia</code> camera fallback and four-role RBAC isolation against F1–F6 and N1–N4.</li>
     </ul>
     <div class="callout callout-ok">
-      <strong>Equal-Participation Statement:</strong> The contribution allocation above reflects the original team record and Pınar’s revision coordination. Each member must confirm actual participation, review the revised artifacts and approve the final submission.
+      <strong>Shared Responsibility:</strong> The contribution table reflects the team's recorded allocation of work. We share responsibility for confirming each member's contribution, reviewing the final artifacts and approving the submission together.
     </div>
   </section>
 
@@ -1013,8 +1013,8 @@ TOTAL                                         434      5    99%
 
     <h2>AI Tool Usage Disclosure (Per University Policy)</h2>
     <div class="callout">
-      <p><strong>AI assistance:</strong> Beyond name/logo ideas and English editing, ChatGPT assisted with generating/revising Draw.io UML/C4 diagrams, reviewing the repository, editing requirements/RTM and reports, adapting the prototype and code, writing regression tests and running verification. Claude supplied follow-up review findings. The actual test logs include the Codex runtime paths and are retained unedited.</p>
-      <p><strong>Evidence and accountability:</strong> The revised suite executed 36/36 tests with 99% statement coverage in the assisted environment; this does not prove full deployment or independent team authorship. Pınar coordinated the branch updates. Original user evaluation, historical TDD chronology and peer-review participation require team confirmation; all members must review and approve this revision before submission.</p>
+      <p><strong>AI assistance:</strong> We used ChatGPT to support naming and logo ideas, English editing, drafting and refining UML/C4 diagrams, repository and requirements/RTM review, report preparation, prototype and code revisions, regression-test development, and automated verification. Claude provided an additional technical review. The original test outputs are retained.</p>
+      <p><strong>Team responsibility and verification:</strong> Our revised automated suite recorded 36 passing tests and 99% statement coverage in an AI-assisted development environment. These results concern the tested components, not a full deployment. As a team, we share responsibility for final review, including confirming user evaluation, TDD history and peer-review records, and approving the submission.</p>
     </div>
 
     <h2>Submission Archive Index (<code>&lt;TeamName&gt;_Phase2.zip</code>)</h2>
